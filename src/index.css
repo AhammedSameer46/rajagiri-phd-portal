@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: #102a2b;
+  }
+}
+
+.portal-canvas {
+  background-color: #dfece9;
+  position: relative;
+}
+
+.portal-canvas::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  left: 224px;
+  background-image: url('/images/campus.jpg');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.22;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@media (max-width: 1023px) {
+  .portal-canvas::before {
+    left: 0;
+  }
+}

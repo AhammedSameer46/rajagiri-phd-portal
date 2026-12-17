@@ -1,0 +1,224 @@
+import React from 'react'
+import { Link } from 'react-router-dom'
+
+export function HeroBanner({
+  variant = 'light',
+  eyebrow,
+  title,
+  subtitle,
+  meta,
+  actionLabel,
+  actionTo,
+  onAction,
+}) {
+  const isDark = variant === 'dark'
+  return (
+    <section
+      className={
+        isDark
+          ? 'rounded-2xl bg-gradient-to-r from-[#083B3D] to-[#0F5557] px-7 py-6 text-white shadow-card'
+          : 'rounded-2xl border border-[#cde1dc] bg-gradient-to-r from-[#F4FAF8]/95 to-[#E5F2EE]/95 px-7 py-6 text-[#0E2F30] shadow-card backdrop-blur-sm'
+      }
+    >
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="space-y-1.5">
+          {eyebrow && (
+            <p
+              className={`text-[11px] font-semibold uppercase tracking-[0.12em] ${
+                isDark ? 'text-[#E8CA7A]' : 'text-[#125556]'
+              }`}
+            >
+              {eyebrow}
+            </p>
+          )}
+          <h1 className="text-[28px] font-bold leading-tight tracking-tight">{title}</h1>
+          {subtitle && (
+            <p className={`text-[13px] leading-relaxed ${isDark ? 'text-white/85' : 'text-[#4F6E6F]'}`}>
+              {subtitle}
+            </p>
+          )}
+          {meta && (
+            <p className={`text-[12px] leading-relaxed ${isDark ? 'text-white/80' : 'text-[#557475]'}`}>
+              {meta}
+            </p>
+          )}
+        </div>
+        {actionLabel && (
+          <div className="shrink-0">
+            {actionTo ? (
+              <Link
+                to={actionTo}
+                className={
+                  isDark
+                    ? 'inline-flex items-center justify-center rounded-lg bg-white px-4 py-2.5 text-[13px] font-semibold text-[#083B3D] shadow-sm transition hover:bg-[#ECF6F3]'
+                    : 'inline-flex items-center justify-center rounded-lg bg-[#0A4748] px-4 py-2.5 text-[13px] font-semibold text-white shadow-sm transition hover:bg-[#08393A]'
+                }
+              >
+                {actionLabel}
+              </Link>
+            ) : (
+              <button
+                type="button"
+                onClick={onAction}
+                className={
+                  isDark
+                    ? 'inline-flex items-center justify-center rounded-lg bg-white px-4 py-2.5 text-[13px] font-semibold text-[#083B3D] shadow-sm transition hover:bg-[#ECF6F3]'
+                    : 'inline-flex items-center justify-center rounded-lg bg-[#0A4748] px-4 py-2.5 text-[13px] font-semibold text-white shadow-sm transition hover:bg-[#08393A]'
+                }
+              >
+                {actionLabel}
+              </button>
+            )}
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
+
+export function SurfaceCard({ children, className = '' }) {
+  return (
+    <section
+      className={`rounded-2xl border border-[#cfe2dd] bg-[#EFF7F5]/92 p-5 shadow-card backdrop-blur-sm ${className}`}
+    >
+      {children}
+    </section>
+  )
+}
+
+export function StatCard({ icon, iconBg = 'bg-[#E3F0ED] text-[#115051]', label, value, subtitle }) {
+  return (
+    <div className="rounded-2xl border border-[#cfe2dd] bg-[#F1F8F6]/92 p-4 shadow-card backdrop-blur-sm">
+      <div className="flex items-center gap-2.5">
+        {icon && (
+          <span className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${iconBg}`}>
+            {icon}
+          </span>
+        )}
+        <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#4C6B6C]">
+          {label}
+        </span>
+      </div>
+      <div className="mt-3 text-[24px] font-bold leading-none text-[#0D4647]">{value}</div>
+      {subtitle && <p className="mt-2 text-[12px] text-[#5B7778]">{subtitle}</p>}
+    </div>
+  )
+}
+
+export function TabBar({ tabs, activeTab, onChange }) {
+  return (
+    <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-[#cfe2dd] bg-white/95 p-1.5 shadow-sm">
+      {tabs.map((tab) => {
+        const key = typeof tab === 'string' ? tab : tab.key
+        const label = typeof tab === 'string' ? tab : tab.label
+        const active = activeTab === key
+        return (
+          <button
+            key={key}
+            type="button"
+            onClick={() => onChange(key)}
+            className={`rounded-lg px-4 py-2 text-[12.5px] font-semibold transition ${
+              active
+                ? 'bg-[#0A4748] text-white shadow-sm'
+                : 'text-[#486566] hover:bg-[#ECF6F3] hover:text-[#0A4748]'
+            }`}
+          >
+            {label}
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
+export function FieldBox({ label, value, className = '' }) {
+  return (
+    <div className={`rounded-xl border border-[#dfece8] bg-[#F7FBFA] px-4 py-3 ${className}`}>
+      <div className="text-[12px] font-semibold text-[#133334]">{label}</div>
+      <div className="mt-0.5 text-[12px] text-[#607A7B]">{value}</div>
+    </div>
+  )
+}
+
+const BADGE_TONES = {
+  amber: 'bg-[#FBF0D9] text-[#8F6515]',
+  teal: 'bg-[#DFF1ED] text-[#0F5354]',
+  green: 'bg-[#E1F1E4] text-[#226434]',
+  neutral: 'bg-[#EBF2F0] text-[#456364]',
+}
+
+export function StatusBadge({ children, tone = 'neutral' }) {
+  return (
+    <span
+      className={`inline-flex items-center rounded-md px-2.5 py-1 text-[11px] font-semibold ${
+        BADGE_TONES[tone] || BADGE_TONES.neutral
+      }`}
+    >
+      {children}
+    </span>
+  )
+}
+
+export function FilterChip({ children, active = false, onClick }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`rounded-lg border px-3.5 py-2 text-[12px] font-semibold transition ${
+        active
+          ? 'border-[#0A4748] bg-[#0A4748] text-white'
+          : 'border-[#cfe1dc] bg-white text-[#133839] hover:bg-[#ECF6F3]'
+      }`}
+    >
+      {children}
+    </button>
+  )
+}
+
+export function DataTable({ columns, rows, emptyText }) {
+  return (
+    <div className="overflow-x-auto rounded-xl border border-[#d7e8e3] bg-white/90">
+      <table className="w-full border-collapse text-left text-[12.5px]">
+        <thead>
+          <tr className="border-b border-[#d7e8e3] bg-[#EAF4F1]">
+            {columns.map((col, idx) => (
+              <th
+                key={idx}
+                className={`px-4 py-2.5 text-[11.5px] font-semibold text-[#164A4B] ${col.headerClassName || ''}`}
+              >
+                {col.label}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-[#e4efec]">
+          {rows.length === 0 ? (
+            <tr>
+              <td colSpan={columns.length} className="px-4 py-6 text-center text-[#5E7A7B]">
+                {emptyText || 'No records available.'}
+              </td>
+            </tr>
+          ) : (
+            rows.map((row, rIdx) => (
+              <tr key={rIdx} className="transition hover:bg-[#F5FAF8]">
+                {columns.map((col, cIdx) => (
+                  <td key={cIdx} className={`px-4 py-3 text-[#29494A] ${col.cellClassName || ''}`}>
+                    {col.render ? col.render(row) : row[col.key]}
+                  </td>
+                ))}
+              </tr>
+            ))
+          )}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+export function FooterNote({ children }) {
+  return (
+    <div className="rounded-xl border border-[#cfe2dd] bg-[#ECF5F3]/92 px-4 py-2.5 text-[12px] font-medium text-[#154B4C] backdrop-blur-sm">
+      {children}
+    </div>
+  )
+}

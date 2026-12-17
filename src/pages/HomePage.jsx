@@ -1,0 +1,356 @@
+import React from 'react'
+import { Link } from 'react-router-dom'
+
+const DISCIPLINES = [
+  { num: '01', name: 'Social Work' },
+  { num: '02', name: 'Management Studies' },
+  { num: '03', name: 'Business Administration' },
+  { num: '04', name: 'Computer Science' },
+  { num: '05', name: 'Psychology' },
+  { num: '06', name: 'Biosciences' },
+]
+
+const APPLICATION_STEPS = [
+  {
+    step: 'STEP 01',
+    title: 'Check the admission notice',
+    body: 'Review the university and college requirements for your intended research area.',
+  },
+  {
+    step: 'STEP 02',
+    title: 'Prepare your documents',
+    body: 'Gather academic records and check whether your programme asks for a proposal or other supporting material.',
+  },
+  {
+    step: 'STEP 03',
+    title: 'Follow the selection process',
+    body: 'Refer to the official notice for application instructions, and for entrance or interview details where applicable.',
+  },
+]
+
+const PORTAL_MODULES = [
+  {
+    title: 'Coursework',
+    body: 'Find course materials, assignments and assessments.',
+  },
+  {
+    title: 'Research progress',
+    body: 'Track milestones, guide meetings and periodic reviews.',
+  },
+  {
+    title: 'Documents',
+    body: 'Submit reports and drafts, and follow their review status.',
+  },
+  {
+    title: 'Calendar & alerts',
+    body: 'Keep track of upcoming deadlines, coursework and notices.',
+  },
+]
+
+export default function HomePage() {
+  return (
+    <div className="min-h-screen bg-[#EDF5F3] text-[#102A2B]">
+      {/* Top Navbar */}
+      <header className="sticky top-0 z-30 border-b border-[#ddeae6] bg-white/95 backdrop-blur">
+        <div className="mx-auto flex h-[76px] max-w-[1120px] items-center justify-between px-6">
+          <Link to="/" className="flex items-center gap-3.5">
+            <img
+              src="/images/rcss-logo.png"
+              alt="RCSS Rajagiri College of Social Sciences"
+              className="h-11 w-auto object-contain"
+            />
+            <div>
+              <div className="text-[15px] font-bold leading-tight text-[#0D2E2F]">
+                PhD Scholar Portal
+              </div>
+              <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#3B6263]">
+                DOCTORAL CENTRE
+              </div>
+            </div>
+          </Link>
+
+          <nav className="flex items-center gap-7">
+            <a
+              href="#about"
+              className="hidden text-[13px] font-medium text-[#2A4A4B] hover:text-[#083B3D] sm:inline"
+            >
+              About
+            </a>
+            <a
+              href="#research"
+              className="hidden text-[13px] font-medium text-[#2A4A4B] hover:text-[#083B3D] sm:inline"
+            >
+              Research
+            </a>
+            <a
+              href="#admissions"
+              className="hidden text-[13px] font-medium text-[#2A4A4B] hover:text-[#083B3D] sm:inline"
+            >
+              Admissions
+            </a>
+            <a
+              href="#contact"
+              className="hidden text-[13px] font-medium text-[#2A4A4B] hover:text-[#083B3D] sm:inline"
+            >
+              Contact
+            </a>
+            <Link
+              to="/sign-in"
+              className="rounded-lg bg-[#083F40] px-4 py-2 text-[13px] font-semibold text-white transition hover:bg-[#062F30]"
+            >
+              Sign in
+            </Link>
+          </nav>
+        </div>
+      </header>
+
+      {/* Dark Hero */}
+      <section className="bg-[#073B3C] text-white">
+        <div className="mx-auto grid max-w-[1120px] items-center gap-10 px-6 py-12 lg:grid-cols-12">
+          <div className="space-y-5 lg:col-span-6">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E6C677]">
+              RAJAGIRI COLLEGE OF SOCIAL SCIENCES
+            </p>
+            <h1 className="text-[42px] font-extrabold leading-[1.12] tracking-tight sm:text-[48px]">
+              Your PhD journey starts at Rajagiri
+            </h1>
+            <p className="max-w-[460px] text-[15px] leading-relaxed text-white/80">
+              Explore doctoral research at Rajagiri College of Social Sciences (Autonomous), or sign
+              in to manage your coursework, research milestones and submissions.
+            </p>
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                href="#admissions"
+                className="rounded-lg bg-[#ECD089] px-5 py-2.5 text-[13px] font-semibold text-[#0A3536] transition hover:bg-[#e5c26b]"
+              >
+                Explore doctoral admissions
+              </a>
+              <Link
+                to="/sign-in"
+                className="rounded-lg border border-white/30 px-5 py-2.5 text-[13px] font-semibold text-white transition hover:bg-white/10"
+              >
+                Sign in to portal
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-6">
+            <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-[#05292A] shadow-xl">
+              <img
+                src="/images/campus.jpg"
+                alt="Rajagiri Campus Kalamassery"
+                className="h-[310px] w-full object-cover"
+              />
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#042324]/95 via-[#042324]/60 to-transparent px-5 pb-4 pt-12">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/90">
+                  RAJAGIRI CAMPUS &nbsp;/&nbsp; KALAMASSERY, KERALA
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 01 / ABOUT RAJAGIRI */}
+      <section id="about" className="relative overflow-hidden border-b border-[#d9e8e4] bg-[#DFECE9]">
+        <img
+          src="/images/campus.jpg"
+          alt=""
+          className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20"
+        />
+        <div className="relative mx-auto grid max-w-[1120px] items-center gap-8 px-6 py-12 lg:grid-cols-12">
+          <div className="space-y-3 lg:col-span-7">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#175556]">
+              01 &nbsp;/&nbsp; ABOUT RAJAGIRI
+            </p>
+            <h2 className="text-[32px] font-bold leading-tight text-[#113132]">
+              Doctoral education at Rajagiri
+            </h2>
+            <p className="max-w-[560px] text-[14px] leading-relaxed text-[#3F5D5E]">
+              Based in Kalamassery, Kerala, Rajagiri College of Social Sciences (Autonomous) supports
+              doctoral research through its Doctoral Centre.
+            </p>
+          </div>
+          <div className="lg:col-span-5">
+            <div className="rounded-2xl border border-[#cde0db] bg-[#EAF4F1]/90 p-6 shadow-card backdrop-blur-sm">
+              <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#16595A]">
+                SOCIAL WORK DOCTORAL CENTRE
+              </p>
+              <h3 className="mt-1.5 text-[20px] font-bold text-[#102E2F]">
+                Recognised since 1988
+              </h3>
+              <p className="mt-2 text-[13px] leading-relaxed text-[#4C6A6B]">
+                Mahatma Gandhi University recognises the centre for research in Social Work, Sociology
+                and allied Social Sciences.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 02 / RESEARCH DISCIPLINES */}
+      <section id="research" className="bg-[#EEF6F4] py-14">
+        <div className="mx-auto max-w-[1120px] px-6">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#175556]">
+            02 &nbsp;/&nbsp; RESEARCH DISCIPLINES
+          </p>
+          <h2 className="mt-1.5 text-[30px] font-bold text-[#113132]">Find your research area</h2>
+          <p className="mt-1 text-[14px] text-[#4C6A6B]">
+            Explore the disciplines represented in Rajagiri&apos;s doctoral community.
+          </p>
+
+          <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {DISCIPLINES.map((d) => (
+              <div
+                key={d.num}
+                className="flex items-center gap-3.5 rounded-xl border border-[#d6e7e3] bg-white px-5 py-4 shadow-sm"
+              >
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#E8F3F0] text-[11px] font-bold text-[#165758]">
+                  {d.num}
+                </span>
+                <span className="text-[14px] font-bold text-[#113132]">{d.name}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 03 / PROSPECTIVE SCHOLARS */}
+      <section id="admissions" className="border-y border-[#ddebe7] bg-[#F6FBFA] py-14">
+        <div className="mx-auto max-w-[1120px] px-6">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#175556]">
+            03 &nbsp;/&nbsp; PROSPECTIVE SCHOLARS
+          </p>
+          <h2 className="mt-1.5 text-[30px] font-bold text-[#113132]">Planning to apply?</h2>
+          <p className="mt-1 text-[14px] text-[#4C6A6B]">
+            Use the current official admission notice to confirm eligibility, requirements and dates
+            for your programme.
+          </p>
+
+          <div className="mt-7 grid gap-5 md:grid-cols-3">
+            {APPLICATION_STEPS.map((item) => (
+              <div
+                key={item.step}
+                className="rounded-xl border border-[#d9e9e5] bg-[#F3F9F7] p-6 shadow-sm"
+              >
+                <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#286364]">
+                  {item.step}
+                </p>
+                <h3 className="mt-2 text-[17px] font-bold text-[#113132]">{item.title}</h3>
+                <p className="mt-2 text-[13px] leading-relaxed text-[#4C6A6B]">{item.body}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-5 flex flex-wrap items-center gap-4 rounded-xl border border-[#eeddb4] bg-[#FCF0D4] px-5 py-3.5 text-[13px]">
+            <span className="font-bold text-[#49360D]">Admissions enquiries</span>
+            <a
+              href="mailto:rcssadmission@rajagiri.edu"
+              className="font-medium text-[#5A4618] hover:underline"
+            >
+              rcssadmission@rajagiri.edu
+            </a>
+          </div>
+        </div>
+      </section>
+
+      {/* 04 / CURRENT SCHOLARS */}
+      <section className="bg-[#EEF6F4] py-14">
+        <div className="mx-auto max-w-[1120px] px-6">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#175556]">
+            04 &nbsp;/&nbsp; CURRENT SCHOLARS
+          </p>
+          <h2 className="mt-1.5 text-[30px] font-bold text-[#113132]">
+            Manage your PhD in one place
+          </h2>
+          <p className="mt-1 text-[14px] text-[#4C6A6B]">
+            The portal brings academic work, research records and deadlines together.
+          </p>
+
+          <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {PORTAL_MODULES.map((m) => (
+              <div
+                key={m.title}
+                className="rounded-xl border border-[#d5e7e2] bg-[#E8F3F0] p-5"
+              >
+                <span className="mb-3 block h-0.5 w-4 rounded-full bg-[#196364]" />
+                <h3 className="text-[15px] font-bold text-[#113132]">{m.title}</h3>
+                <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#4C6A6B]">{m.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Portal Access CTA */}
+      <section className="bg-[#EEF6F4] pb-14 pt-4">
+        <div className="mx-auto max-w-[1120px] px-6">
+          <div className="flex flex-col gap-5 rounded-2xl bg-[#073B3C] px-8 py-8 text-white sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#E6C677]">
+                PORTAL ACCESS
+              </p>
+              <h2 className="mt-1.5 text-[24px] font-bold">
+                Already part of the Doctoral Centre?
+              </h2>
+              <p className="mt-1 text-[13px] text-white/80">
+                Scholars, research guides and administrators can sign in with their institutional
+                account.
+              </p>
+            </div>
+            <Link
+              to="/sign-in"
+              className="shrink-0 rounded-lg bg-[#ECD089] px-5 py-2.5 text-[13px] font-semibold text-[#0A3536] transition hover:bg-[#e5c26b]"
+            >
+              Sign in to portal
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer id="contact" className="bg-[#05292A] text-white">
+        <div className="mx-auto max-w-[1120px] px-6 py-10">
+          <div className="flex flex-col justify-between gap-8 md:flex-row">
+            <div className="space-y-3">
+              <div className="inline-block rounded-lg bg-white px-2.5 py-1.5">
+                <img
+                  src="/images/rcss-logo.png"
+                  alt="RCSS Rajagiri College of Social Sciences"
+                  className="h-9 w-auto object-contain"
+                />
+              </div>
+              <div className="text-[13px] font-bold">
+                Rajagiri College of Social Sciences (Autonomous)
+              </div>
+              <div className="text-[12px] text-white/70">
+                PhD Scholar Portal &nbsp;/&nbsp; Doctoral Centre
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-12 text-[12px]">
+              <div className="space-y-1.5">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/60">
+                  CAMPUS
+                </p>
+                <p className="text-white/85">Rajagiri P.O., Kalamassery</p>
+                <p className="text-white/85">Cochin 683104, Kerala</p>
+              </div>
+              <div className="space-y-1.5">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/60">
+                  CONTACT
+                </p>
+                <p className="text-white/85">rcssadmission@rajagiri.edu</p>
+                <p className="font-semibold text-white">rajagiri.edu</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="mt-8 border-t border-white/15 pt-4 text-[11px] text-white/65">
+            Rajagiri College of Social Sciences &nbsp;/&nbsp; Doctoral Centre
+          </div>
+        </div>
+      </footer>
+    </div>
+  )
+}

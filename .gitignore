@@ -25,3 +25,14 @@ backend/.env
 backend/db.sqlite3
 __pycache__/
 *.pyc
+
+
+venv/
+.venv/
+__pycache__/
+*.pyc
+.env
+db.sqlite3
+media/
+staticfiles/
+.pytest_cache/

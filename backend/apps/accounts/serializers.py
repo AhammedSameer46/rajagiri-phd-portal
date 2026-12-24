@@ -1,18 +1,17 @@
 from rest_framework import serializers
+
 from .models import User
+from .roles import get_portal_roles
 
 
 class UserSerializer(serializers.ModelSerializer):
 
-    roles = serializers.SlugRelatedField(
-        source="groups",
-        many=True,
-        read_only=True,
-        slug_field="name"
-    )
+    roles = serializers.SerializerMethodField()
 
     class Meta:
+
         model = User
+
         fields = [
             "id",
             "username",
@@ -21,4 +20,9 @@ class UserSerializer(serializers.ModelSerializer):
             "last_name",
             "roles",
         ]
+
         read_only_fields = fields
+
+    def get_roles(self, obj):
+
+        return get_portal_roles(obj)

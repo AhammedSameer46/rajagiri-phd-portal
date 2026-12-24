@@ -474,6 +474,9 @@ constraint conflict.
 Automated migration compatibility for fresh
 deployments remains to be addressed.
 
+
+
+
 ## 15. Planned Account Onboarding Workflow
 
 ### New Scholars
@@ -558,8 +561,8 @@ be maintained separately.
 - [x] Cross-role permission testing
 - [x] Unauthenticated access testing
 - [ ] Object-level access control
-- [ ] Automated regression test suite
-
+- [x] Academic API automated regression test suite
+- [ ] Comprehensive authentication regression suite
 ### Academic Administration
 
 - [ ] Department management
@@ -576,6 +579,12 @@ be maintained separately.
 - [ ] Bulk scholar import
 - [ ] Research guide allocation
 - [ ] Guide allocation history
+- [x] Department management
+- [x] Research discipline management
+- [x] Academic year management
+- [x] Admission batch management
+- [x] PhD regulation management
+- [x] Study mode configuration
 
 ### Research Management
 
@@ -595,6 +604,303 @@ be maintained separately.
 - [ ] Database backup and recovery planning
 - [ ] Deployment configuration
 - [ ] Production deployment
+
+
+
+## 18. Academic Master Data Management
+
+The Academic Master Data module provides centralized
+management of academic information required throughout
+the PhD Scholar Management Portal.
+
+The module is implemented inside `apps/academics/`.
+
+### 18.1 Supported Components
+
+| Component | Description |
+|---|---|
+| Department | Institutional academic departments |
+| Research Discipline | Research specialization areas |
+| Academic Year | Academic calendar management |
+| Admission Batch | Admission cycles within academic years |
+| Regulation | PhD regulation versions and effective dates |
+| Study Mode | Full-time and part-time study options |
+
+### 18.2 Database Architecture
+
+| Database Table | Purpose |
+|---|---|
+| academics_department | Department records |
+| academics_researchdiscipline | Research discipline records |
+| academics_researchdiscipline_departments | Department-discipline relationships |
+| academics_academicyear | Academic year records |
+| academics_admissionbatch | Admission batch records |
+| academics_regulation | Regulation records |
+
+Study modes are implemented using Django TextChoices
+and do not require a separate database table.
+
+### 18.3 Database Relationships
+
+- A department can offer multiple research disciplines.
+- A research discipline can belong to multiple departments.
+- An academic year can contain multiple admission batches.
+- Each admission batch belongs to one academic year.
+- Academic years referenced by admission batches are
+  protected against deletion through Django.
+
+The future Scholar model will associate each scholar
+with one department.
+
+### 18.4 Academic API Endpoints
+
+Base URL
+
+`http://127.0.0.1:8000/api/academics/`
+
+| Endpoint | Supported Methods |
+|---|---|
+| departments/ | GET, POST |
+| departments/{id}/ | GET, PUT, PATCH |
+| disciplines/ | GET, POST |
+| disciplines/{id}/ | GET, PUT, PATCH |
+| academic-years/ | GET, POST |
+| academic-years/{id}/ | GET, PUT, PATCH |
+| admission-batches/ | GET, POST |
+| admission-batches/{id}/ | GET, PUT, PATCH |
+| regulations/ | GET, POST |
+| regulations/{id}/ | GET, PUT, PATCH |
+| study-modes/ | GET |
+
+All academic endpoints require JWT authentication
+and a recognized portal role.
+
+### 18.5 Academic Access Control
+
+| Operation | Central Admin | IT Admin | Guide | Scholar |
+|---|---|---|---|---|
+| View active records | Yes | Yes | Yes | Yes |
+| View inactive records | Yes | No | No | No |
+| Create records | Yes | No | No | No |
+| Update records | Yes | No | No | No |
+| Deactivate records | Yes | No | No | No |
+| Reactivate records | Yes | No | No | No |
+| Permanently delete records | No | No | No | No |
+
+Study modes are read-only for all portal roles.
+
+Academic models are registered as read-only in
+Django Administration.
+
+### 18.6 Validation and Data Integrity
+
+The academic module implements the following rules.
+
+- Unique department names and codes.
+- Unique research discipline names and codes.
+- Unique academic year names.
+- Unique regulation codes.
+- Unique admission batch names within an academic year.
+- Academic year end dates must follow start dates.
+- Regulation end dates cannot precede effective dates.
+- Regulation end dates may be empty.
+- Duplicate department assignments are rejected.
+- Research disciplines require at least one department
+  through the API.
+- New assignments to inactive departments are rejected.
+- New admission batches cannot reference inactive years.
+- Permanent deletion is disabled through academic APIs.
+
+### 18.7 Activation and Deactivation
+
+Academic records support soft deactivation using
+the `is_active` field.
+
+Example deactivation request:
+
+```json
+{
+    "is_active": false
+}
+```
+
+Example reactivation request:
+
+```json
+{
+    "is_active": true
+}
+```
+
+Deactivating a department preserves existing research
+discipline relationships.
+
+Inactive departments are excluded from discipline
+relationship responses for non-Central Administrator users.
+
+Deactivating an academic year hides associated admission
+batches from non-Central Administrator users while
+preserving each batch's individual activation status.
+
+### 18.8 Search and Filtering
+
+The API supports search, ordering and pagination.
+
+Example requests:
+
+```http
+GET /api/academics/departments/?search=Commerce
+
+GET /api/academics/departments/?ordering=name
+
+GET /api/academics/departments/?ordering=-name
+
+GET /api/academics/disciplines/?department=1
+
+GET /api/academics/admission-batches/?academic_year=1
+
+GET /api/academics/regulations/?is_active=true
+```
+
+The Central Administrator can filter active and
+inactive records.
+
+Other portal roles receive active records regardless
+of the supplied `is_active` parameter.
+
+### 18.9 Pagination
+
+| Configuration | Value |
+|---|---|
+| Default page size | 20 |
+| Maximum page size | 100 |
+| Page parameter | page |
+| Page size parameter | page_size |
+
+Example request:
+
+```http
+GET /api/academics/departments/?page=1&page_size=10
+```
+
+Paginated responses follow this structure:
+
+```json
+{
+    "count": 0,
+    "next": null,
+    "previous": null,
+    "results": []
+}
+```
+
+The study mode endpoint returns an unpaginated list.
+
+### 18.10 Study Modes
+
+Supported study modes:
+
+```json
+[
+    {
+        "value": "FULL_TIME",
+        "label": "Full-time"
+    },
+    {
+        "value": "PART_TIME",
+        "label": "Part-time"
+    }
+]
+```
+
+### 18.11 Automated Testing
+
+The academic module includes a permanent Django REST
+Framework regression test suite.
+
+Test file:
+
+`apps/academics/tests.py`
+
+Isolated test configuration:
+
+`config/test_settings.py`
+
+Run academic tests:
+
+```powershell
+python manage.py test apps.academics --settings=config.test_settings --verbosity=2
+```
+
+Run all backend tests:
+
+```powershell
+python manage.py test --settings=config.test_settings
+```
+
+Automated testing uses an isolated, in-memory SQLite
+database. Microsoft SQL Server remains the primary
+development database.
+
+Automated test coverage includes:
+
+- JWT-protected endpoint access.
+- Unauthorized access prevention.
+- Central Administrator permissions.
+- Department creation and validation.
+- Duplicate record prevention.
+- Academic year date validation.
+- Admission batch uniqueness.
+- Cross-year batch name reuse.
+- Inactive record visibility.
+- Research discipline relationships.
+- Regulation date validation.
+- Study mode retrieval.
+- Permanent deletion prevention.
+- Search and pagination.
+
+### 18.12 Test Results
+
+| Metric | Result |
+|---|---|
+| Permanent automated tests | 15 |
+| Passed | 15 |
+| Failed | 0 |
+
+Additional manual API integration tests were performed
+against Microsoft SQL Server using PowerShell and SSMS.
+
+### 18.13 Future Academic Integration
+
+The academic master data module will support future
+development of the following features.
+
+- Applicant registration.
+- Application review and approval.
+- Scholar profile management.
+- Research guide profile management.
+- Bulk scholar onboarding.
+- Research guide allocation.
+- Academic regulation assignment.
+- Research progress management.
+- Institutional reporting.
+
+Institution-specific academic rules remain subject
+to confirmation.
+
+## 19. API Documentation
+
+Frontend developers and integration engineers can
+refer to the following documentation.
+
+| Module | Documentation |
+|---|---|
+| Academic Master Data | [Academic API Documentation](docs/ACADEMICS_API.md) |
+
+The documentation includes authentication requirements,
+endpoint specifications, request and response examples,
+role-based permissions, validation rules, pagination,
+filtering and frontend integration examples.
 
 ## 17. Development Notice
 

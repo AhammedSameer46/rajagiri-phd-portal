@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     "corsheaders",
 
     "apps.accounts",
+    "apps.academics.apps.AcademicsConfig",
 ]
 
 

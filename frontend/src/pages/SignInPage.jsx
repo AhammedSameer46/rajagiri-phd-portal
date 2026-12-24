@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { Button, Input } from '../components/UI'
 
 export default function SignInPage() {
   const [userId, setUserId] = useState('')
@@ -72,31 +73,23 @@ export default function SignInPage() {
               </p>
 
               <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-                <div>
-                  <label className="block text-[12px] font-semibold text-[#153536]">
-                    User ID or email
-                  </label>
-                  <input
-                    type="text"
-                    value={userId}
-                    onChange={(e) => setUserId(e.target.value)}
-                    placeholder="Enter your institutional user ID or email"
-                    className="mt-1.5 w-full rounded-lg border border-[#cfe0dc] bg-white px-3.5 py-2.5 text-[13px] text-[#102E2F] placeholder-[#6B8586] focus:border-[#0A4748] focus:outline-none"
-                  />
-                </div>
+                <Input
+                  label="User ID or email"
+                  size="lg"
+                  type="text"
+                  value={userId}
+                  onChange={(e) => setUserId(e.target.value)}
+                  placeholder="Enter your institutional user ID or email"
+                />
 
-                <div>
-                  <label className="block text-[12px] font-semibold text-[#153536]">
-                    Password
-                  </label>
-                  <input
-                    type="password"
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Enter your password"
-                    className="mt-1.5 w-full rounded-lg border border-[#cfe0dc] bg-white px-3.5 py-2.5 text-[13px] text-[#102E2F] placeholder-[#6B8586] focus:border-[#0A4748] focus:outline-none"
-                  />
-                </div>
+                <Input
+                  label="Password"
+                  size="lg"
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter your password"
+                />
 
                 <div>
                   <button
@@ -107,12 +100,9 @@ export default function SignInPage() {
                   </button>
                 </div>
 
-                <button
-                  type="submit"
-                  className="w-full rounded-lg bg-[#084647] py-2.5 text-[13px] font-semibold text-white shadow-sm transition hover:bg-[#063637]"
-                >
+                <Button type="submit" size="lg" className="w-full">
                   Sign in
-                </button>
+                </Button>
               </form>
 
               <div className="mt-6 border-t border-[#d6e7e3] pt-4 text-[12.5px]">

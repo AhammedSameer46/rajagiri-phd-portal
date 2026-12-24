@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import PortalLayout from '../components/PortalLayout'
-import { HeroBanner, SurfaceCard, TabBar } from '../components/UI'
+import { Button, HeroBanner, Input, SurfaceCard, TabBar } from '../components/UI'
 
 const STEPS = [
   { key: '01', label: '01 Personal' },
@@ -13,7 +13,7 @@ const STEPS = [
 ]
 
 export default function RegistrationPage() {
-  const [activeStep, setActiveStep] = useState('05')
+  const [activeStep, setActiveStep] = useState('01')
   const [savedNotice, setSavedNotice] = useState('')
 
   const currentIdx = STEPS.findIndex((s) => s.key === activeStep)
@@ -45,72 +45,53 @@ export default function RegistrationPage() {
             </p>
 
             <div className="mt-4 space-y-4">
-              <div>
-                <label className="block text-[12px] font-semibold text-[#143536]">
-                  Proposed research title
-                </label>
-                <input
-                  type="text"
-                  placeholder="Enter the working title of your research"
-                  className="mt-1.5 w-full rounded-lg border border-[#d4e5e0] bg-white px-3.5 py-2.5 text-[12.5px] text-[#102E2F] placeholder-[#5F7B7C] focus:border-[#0A4748] focus:outline-none"
-                />
-              </div>
+              <Input
+                label="Proposed research title"
+                type="text"
+                placeholder="Enter the working title of your research"
+              />
 
               <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <label className="block text-[12px] font-semibold text-[#143536]">
-                    Research department
-                  </label>
-                  <select
-                    defaultValue=""
-                    className="mt-1.5 w-full rounded-lg border border-[#d4e5e0] bg-white px-3.5 py-2.5 text-[12.5px] text-[#4C6869] focus:border-[#0A4748] focus:outline-none"
-                  >
-                    <option value="">Select a department</option>
-                    <option value="Social Work">Social Work</option>
-                    <option value="Management Studies">Management Studies</option>
-                    <option value="Business Administration">Business Administration</option>
-                    <option value="Computer Science">Computer Science</option>
-                    <option value="Psychology">Psychology</option>
-                    <option value="Biosciences">Biosciences</option>
-                  </select>
-                </div>
+                <Input
+                  as="select"
+                  label="Research department"
+                  muted
+                  defaultValue=""
+                >
+                  <option value="">Select a department</option>
+                  <option value="Social Work">Social Work</option>
+                  <option value="Management Studies">Management Studies</option>
+                  <option value="Business Administration">Business Administration</option>
+                  <option value="Computer Science">Computer Science</option>
+                  <option value="Psychology">Psychology</option>
+                  <option value="Biosciences">Biosciences</option>
+                </Input>
 
-                <div>
-                  <label className="block text-[12px] font-semibold text-[#143536]">
-                    Mode of study
-                  </label>
-                  <select
-                    defaultValue=""
-                    className="mt-1.5 w-full rounded-lg border border-[#d4e5e0] bg-white px-3.5 py-2.5 text-[12.5px] text-[#4C6869] focus:border-[#0A4748] focus:outline-none"
-                  >
-                    <option value="">Select full time or part time</option>
-                    <option value="Full-time">Full-time</option>
-                    <option value="Part-time">Part-time</option>
-                  </select>
-                </div>
+                <Input
+                  as="select"
+                  label="Mode of study"
+                  muted
+                  defaultValue=""
+                >
+                  <option value="">Select full time or part time</option>
+                  <option value="Full-time">Full-time</option>
+                  <option value="Part-time">Part-time</option>
+                </Input>
               </div>
 
-              <div>
-                <label className="block text-[12px] font-semibold text-[#143536]">
-                  Research summary
-                </label>
-                <textarea
-                  rows={3}
-                  placeholder="Briefly describe the research question and scope"
-                  className="mt-1.5 w-full rounded-lg border border-[#d4e5e0] bg-white px-3.5 py-2.5 text-[12.5px] text-[#102E2F] placeholder-[#5F7B7C] focus:border-[#0A4748] focus:outline-none"
-                />
-              </div>
+              <Input
+                as="textarea"
+                label="Research summary"
+                rows={3}
+                placeholder="Briefly describe the research question and scope"
+              />
 
-              <div>
-                <label className="block text-[12px] font-semibold text-[#143536]">
-                  Applicable regulation
-                </label>
-                <input
-                  type="text"
-                  defaultValue="[Regulation year to be confirmed]"
-                  className="mt-1.5 w-full rounded-lg border border-[#d4e5e0] bg-white px-3.5 py-2.5 text-[12.5px] text-[#4F6D6E] focus:border-[#0A4748] focus:outline-none"
-                />
-              </div>
+              <Input
+                label="Applicable regulation"
+                muted
+                type="text"
+                defaultValue="[Regulation year to be confirmed]"
+              />
             </div>
           </div>
         ) : (
@@ -139,37 +120,33 @@ export default function RegistrationPage() {
         )}
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-          <button
-            type="button"
+          <Button
+            variant="secondary"
             onClick={() => setSavedNotice('Draft saved for current registration session.')}
-            className="rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12.5px] font-semibold text-[#133839] hover:bg-[#ECF6F3]"
           >
             Save draft
-          </button>
+          </Button>
 
           <div className="flex items-center gap-2.5">
-            <button
-              type="button"
+            <Button
+              variant="secondary"
               onClick={() => {
                 if (currentIdx > 0) setActiveStep(STEPS[currentIdx - 1].key)
               }}
-              className="rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12.5px] font-semibold text-[#133839] hover:bg-[#ECF6F3]"
             >
               Previous
-            </button>
-            <button
-              type="button"
+            </Button>
+            <Button
               onClick={() => {
                 if (currentIdx < STEPS.length - 1) setActiveStep(STEPS[currentIdx + 1].key)
               }}
-              className="rounded-lg bg-[#0A4748] px-4 py-2 text-[12.5px] font-semibold text-white hover:bg-[#083839]"
             >
               {activeStep === '05'
                 ? 'Next: Documents'
                 : currentIdx < STEPS.length - 1
                   ? `Next: ${STEPS[currentIdx + 1].label.slice(3)}`
                   : 'Submit registration'}
-            </button>
+            </Button>
           </div>
         </div>
       </SurfaceCard>

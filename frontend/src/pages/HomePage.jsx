@@ -1,5 +1,19 @@
-import React from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { Menu, X } from 'lucide-react'
+
+const SECTION_LINKS = [
+  { href: '#about', label: 'About' },
+  { href: '#research', label: 'Research' },
+  { href: '#admissions', label: 'Admissions' },
+  { href: '#contact', label: 'Contact' },
+]
+
+// Shared by the nav bar and the hero so their content edges line up.
+const CONTAINER = 'mx-auto max-w-[1120px] px-6'
+
+// Keeps anchored sections clear of the 64px sticky nav bar.
+const SECTION_ANCHOR = 'scroll-mt-16'
 
 const DISCIPLINES = [
   { num: '01', name: 'Social Work' },
@@ -48,65 +62,99 @@ const PORTAL_MODULES = [
 ]
 
 export default function HomePage() {
+  const [menuOpen, setMenuOpen] = useState(false)
+  const menuButtonRef = useRef(null)
+
+  useEffect(() => {
+    if (!menuOpen) return
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setMenuOpen(false)
+        menuButtonRef.current?.focus()
+      }
+    }
+    document.addEventListener('keydown', handleKeyDown)
+    return () => document.removeEventListener('keydown', handleKeyDown)
+  }, [menuOpen])
+
   return (
     <div className="min-h-screen bg-[#EDF5F3] text-[#102A2B]">
       {/* Top Navbar */}
-      <header className="sticky top-0 z-30 border-b border-[#ddeae6] bg-white/95 backdrop-blur">
-        <div className="mx-auto flex h-[76px] max-w-[1120px] items-center justify-between px-6">
-          <Link to="/" className="flex items-center gap-3.5">
+      <header className="sticky top-0 z-50 h-16 border-b border-[#ddeae6] bg-white">
+        <div className={`${CONTAINER} flex h-full items-center justify-between`}>
+          <Link to="/" className="flex items-center gap-2 sm:gap-3.5">
             <img
               src="/images/rcss-logo.png"
               alt="RCSS Rajagiri College of Social Sciences"
-              className="h-11 w-auto object-contain"
+              className="h-8 w-auto sm:h-11 object-contain"
             />
             <div>
-              <div className="text-[15px] font-bold leading-tight text-[#0D2E2F]">
+              <div className="text-[13px] font-bold leading-tight sm:text-[15px] text-[#0D2E2F]">
                 PhD Scholar Portal
               </div>
-              <div className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#3B6263]">
+              <div className="hidden text-[10px] font-semibold uppercase tracking-[0.14em] text-[#3B6263] sm:block">
                 DOCTORAL CENTRE
               </div>
             </div>
           </Link>
 
-          <nav className="flex items-center gap-7">
-            <a
-              href="#about"
-              className="hidden text-[13px] font-medium text-[#2A4A4B] hover:text-[#083B3D] sm:inline"
-            >
-              About
-            </a>
-            <a
-              href="#research"
-              className="hidden text-[13px] font-medium text-[#2A4A4B] hover:text-[#083B3D] sm:inline"
-            >
-              Research
-            </a>
-            <a
-              href="#admissions"
-              className="hidden text-[13px] font-medium text-[#2A4A4B] hover:text-[#083B3D] sm:inline"
-            >
-              Admissions
-            </a>
-            <a
-              href="#contact"
-              className="hidden text-[13px] font-medium text-[#2A4A4B] hover:text-[#083B3D] sm:inline"
-            >
-              Contact
-            </a>
+          <nav aria-label="Main" className="flex items-center gap-2 sm:gap-7">
+            {SECTION_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="hidden text-[13px] font-medium text-[#2A4A4B] hover:text-[#083B3D] sm:inline"
+              >
+                {link.label}
+              </a>
+            ))}
             <Link
               to="/sign-in"
-              className="rounded-lg bg-[#083F40] px-4 py-2 text-[13px] font-semibold text-white transition hover:bg-[#062F30]"
+              className="whitespace-nowrap rounded-lg bg-[#083F40] px-3 py-2 sm:px-4 text-[13px] font-semibold text-white transition hover:bg-[#062F30]"
             >
               Sign in
             </Link>
+            <button
+              ref={menuButtonRef}
+              type="button"
+              onClick={() => setMenuOpen((open) => !open)}
+              aria-expanded={menuOpen}
+              aria-controls="home-mobile-menu"
+              aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+              className="rounded-lg p-2.5 text-teal-900 transition hover:bg-mint-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 sm:hidden"
+            >
+              {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            </button>
           </nav>
         </div>
+
+        {/* Mobile section menu */}
+        <nav
+          id="home-mobile-menu"
+          aria-label="Page sections"
+          className={`${
+            menuOpen ? 'block' : 'hidden'
+          } absolute inset-x-0 top-full border-b border-t-2 border-b-mint-300 border-t-gold-400 bg-mint-50 px-6 py-2 shadow-card sm:hidden`}
+        >
+          <ul className="divide-y divide-mint-200">
+            {SECTION_LINKS.map((link) => (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="block rounded-lg px-2 py-3 text-[14px] font-semibold text-teal-900 transition hover:bg-mint-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-teal-600"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </header>
 
       {/* Dark Hero */}
       <section className="bg-[#073B3C] text-white">
-        <div className="mx-auto grid max-w-[1120px] items-center gap-10 px-6 py-12 lg:grid-cols-12">
+        <div className={`${CONTAINER} grid items-center gap-10 py-12 lg:grid-cols-12`}>
           <div className="space-y-5 lg:col-span-6">
             <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E6C677]">
               RAJAGIRI COLLEGE OF SOCIAL SCIENCES
@@ -152,7 +200,7 @@ export default function HomePage() {
       </section>
 
       {/* 01 / ABOUT RAJAGIRI */}
-      <section id="about" className="relative overflow-hidden border-b border-[#d9e8e4] bg-[#DFECE9]">
+      <section id="about" className={`${SECTION_ANCHOR} relative overflow-hidden border-b border-[#d9e8e4] bg-[#DFECE9]`}>
         <img
           src="/images/campus.jpg"
           alt=""
@@ -189,7 +237,7 @@ export default function HomePage() {
       </section>
 
       {/* 02 / RESEARCH DISCIPLINES */}
-      <section id="research" className="bg-[#EEF6F4] py-14">
+      <section id="research" className={`${SECTION_ANCHOR} bg-[#EEF6F4] py-14`}>
         <div className="mx-auto max-w-[1120px] px-6">
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#175556]">
             02 &nbsp;/&nbsp; RESEARCH DISCIPLINES
@@ -216,7 +264,7 @@ export default function HomePage() {
       </section>
 
       {/* 03 / PROSPECTIVE SCHOLARS */}
-      <section id="admissions" className="border-y border-[#ddebe7] bg-[#F6FBFA] py-14">
+      <section id="admissions" className={`${SECTION_ANCHOR} border-y border-[#ddebe7] bg-[#F6FBFA] py-14`}>
         <div className="mx-auto max-w-[1120px] px-6">
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#175556]">
             03 &nbsp;/&nbsp; PROSPECTIVE SCHOLARS
@@ -309,7 +357,7 @@ export default function HomePage() {
       </section>
 
       {/* Footer */}
-      <footer id="contact" className="bg-[#05292A] text-white">
+      <footer id="contact" className={`${SECTION_ANCHOR} bg-[#05292A] text-white`}>
         <div className="mx-auto max-w-[1120px] px-6 py-10">
           <div className="flex flex-col justify-between gap-8 md:flex-row">
             <div className="space-y-3">

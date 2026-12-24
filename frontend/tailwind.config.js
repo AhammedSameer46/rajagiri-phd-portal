@@ -6,6 +6,12 @@ export default {
   ],
   theme: {
     extend: {
+      opacity: {
+        92: '0.92',
+      },
+      spacing: {
+        sidebar: '224px',
+      },
       colors: {
         teal: {
           950: '#072E2F',

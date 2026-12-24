@@ -19,6 +19,7 @@ import {
   X,
 } from 'lucide-react'
 import { ROLE_NAV, ROLE_WORKSPACES } from '../data/navigation'
+import rcssEmblem from '../assets/rcss-emblem.png'
 
 const ICONS = {
   grid: LayoutGrid,
@@ -77,20 +78,27 @@ export default function PortalLayout({ role = 'scholar', breadcrumb = 'Overview'
   const sidebarContent = (
     <>
       <div className="px-4 pt-4">
-        <Link
-          to="/"
-          className="block rounded-xl bg-white px-2.5 py-2 shadow-sm"
-          title="Rajagiri PhD Portal Home"
-        >
-          <img
-            src="/images/rcss-logo.png"
-            alt="RCSS Rajagiri College of Social Sciences"
-            className="h-10 w-auto object-contain"
-          />
-        </Link>
-        <p className="mt-3 border-b border-white/15 pb-3 text-[10px] font-semibold uppercase tracking-[0.14em] text-white/75">
-          DOCTORAL CENTRE
-        </p>
+        <div className="border-b border-white/10 pb-4">
+          <Link
+            to="/"
+            className="inline-flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-4 focus-visible:ring-offset-teal-950"
+            title="Rajagiri PhD Portal Home"
+          >
+            <span className="h-10 w-10 shrink-0 overflow-hidden rounded-full bg-white">
+              <img
+                src={rcssEmblem}
+                alt="Rajagiri College of Social Sciences emblem"
+                className="h-full w-full object-contain"
+              />
+            </span>
+            <span className="leading-tight">
+              <span className="block text-[15px] font-semibold text-white">RCSS</span>
+              <span className="mt-0.5 block text-[10px] font-semibold uppercase tracking-[0.14em] text-white/60">
+                Doctoral Centre
+              </span>
+            </span>
+          </Link>
+        </div>
       </div>
 
       <div className="px-4 pt-4">
@@ -116,7 +124,7 @@ export default function PortalLayout({ role = 'scholar', breadcrumb = 'Overview'
   return (
     <div className="flex min-h-screen bg-[#072E2F]">
       {/* Desktop sidebar */}
-      <aside className="hidden w-[224px] shrink-0 flex-col bg-[#072E2F] text-white lg:flex">
+      <aside className="hidden w-sidebar shrink-0 flex-col bg-[#072E2F] text-white lg:flex">
         {sidebarContent}
       </aside>
 

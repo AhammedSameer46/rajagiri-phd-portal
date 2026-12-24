@@ -1,5 +1,87 @@
-import React from 'react'
+import React, { useEffect, useId, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+
+const BUTTON_VARIANTS = {
+  primary: 'bg-teal-850 text-white hover:bg-teal-900 focus-visible:ring-teal-600',
+  secondary:
+    'border border-mint-300 bg-white text-teal-900 hover:bg-mint-100 focus-visible:ring-teal-600',
+  danger: 'bg-red-700 text-white hover:bg-red-800 focus-visible:ring-red-700',
+}
+
+const BUTTON_SIZES = {
+  md: 'px-4 py-2 text-[12.5px]',
+  lg: 'px-4 py-2.5 text-[13px] shadow-sm',
+}
+
+export function Button({
+  variant = 'primary',
+  size = 'md',
+  type = 'button',
+  className = '',
+  children,
+  ...props
+}) {
+  return (
+    <button
+      type={type}
+      className={`rounded-lg font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 ${
+        BUTTON_VARIANTS[variant] || BUTTON_VARIANTS.primary
+      } ${BUTTON_SIZES[size] || BUTTON_SIZES.md} ${className}`}
+      {...props}
+    >
+      {children}
+    </button>
+  )
+}
+
+const INPUT_SIZES = {
+  md: 'text-[12.5px]',
+  lg: 'text-[13px]',
+}
+
+// Labelled form field. Use `as` to render a select or textarea instead of an input.
+export function Input({
+  as: Control = 'input',
+  label,
+  error,
+  id,
+  size = 'md',
+  muted = false,
+  className = '',
+  'aria-describedby': describedBy,
+  ...props
+}) {
+  const generatedId = useId()
+  const fieldId = id || generatedId
+  const errorId = `${fieldId}-error`
+  return (
+    <div className={className}>
+      {label && (
+        <label htmlFor={fieldId} className="block text-[12px] font-semibold text-teal-950">
+          {label}
+        </label>
+      )}
+      <Control
+        {...props}
+        id={fieldId}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={[describedBy, error && errorId].filter(Boolean).join(' ') || undefined}
+        className={`mt-1.5 w-full rounded-lg border bg-white px-3.5 py-2.5 placeholder-teal-950/65 focus:outline-none focus-visible:ring-2 ${
+          INPUT_SIZES[size] || INPUT_SIZES.md
+        } ${muted ? 'text-teal-950/70' : 'text-teal-950'} ${
+          error
+            ? 'border-red-700 focus-visible:ring-red-700'
+            : 'border-mint-300 focus:border-teal-850 focus-visible:ring-teal-600'
+        }`}
+      />
+      {error && (
+        <p id={errorId} className="mt-1 text-[12px] font-medium text-red-700">
+          {error}
+        </p>
+      )}
+    </div>
+  )
+}
 
 export function HeroBanner({
   variant = 'light',
@@ -175,42 +257,105 @@ export function FilterChip({ children, active = false, onClick }) {
   )
 }
 
-export function DataTable({ columns, rows, emptyText }) {
+// On phones the first column stays pinned while the rest of the table scrolls. Borders are
+// separate there because pinned cells paint over collapsed row borders.
+const PINNED_CELL =
+  'max-sm:sticky max-sm:left-0 max-sm:z-10 max-sm:min-w-[120px] max-sm:max-w-[150px]'
+const PINNED_EDGE =
+  "max-sm:after:absolute max-sm:after:inset-y-0 max-sm:after:right-0 max-sm:after:w-px max-sm:after:bg-mint-300 max-sm:after:content-['']"
+
+export function DataTable({ columns, rows, emptyText, label = 'Table' }) {
+  const scrollRef = useRef(null)
+  const [scrollable, setScrollable] = useState(false)
+  const [atEnd, setAtEnd] = useState(false)
+
+  const updateScrollState = () => {
+    const el = scrollRef.current
+    if (!el) return
+    setScrollable(el.scrollWidth > el.clientWidth + 1)
+    setAtEnd(el.scrollLeft + el.clientWidth >= el.scrollWidth - 1)
+  }
+
+  useEffect(() => {
+    const el = scrollRef.current
+    updateScrollState()
+    const observer = new ResizeObserver(updateScrollState)
+    observer.observe(el)
+    observer.observe(el.firstElementChild)
+    return () => observer.disconnect()
+  }, [])
+
+  const pinned = `${PINNED_CELL} ${scrollable ? PINNED_EDGE : ''}`
+
   return (
-    <div className="overflow-x-auto rounded-xl border border-[#d7e8e3] bg-white/90">
-      <table className="w-full border-collapse text-left text-[12.5px]">
-        <thead>
-          <tr className="border-b border-[#d7e8e3] bg-[#EAF4F1]">
-            {columns.map((col, idx) => (
-              <th
-                key={idx}
-                className={`px-4 py-2.5 text-[11.5px] font-semibold text-[#164A4B] ${col.headerClassName || ''}`}
-              >
-                {col.label}
-              </th>
-            ))}
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-[#e4efec]">
-          {rows.length === 0 ? (
-            <tr>
-              <td colSpan={columns.length} className="px-4 py-6 text-center text-[#5E7A7B]">
-                {emptyText || 'No records available.'}
-              </td>
-            </tr>
-          ) : (
-            rows.map((row, rIdx) => (
-              <tr key={rIdx} className="transition hover:bg-[#F5FAF8]">
-                {columns.map((col, cIdx) => (
-                  <td key={cIdx} className={`px-4 py-3 text-[#29494A] ${col.cellClassName || ''}`}>
-                    {col.render ? col.render(row) : row[col.key]}
-                  </td>
+    // w-0 + min-w-full fills the parent without letting a wide table stretch the page.
+    <div data-table className="w-0 min-w-full">
+      {scrollable && (
+        <p
+          data-scroll-hint
+          aria-hidden="true"
+          className="mb-1.5 text-right text-[11px] font-semibold text-teal-700 sm:hidden"
+        >
+          Swipe to see more →
+        </p>
+      )}
+      <div className="relative">
+        <div
+          ref={scrollRef}
+          onScroll={updateScrollState}
+          {...(scrollable && { role: 'region', tabIndex: 0, 'aria-label': `${label}, scrolls sideways` })}
+          className="overflow-x-auto rounded-xl border border-[#d7e8e3] bg-white/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
+        >
+          <table className="w-full border-collapse text-left text-[12.5px] max-sm:border-separate max-sm:border-spacing-0">
+            <thead>
+              <tr className="border-b border-[#d7e8e3] bg-[#EAF4F1]">
+                {columns.map((col, idx) => (
+                  <th
+                    key={idx}
+                    className={`px-4 py-2.5 text-[11.5px] font-semibold text-[#164A4B] max-sm:border-b max-sm:border-[#d7e8e3] ${
+                      idx === 0 ? `max-sm:bg-[#EAF4F1] ${pinned}` : ''
+                    } ${col.headerClassName || ''}`}
+                  >
+                    {col.label}
+                  </th>
                 ))}
               </tr>
-            ))
-          )}
-        </tbody>
-      </table>
+            </thead>
+            <tbody className="divide-y divide-[#e4efec]">
+              {rows.length === 0 ? (
+                <tr>
+                  <td colSpan={columns.length} className="px-4 py-6 text-center text-[#5E7A7B]">
+                    {emptyText || 'No records available.'}
+                  </td>
+                </tr>
+              ) : (
+                rows.map((row, rIdx) => (
+                  <tr key={rIdx} className="group transition hover:bg-[#F5FAF8]">
+                    {columns.map((col, cIdx) => (
+                      <td
+                        key={cIdx}
+                        className={`px-4 py-3 text-[#29494A] ${
+                          rIdx > 0 ? 'max-sm:border-t max-sm:border-[#e4efec]' : ''
+                        } ${
+                          cIdx === 0 ? `max-sm:bg-white max-sm:group-hover:bg-mint-50 ${pinned}` : ''
+                        } ${col.cellClassName || ''}`}
+                      >
+                        {col.render ? col.render(row) : row[col.key]}
+                      </td>
+                    ))}
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+        {scrollable && !atEnd && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-px right-px z-20 w-8 rounded-r-xl bg-gradient-to-l from-teal-950/20 to-transparent sm:hidden"
+          />
+        )}
+      </div>
     </div>
   )
 }

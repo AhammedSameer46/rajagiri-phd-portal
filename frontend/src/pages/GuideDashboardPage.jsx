@@ -66,7 +66,7 @@ export default function GuideDashboardPage() {
         />
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         <SurfaceCard className="lg:col-span-8">
           <h2 className="text-[17px] font-bold text-[#102E2F]">Scholar progress</h2>
           <div className="mt-4">

@@ -16,7 +16,7 @@ export const ROLE_NAV = {
     rolePill: 'Applicant',
     showNotifications: false,
     items: [
-      { label: 'Scholar registration', path: '/registration', icon: 'file-text' },
+      { label: 'Scholar registration', path: '/registration', icon: 'file-text', end: true },
     ],
     footerItem: { label: 'Admissions support', path: '/registration/support', icon: 'help' },
   },

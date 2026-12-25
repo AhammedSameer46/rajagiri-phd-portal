@@ -47,11 +47,11 @@ const PROGRESS_REPORTS = [
 function ProgressReportTable() {
   return (
     <SurfaceCard>
-      <h2 className="text-[17px] font-bold text-[#102E2F]">Bi-Annual Progress Reports</h2>
+      <h2 className="text-[17px] font-bold text-ink">Bi-Annual Progress Reports</h2>
       <div className="mt-4">
         <DataTable
           columns={[
-            { label: 'Record', key: 'record', cellClassName: 'font-semibold text-[#102E2F]' },
+            { label: 'Record', key: 'record', cellClassName: 'font-semibold text-ink' },
             { label: 'Type', key: 'type' },
             { label: 'Period / date', key: 'period' },
             {
@@ -85,8 +85,8 @@ export default function ScholarResearchProgressPage() {
       {activeTab === 'Milestones' && (
         <>
           <SurfaceCard>
-            <h2 className="text-[17px] font-bold text-[#102E2F]">Milestone timeline</h2>
-            <p className="mt-1 text-[12.5px] text-[#5B7778]">
+            <h2 className="text-[17px] font-bold text-ink">Milestone timeline</h2>
+            <p className="mt-1 text-[12.5px] text-ink-muted">
               Illustrative progress through the research programme.
             </p>
 
@@ -114,12 +114,12 @@ export default function ScholarResearchProgressPage() {
             </div>
 
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
-              <div className="space-y-2.5 rounded-xl border border-[#dfece8] bg-[#F7FBFA] p-4 text-[12.5px] font-medium text-[#183839]">
+              <div className="space-y-2.5 rounded-xl border border-[#dfece8] bg-[#F7FBFA] p-4 text-[12.5px] font-medium text-ink">
                 {MILESTONES_LEFT.map((m) => (
                   <div key={m}>{m}</div>
                 ))}
               </div>
-              <div className="space-y-2.5 rounded-xl border border-[#dfece8] bg-[#F7FBFA] p-4 text-[12.5px] font-medium text-[#183839]">
+              <div className="space-y-2.5 rounded-xl border border-[#dfece8] bg-[#F7FBFA] p-4 text-[12.5px] font-medium text-ink">
                 {MILESTONES_RIGHT.map((m) => (
                   <div key={m}>{m}</div>
                 ))}
@@ -135,7 +135,7 @@ export default function ScholarResearchProgressPage() {
 
       {activeTab === 'Publications' && (
         <SurfaceCard>
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Publications</h2>
+          <h2 className="text-[17px] font-bold text-ink">Publications</h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <FieldBox label="Publication title" value="[Full title]" />
             <FieldBox
@@ -162,7 +162,7 @@ export default function ScholarResearchProgressPage() {
 
       {activeTab === 'Seminars & Conferences' && (
         <SurfaceCard>
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Seminars &amp; Conferences</h2>
+          <h2 className="text-[17px] font-bold text-ink">Seminars &amp; Conferences</h2>
           <p className="mt-2 text-[12px] font-medium leading-relaxed text-[#145152]">
             National seminars · International seminars · National conferences · International
             conferences · Paper presentations · Poster presentations · Invited talks · Research
@@ -189,7 +189,7 @@ export default function ScholarResearchProgressPage() {
 
       {activeTab === 'Achievements & Awards' && (
         <SurfaceCard>
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Achievements &amp; Awards</h2>
+          <h2 className="text-[17px] font-bold text-ink">Achievements &amp; Awards</h2>
           <p className="mt-2 text-[12px] font-medium leading-relaxed text-[#145152]">
             Best Research Paper Award · Best Paper Presentation Award · Research Excellence Award ·
             Fellowship / Scholarship · Research Grants · Patent / Copyright · Academic Awards ·
@@ -214,7 +214,7 @@ export default function ScholarResearchProgressPage() {
 
       {activeTab === 'Other Research Activities' && (
         <SurfaceCard>
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Other Research Activities</h2>
+          <h2 className="text-[17px] font-bold text-ink">Other Research Activities</h2>
           <p className="mt-2 text-[12px] font-medium leading-relaxed text-[#145152]">
             Faculty Development Programmes (FDP) · Research Methodology Workshops · Research Ethics
             Training · Capacity Building Programmes · Short-term Training Programmes · Research

@@ -55,8 +55,8 @@ export default function GuideProgressReviewsPage() {
       />
 
       <SurfaceCard>
-        <h2 className="text-[17px] font-bold text-[#102E2F]">Review queue</h2>
-        <p className="mt-1 text-[12.5px] text-[#5B7778]">
+        <h2 className="text-[17px] font-bold text-ink">Review queue</h2>
+        <p className="mt-1 text-[12.5px] text-ink-muted">
           Prioritise reports awaiting feedback or action.
         </p>
 
@@ -74,7 +74,7 @@ export default function GuideProgressReviewsPage() {
               {
                 label: 'Scholar / report',
                 key: 'title',
-                cellClassName: 'font-semibold text-[#102E2F]',
+                cellClassName: 'font-semibold text-ink',
               },
               { label: 'Registration no.', key: 'regNo' },
               { label: 'Review period', key: 'period' },
@@ -100,19 +100,19 @@ export default function GuideProgressReviewsPage() {
       </SurfaceCard>
 
       <SurfaceCard>
-        <h2 className="text-[17px] font-bold text-[#102E2F]">Review checklist</h2>
+        <h2 className="text-[17px] font-bold text-ink">Review checklist</h2>
         <div className="mt-3 divide-y divide-[#dbeae6]">
           <div className="py-3 first:pt-1">
-            <div className="text-[13px] font-bold text-[#133334]">
+            <div className="text-[13px] font-bold text-ink">
               Check progress against milestones
             </div>
-            <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+            <p className="mt-0.5 text-[12.5px] text-ink-muted">
               Summarise work completed and any delays.
             </p>
           </div>
           <div className="py-3 last:pb-1">
-            <div className="text-[13px] font-bold text-[#133334]">Record feedback</div>
-            <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+            <div className="text-[13px] font-bold text-ink">Record feedback</div>
+            <p className="mt-0.5 text-[12.5px] text-ink-muted">
               Document comments and agreed next actions.
             </p>
           </div>

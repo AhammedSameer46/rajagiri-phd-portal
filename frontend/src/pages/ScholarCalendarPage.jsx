@@ -44,12 +44,12 @@ export default function ScholarCalendarPage() {
         <>
           <div className="grid gap-5 lg:grid-cols-12">
             <SurfaceCard className="lg:col-span-8">
-              <h2 className="text-[17px] font-bold text-[#102E2F]">Upcoming schedule</h2>
-              <p className="mt-1 text-[12.5px] text-[#5B7778]">Agenda view</p>
+              <h2 className="text-[17px] font-bold text-ink">Upcoming schedule</h2>
+              <p className="mt-1 text-[12.5px] text-ink-muted">Agenda view</p>
               <div className="mt-4">
                 <DataTable
                   columns={[
-                    { label: 'Event', key: 'event', cellClassName: 'font-semibold text-[#102E2F]' },
+                    { label: 'Event', key: 'event', cellClassName: 'font-semibold text-ink' },
                     { label: 'Category', key: 'category' },
                     { label: 'Date', key: 'date' },
                   ]}
@@ -59,13 +59,13 @@ export default function ScholarCalendarPage() {
             </SurfaceCard>
 
             <SurfaceCard className="lg:col-span-4">
-              <h2 className="text-[17px] font-bold text-[#102E2F]">Alerts</h2>
+              <h2 className="text-[17px] font-bold text-ink">Alerts</h2>
               <div className="mt-3 divide-y divide-[#dbeae6]">
                 {ALERTS.map((a) => (
                   <div key={a.title} className="flex items-center justify-between gap-3 py-3.5">
                     <div>
-                      <div className="text-[12.5px] font-bold text-[#133334]">{a.title}</div>
-                      <div className="text-[12px] text-[#5B7778]">{a.subtitle}</div>
+                      <div className="text-[12.5px] font-bold text-ink">{a.title}</div>
+                      <div className="text-[12px] text-ink-muted">{a.subtitle}</div>
                     </div>
                     <StatusBadge tone={a.tone}>{a.status}</StatusBadge>
                   </div>
@@ -75,10 +75,10 @@ export default function ScholarCalendarPage() {
           </div>
 
           <SurfaceCard>
-            <h2 className="text-[17px] font-bold text-[#102E2F]">Doctoral Centre announcements</h2>
+            <h2 className="text-[17px] font-bold text-ink">Doctoral Centre announcements</h2>
             <div className="mt-3">
-              <div className="text-[13px] font-bold text-[#133334]">Academic circulars</div>
-              <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+              <div className="text-[13px] font-bold text-ink">Academic circulars</div>
+              <p className="mt-0.5 text-[12.5px] text-ink-muted">
                 Published notices and schedule updates appear here.
               </p>
             </div>
@@ -88,13 +88,13 @@ export default function ScholarCalendarPage() {
 
       {activeTab === 'Alerts' && (
         <SurfaceCard>
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Alerts</h2>
+          <h2 className="text-[17px] font-bold text-ink">Alerts</h2>
           <div className="mt-3 divide-y divide-[#dbeae6]">
             {ALERTS.map((a) => (
               <div key={a.title} className="flex items-center justify-between gap-3 py-3.5">
                 <div>
-                  <div className="text-[13px] font-bold text-[#133334]">{a.title}</div>
-                  <div className="text-[12px] text-[#5B7778]">{a.subtitle}</div>
+                  <div className="text-[13px] font-bold text-ink">{a.title}</div>
+                  <div className="text-[12px] text-ink-muted">{a.subtitle}</div>
                 </div>
                 <StatusBadge tone={a.tone}>{a.status}</StatusBadge>
               </div>
@@ -105,10 +105,10 @@ export default function ScholarCalendarPage() {
 
       {activeTab === 'Announcements' && (
         <SurfaceCard>
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Doctoral Centre announcements</h2>
+          <h2 className="text-[17px] font-bold text-ink">Doctoral Centre announcements</h2>
           <div className="mt-3">
-            <div className="text-[13px] font-bold text-[#133334]">Academic circulars</div>
-            <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+            <div className="text-[13px] font-bold text-ink">Academic circulars</div>
+            <p className="mt-0.5 text-[12.5px] text-ink-muted">
               Published notices and schedule updates appear here.
             </p>
           </div>

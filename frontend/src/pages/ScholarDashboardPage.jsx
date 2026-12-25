@@ -105,8 +105,8 @@ export default function ScholarDashboardPage() {
       {/* Action list & Notifications */}
       <div className="grid gap-5 lg:grid-cols-12">
         <SurfaceCard className="lg:col-span-8">
-          <h2 className="text-[17px] font-bold text-[#102E2F]">My action list</h2>
-          <p className="mt-1 text-[12.5px] text-[#5B7778]">See what needs your attention.</p>
+          <h2 className="text-[17px] font-bold text-ink">My action list</h2>
+          <p className="mt-1 text-[12.5px] text-ink-muted">See what needs your attention.</p>
 
           <div className="mt-4 divide-y divide-[#dbeae6]">
             {ACTION_ITEMS.map((item) => (
@@ -115,8 +115,8 @@ export default function ScholarDashboardPage() {
                 className="flex items-center justify-between gap-4 py-3.5 first:pt-2 last:pb-1"
               >
                 <div>
-                  <div className="text-[13px] font-bold text-[#113132]">{item.title}</div>
-                  <div className="text-[12px] text-[#5B7778]">{item.subtitle}</div>
+                  <div className="text-[13px] font-bold text-ink">{item.title}</div>
+                  <div className="text-[12px] text-ink-muted">{item.subtitle}</div>
                 </div>
                 <StatusBadge tone={item.tone}>{item.status}</StatusBadge>
               </div>
@@ -125,10 +125,10 @@ export default function ScholarDashboardPage() {
         </SurfaceCard>
 
         <SurfaceCard className="lg:col-span-4">
-          <h2 className="text-[17px] font-bold leading-snug text-[#102E2F]">
+          <h2 className="text-[17px] font-bold leading-snug text-ink">
             Notifications and announcements
           </h2>
-          <ul className="mt-4 space-y-3 text-[12.5px] font-medium text-[#1F4243]">
+          <ul className="mt-4 space-y-3 text-[12.5px] font-medium text-ink">
             {ANNOUNCEMENTS.map((text) => (
               <li key={text} className="leading-snug">
                 {text}
@@ -140,13 +140,13 @@ export default function ScholarDashboardPage() {
 
       {/* Quick links */}
       <SurfaceCard>
-        <h2 className="text-[17px] font-bold text-[#102E2F]">Quick links</h2>
+        <h2 className="text-[17px] font-bold text-ink">Quick links</h2>
         <div className="mt-4 flex flex-wrap gap-3">
           {QUICK_LINKS.map((link) => (
             <Link
               key={link.label}
               to={link.to}
-              className="rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12.5px] font-semibold text-[#113A3B] transition hover:bg-[#ECF6F3]"
+              className="rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12.5px] font-semibold text-ink transition hover:bg-[#ECF6F3]"
             >
               {link.label}
             </Link>

@@ -43,8 +43,8 @@ export default function ResearchResourcesPage() {
       />
 
       <SurfaceCard>
-        <h2 className="text-[17px] font-bold text-[#102E2F]">Resource directory</h2>
-        <p className="mt-1 text-[12.5px] text-[#5B7778]">Browse resources by topic.</p>
+        <h2 className="text-[17px] font-bold text-ink">Resource directory</h2>
+        <p className="mt-1 text-[12.5px] text-ink-muted">Browse resources by topic.</p>
 
         <div className="mt-4 flex flex-wrap gap-2">
           {TOPICS.map((t) => (
@@ -57,7 +57,7 @@ export default function ResearchResourcesPage() {
         <div className="mt-4">
           <DataTable
             columns={[
-              { label: 'Resource', key: 'resource', cellClassName: 'font-semibold text-[#102E2F]' },
+              { label: 'Resource', key: 'resource', cellClassName: 'font-semibold text-ink' },
               { label: 'Topic', key: 'topic' },
               { label: 'Type', key: 'type' },
               {
@@ -79,17 +79,17 @@ export default function ResearchResourcesPage() {
 
       <div className="grid gap-5 lg:grid-cols-2">
         <SurfaceCard>
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Coursework materials</h2>
+          <h2 className="text-[17px] font-bold text-ink">Coursework materials</h2>
           <div className="mt-3 divide-y divide-[#dbeae6]">
             <div className="py-3 first:pt-1">
-              <div className="text-[13px] font-bold text-[#133334]">Syllabus and reading lists</div>
-              <p className="mt-0.5 text-[12px] text-[#5B7778]">
+              <div className="text-[13px] font-bold text-ink">Syllabus and reading lists</div>
+              <p className="mt-0.5 text-[12px] text-ink-muted">
                 See the resources provided for registered courses.
               </p>
             </div>
             <div className="py-3 last:pb-1">
-              <div className="text-[13px] font-bold text-[#133334]">Recorded sessions</div>
-              <p className="mt-0.5 text-[12px] text-[#5B7778]">
+              <div className="text-[13px] font-bold text-ink">Recorded sessions</div>
+              <p className="mt-0.5 text-[12px] text-ink-muted">
                 Look for recordings where available.
               </p>
             </div>
@@ -97,19 +97,19 @@ export default function ResearchResourcesPage() {
         </SurfaceCard>
 
         <SurfaceCard>
-          <h2 className="text-[17px] font-bold text-[#102E2F]">
+          <h2 className="text-[17px] font-bold text-ink">
             Databases and reference tools
           </h2>
           <div className="mt-3 divide-y divide-[#dbeae6]">
             <div className="py-3 first:pt-1">
-              <div className="text-[13px] font-bold text-[#133334]">Library databases</div>
-              <p className="mt-0.5 text-[12px] text-[#5B7778]">
+              <div className="text-[13px] font-bold text-ink">Library databases</div>
+              <p className="mt-0.5 text-[12px] text-ink-muted">
                 Check the college library for available access.
               </p>
             </div>
             <div className="py-3 last:pb-1">
-              <div className="text-[13px] font-bold text-[#133334]">Reference management</div>
-              <p className="mt-0.5 text-[12px] text-[#5B7778]">
+              <div className="text-[13px] font-bold text-ink">Reference management</div>
+              <p className="mt-0.5 text-[12px] text-ink-muted">
                 Find guidance on citations and bibliographies.
               </p>
             </div>

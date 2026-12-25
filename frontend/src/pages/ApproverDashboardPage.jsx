@@ -72,8 +72,8 @@ export default function ApproverDashboardPage() {
       </div>
 
       <SurfaceCard>
-        <h2 className="text-[17px] font-bold text-[#102E2F]">Decisions queue</h2>
-        <p className="mt-1 text-[12.5px] text-[#5B7778]">
+        <h2 className="text-[17px] font-bold text-ink">Decisions queue</h2>
+        <p className="mt-1 text-[12.5px] text-ink-muted">
           Only designated or escalated records are shown.
         </p>
 
@@ -95,7 +95,7 @@ export default function ApproverDashboardPage() {
               {
                 label: 'Case',
                 key: 'caseTitle',
-                cellClassName: 'font-semibold text-[#102E2F]',
+                cellClassName: 'font-semibold text-ink',
               },
               { label: 'Review history', key: 'history' },
               {
@@ -121,19 +121,19 @@ export default function ApproverDashboardPage() {
 
       <div className="grid gap-5 lg:grid-cols-2">
         <SurfaceCard>
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Decision record</h2>
+          <h2 className="text-[17px] font-bold text-ink">Decision record</h2>
           <div className="mt-3 divide-y divide-[#dbeae6]">
             <div className="py-3 first:pt-1">
-              <div className="text-[13px] font-bold text-[#133334]">Review supporting history</div>
-              <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+              <div className="text-[13px] font-bold text-ink">Review supporting history</div>
+              <p className="mt-0.5 text-[12.5px] text-ink-muted">
                 Read verification notes and recommendations.
               </p>
             </div>
             <div className="py-3 last:pb-1">
-              <div className="text-[13px] font-bold text-[#133334]">
+              <div className="text-[13px] font-bold text-ink">
                 Record outcome and rationale
               </div>
-              <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+              <p className="mt-0.5 text-[12.5px] text-ink-muted">
                 Retain the approver, outcome and date.
               </p>
             </div>
@@ -141,17 +141,17 @@ export default function ApproverDashboardPage() {
         </SurfaceCard>
 
         <SurfaceCard>
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Authority check</h2>
+          <h2 className="text-[17px] font-bold text-ink">Authority check</h2>
           <div className="mt-3 divide-y divide-[#dbeae6]">
             <div className="py-3 first:pt-1">
-              <div className="text-[13px] font-bold text-[#133334]">Designated decisions only</div>
-              <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+              <div className="text-[13px] font-bold text-ink">Designated decisions only</div>
+              <p className="mt-0.5 text-[12.5px] text-ink-muted">
                 Refer to the applicable approval procedure.
               </p>
             </div>
             <div className="py-3 last:pb-1">
-              <div className="text-[13px] font-bold text-[#133334]">Revision path</div>
-              <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+              <div className="text-[13px] font-bold text-ink">Revision path</div>
+              <p className="mt-0.5 text-[12.5px] text-ink-muted">
                 Include actionable reasons when returning a case.
               </p>
             </div>

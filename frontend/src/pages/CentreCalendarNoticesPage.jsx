@@ -42,8 +42,8 @@ export default function CentreCalendarNoticesPage() {
       />
 
       <SurfaceCard>
-        <h2 className="text-[17px] font-bold text-[#102E2F]">Academic schedule</h2>
-        <p className="mt-1 text-[12.5px] text-[#5B7778]">
+        <h2 className="text-[17px] font-bold text-ink">Academic schedule</h2>
+        <p className="mt-1 text-[12.5px] text-ink-muted">
           Official event dates are set by the Doctoral Centre.
         </p>
 
@@ -65,7 +65,7 @@ export default function CentreCalendarNoticesPage() {
               {
                 label: 'Event or notice',
                 key: 'event',
-                cellClassName: 'font-semibold text-[#102E2F]',
+                cellClassName: 'font-semibold text-ink',
               },
               { label: 'Category', key: 'category' },
               { label: 'Audience', key: 'audience' },
@@ -78,13 +78,13 @@ export default function CentreCalendarNoticesPage() {
 
       <div className="grid gap-5 lg:grid-cols-2">
         <SurfaceCard>
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Notice drafts</h2>
+          <h2 className="text-[17px] font-bold text-ink">Notice drafts</h2>
           <div className="mt-3 divide-y divide-[#dbeae6]">
             {DRAFTS.map((d) => (
               <div key={d.title} className="flex items-center justify-between gap-3 py-3 first:pt-1">
                 <div>
-                  <div className="text-[13px] font-bold text-[#133334]">{d.title}</div>
-                  <div className="text-[12px] text-[#5B7778]">{d.audience}</div>
+                  <div className="text-[13px] font-bold text-ink">{d.title}</div>
+                  <div className="text-[12px] text-ink-muted">{d.audience}</div>
                 </div>
                 <StatusBadge tone="teal">Draft</StatusBadge>
               </div>
@@ -93,21 +93,21 @@ export default function CentreCalendarNoticesPage() {
         </SurfaceCard>
 
         <SurfaceCard>
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Publishing checklist</h2>
+          <h2 className="text-[17px] font-bold text-ink">Publishing checklist</h2>
           <div className="mt-3 divide-y divide-[#dbeae6]">
             <div className="py-3 first:pt-1">
-              <div className="text-[13px] font-bold text-[#133334]">
+              <div className="text-[13px] font-bold text-ink">
                 Confirm dates and audience
               </div>
-              <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+              <p className="mt-0.5 text-[12.5px] text-ink-muted">
                 Review details before publishing.
               </p>
             </div>
             <div className="py-3 last:pb-1">
-              <div className="text-[13px] font-bold text-[#133334]">
+              <div className="text-[13px] font-bold text-ink">
                 Add supporting information
               </div>
-              <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+              <p className="mt-0.5 text-[12.5px] text-ink-muted">
                 Include relevant schedules or instructions.
               </p>
             </div>

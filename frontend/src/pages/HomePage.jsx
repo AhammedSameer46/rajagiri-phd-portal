@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
+import { ButtonLink } from '../components/UI'
 
 const SECTION_LINKS = [
   { href: '#about', label: 'About' },
@@ -9,7 +10,6 @@ const SECTION_LINKS = [
   { href: '#contact', label: 'Contact' },
 ]
 
-// Shared by the nav bar and the hero so their content edges line up.
 const CONTAINER = 'mx-auto max-w-[1120px] px-6'
 
 // Keeps anchored sections clear of the 64px sticky nav bar.
@@ -78,10 +78,10 @@ export default function HomePage() {
   }, [menuOpen])
 
   return (
-    <div className="min-h-screen bg-[#EDF5F3] text-[#102A2B]">
+    <div className="min-h-screen bg-[#EDF5F3] text-ink">
       {/* Top Navbar */}
       <header className="sticky top-0 z-50 h-16 border-b border-[#ddeae6] bg-white">
-        <div className={`${CONTAINER} flex h-full items-center justify-between`}>
+        <div className="flex h-full items-center justify-between px-6 lg:px-8">
           <Link to="/" className="flex items-center gap-2 sm:gap-3.5">
             <img
               src="/images/rcss-logo.png"
@@ -89,21 +89,21 @@ export default function HomePage() {
               className="h-8 w-auto sm:h-11 object-contain"
             />
             <div>
-              <div className="text-[13px] font-bold leading-tight sm:text-[15px] text-[#0D2E2F]">
+              <div className="text-[13px] font-bold leading-tight sm:whitespace-nowrap sm:text-[15px] text-ink">
                 PhD Scholar Portal
               </div>
-              <div className="hidden text-[10px] font-semibold uppercase tracking-[0.14em] text-[#3B6263] sm:block">
+              <div className="hidden whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.14em] text-ink-muted sm:block">
                 DOCTORAL CENTRE
               </div>
             </div>
           </Link>
 
-          <nav aria-label="Main" className="flex items-center gap-2 sm:gap-7">
+          <nav aria-label="Main" className="flex items-center gap-2 md:gap-7">
             {SECTION_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="hidden text-[13px] font-medium text-[#2A4A4B] hover:text-[#083B3D] sm:inline"
+                className="hidden text-[13px] font-medium text-ink-muted hover:text-[#083B3D] md:inline"
               >
                 {link.label}
               </a>
@@ -121,7 +121,7 @@ export default function HomePage() {
               aria-expanded={menuOpen}
               aria-controls="home-mobile-menu"
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-              className="rounded-lg p-2.5 text-teal-900 transition hover:bg-mint-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 sm:hidden"
+              className="rounded-lg p-2.5 text-teal-900 transition hover:bg-mint-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 md:hidden"
             >
               {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -134,7 +134,7 @@ export default function HomePage() {
           aria-label="Page sections"
           className={`${
             menuOpen ? 'block' : 'hidden'
-          } absolute inset-x-0 top-full border-b border-t-2 border-b-mint-300 border-t-gold-400 bg-mint-50 px-6 py-2 shadow-card sm:hidden`}
+          } absolute inset-x-0 top-full border-b border-t-2 border-b-mint-300 border-t-gold-400 bg-mint-50 px-6 py-2 shadow-card md:hidden`}
         >
           <ul className="divide-y divide-mint-200">
             {SECTION_LINKS.map((link) => (
@@ -166,7 +166,7 @@ export default function HomePage() {
               Explore doctoral research at Rajagiri College of Social Sciences (Autonomous), or sign
               in to manage your coursework, research milestones and submissions.
             </p>
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-col flex-wrap gap-3 pt-1 text-center sm:flex-row">
               <a
                 href="#admissions"
                 className="rounded-lg bg-[#ECD089] px-5 py-2.5 text-[13px] font-semibold text-[#0A3536] transition hover:bg-[#e5c26b]"
@@ -178,6 +178,12 @@ export default function HomePage() {
                 className="rounded-lg border border-white/30 px-5 py-2.5 text-[13px] font-semibold text-white transition hover:bg-white/10"
               >
                 Sign in to portal
+              </Link>
+              <Link
+                to="/applicant/register"
+                className="rounded-lg border border-white/30 px-5 py-2.5 text-[13px] font-semibold text-white transition hover:bg-white/10"
+              >
+                New scholar registration
               </Link>
             </div>
           </div>
@@ -211,10 +217,10 @@ export default function HomePage() {
             <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#175556]">
               01 &nbsp;/&nbsp; ABOUT RAJAGIRI
             </p>
-            <h2 className="text-[32px] font-bold leading-tight text-[#113132]">
+            <h2 className="text-[32px] font-bold leading-tight text-ink">
               Doctoral education at Rajagiri
             </h2>
-            <p className="max-w-[560px] text-[14px] leading-relaxed text-[#3F5D5E]">
+            <p className="max-w-[560px] text-[14px] leading-relaxed text-ink-muted">
               Based in Kalamassery, Kerala, Rajagiri College of Social Sciences (Autonomous) supports
               doctoral research through its Doctoral Centre.
             </p>
@@ -224,10 +230,10 @@ export default function HomePage() {
               <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#16595A]">
                 SOCIAL WORK DOCTORAL CENTRE
               </p>
-              <h3 className="mt-1.5 text-[20px] font-bold text-[#102E2F]">
+              <h3 className="mt-1.5 text-[20px] font-bold text-ink">
                 Recognised since 1988
               </h3>
-              <p className="mt-2 text-[13px] leading-relaxed text-[#4C6A6B]">
+              <p className="mt-2 text-[13px] leading-relaxed text-ink-muted">
                 Mahatma Gandhi University recognises the centre for research in Social Work, Sociology
                 and allied Social Sciences.
               </p>
@@ -242,8 +248,8 @@ export default function HomePage() {
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#175556]">
             02 &nbsp;/&nbsp; RESEARCH DISCIPLINES
           </p>
-          <h2 className="mt-1.5 text-[30px] font-bold text-[#113132]">Find your research area</h2>
-          <p className="mt-1 text-[14px] text-[#4C6A6B]">
+          <h2 className="mt-1.5 text-[30px] font-bold text-ink">Find your research area</h2>
+          <p className="mt-1 text-[14px] text-ink-muted">
             Explore the disciplines represented in Rajagiri&apos;s doctoral community.
           </p>
 
@@ -256,7 +262,7 @@ export default function HomePage() {
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#E8F3F0] text-[11px] font-bold text-[#165758]">
                   {d.num}
                 </span>
-                <span className="text-[14px] font-bold text-[#113132]">{d.name}</span>
+                <span className="text-[14px] font-bold text-ink">{d.name}</span>
               </div>
             ))}
           </div>
@@ -269,8 +275,8 @@ export default function HomePage() {
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#175556]">
             03 &nbsp;/&nbsp; PROSPECTIVE SCHOLARS
           </p>
-          <h2 className="mt-1.5 text-[30px] font-bold text-[#113132]">Planning to apply?</h2>
-          <p className="mt-1 text-[14px] text-[#4C6A6B]">
+          <h2 className="mt-1.5 text-[30px] font-bold text-ink">Planning to apply?</h2>
+          <p className="mt-1 text-[14px] text-ink-muted">
             Use the current official admission notice to confirm eligibility, requirements and dates
             for your programme.
           </p>
@@ -284,10 +290,24 @@ export default function HomePage() {
                 <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#286364]">
                   {item.step}
                 </p>
-                <h3 className="mt-2 text-[17px] font-bold text-[#113132]">{item.title}</h3>
-                <p className="mt-2 text-[13px] leading-relaxed text-[#4C6A6B]">{item.body}</p>
+                <h3 className="mt-2 text-[17px] font-bold text-ink">{item.title}</h3>
+                <p className="mt-2 text-[13px] leading-relaxed text-ink-muted">{item.body}</p>
               </div>
             ))}
+          </div>
+
+          <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+            <ButtonLink to="/applicant/register" size="lg" className="w-full sm:w-auto sm:px-6">
+              Apply Now
+            </ButtonLink>
+            <ButtonLink
+              to="/applicant/login"
+              variant="secondary"
+              size="lg"
+              className="w-full sm:w-auto sm:px-6"
+            >
+              Applicant Login
+            </ButtonLink>
           </div>
 
           <div className="mt-5 flex flex-wrap items-center gap-4 rounded-xl border border-[#eeddb4] bg-[#FCF0D4] px-5 py-3.5 text-[13px]">
@@ -308,10 +328,10 @@ export default function HomePage() {
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#175556]">
             04 &nbsp;/&nbsp; CURRENT SCHOLARS
           </p>
-          <h2 className="mt-1.5 text-[30px] font-bold text-[#113132]">
+          <h2 className="mt-1.5 text-[30px] font-bold text-ink">
             Manage your PhD in one place
           </h2>
-          <p className="mt-1 text-[14px] text-[#4C6A6B]">
+          <p className="mt-1 text-[14px] text-ink-muted">
             The portal brings academic work, research records and deadlines together.
           </p>
 
@@ -322,8 +342,8 @@ export default function HomePage() {
                 className="rounded-xl border border-[#d5e7e2] bg-[#E8F3F0] p-5"
               >
                 <span className="mb-3 block h-0.5 w-4 rounded-full bg-[#196364]" />
-                <h3 className="text-[15px] font-bold text-[#113132]">{m.title}</h3>
-                <p className="mt-1.5 text-[12.5px] leading-relaxed text-[#4C6A6B]">{m.body}</p>
+                <h3 className="text-[15px] font-bold text-ink">{m.title}</h3>
+                <p className="mt-1.5 text-[12.5px] leading-relaxed text-ink-muted">{m.body}</p>
               </div>
             ))}
           </div>

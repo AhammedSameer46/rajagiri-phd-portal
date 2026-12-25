@@ -1,7 +1,7 @@
 export const ROLE_WORKSPACES = [
   { key: 'home', label: 'Portal Home', path: '/' },
   { key: 'sign-in', label: 'Sign In', path: '/sign-in' },
-  { key: 'applicant', label: 'Applicant', path: '/registration' },
+  { key: 'applicant', label: 'Applicant', path: '/applicant' },
   { key: 'scholar', label: 'Scholar', path: '/scholar' },
   { key: 'guide', label: 'Research guide', path: '/guide' },
   { key: 'centre', label: 'Centre administrator', path: '/centre' },
@@ -14,9 +14,30 @@ export const ROLE_NAV = {
   applicant: {
     roleTitle: 'APPLICANT',
     rolePill: 'Applicant',
+    showNotifications: true,
+    notificationsPath: '/applicant/notifications',
+    hideWorkspaceSwitcher: true,
+    items: [
+      { label: 'Dashboard', path: '/applicant', icon: 'grid', end: true },
+      { label: 'My Profile', path: '/applicant/profile', icon: 'user' },
+      { label: 'Open Admissions', path: '/applicant/admissions', icon: 'calendar' },
+      { label: 'My Applications', path: '/applicant/applications', icon: 'file-text' },
+      { label: 'Academic Qualifications', path: '/applicant/qualifications', icon: 'graduation' },
+      { label: 'My Documents', path: '/applicant/documents', icon: 'folder' },
+      { label: 'Application History', path: '/applicant/history', icon: 'history' },
+      { label: 'Notifications', path: '/applicant/notifications', icon: 'bell' },
+      { label: 'Security', path: '/applicant/security', icon: 'shield' },
+    ],
+    footerItem: { label: 'Logout', path: '/applicant/logout', icon: 'logout' },
+  },
+  // Public admissions support page, for visitors who are not logged in.
+  'applicant-guest': {
+    roleTitle: 'APPLICANT',
+    rolePill: 'Applicant',
     showNotifications: false,
     items: [
-      { label: 'Scholar registration', path: '/registration', icon: 'file-text', end: true },
+      { label: 'Create account', path: '/applicant/register', icon: 'file-text' },
+      { label: 'Applicant login', path: '/applicant/login', icon: 'user' },
     ],
     footerItem: { label: 'Admissions support', path: '/registration/support', icon: 'help' },
   },

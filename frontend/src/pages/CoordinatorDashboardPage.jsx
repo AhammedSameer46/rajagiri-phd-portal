@@ -72,8 +72,8 @@ export default function CoordinatorDashboardPage() {
       </div>
 
       <SurfaceCard>
-        <h2 className="text-[17px] font-bold text-[#102E2F]">Department follow-up</h2>
-        <p className="mt-1 text-[12.5px] text-[#5B7778]">
+        <h2 className="text-[17px] font-bold text-ink">Department follow-up</h2>
+        <p className="mt-1 text-[12.5px] text-ink-muted">
           Example records shown for the coordinator&apos;s assigned department.
         </p>
 
@@ -95,7 +95,7 @@ export default function CoordinatorDashboardPage() {
               {
                 label: 'Scholar / task',
                 key: 'task',
-                cellClassName: 'font-semibold text-[#102E2F]',
+                cellClassName: 'font-semibold text-ink',
               },
               { label: 'Review stage', key: 'stage' },
               {
@@ -121,17 +121,17 @@ export default function CoordinatorDashboardPage() {
 
       <div className="grid gap-5 lg:grid-cols-2">
         <SurfaceCard>
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Coordinator responsibilities</h2>
+          <h2 className="text-[17px] font-bold text-ink">Coordinator responsibilities</h2>
           <div className="mt-3 divide-y divide-[#dbeae6]">
             <div className="py-3 first:pt-1">
-              <div className="text-[13px] font-bold text-[#133334]">Coordinate reviews</div>
-              <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+              <div className="text-[13px] font-bold text-ink">Coordinate reviews</div>
+              <p className="mt-0.5 text-[12.5px] text-ink-muted">
                 Plan meeting logistics with scholars and guides.
               </p>
             </div>
             <div className="py-3 last:pb-1">
-              <div className="text-[13px] font-bold text-[#133334]">Validate department actions</div>
-              <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+              <div className="text-[13px] font-bold text-ink">Validate department actions</div>
+              <p className="mt-0.5 text-[12.5px] text-ink-muted">
                 Record checks within approved department authority.
               </p>
             </div>
@@ -139,17 +139,17 @@ export default function CoordinatorDashboardPage() {
         </SurfaceCard>
 
         <SurfaceCard>
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Scope</h2>
+          <h2 className="text-[17px] font-bold text-ink">Scope</h2>
           <div className="mt-3 divide-y divide-[#dbeae6]">
             <div className="py-3 first:pt-1">
-              <div className="text-[13px] font-bold text-[#133334]">Department records only</div>
-              <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+              <div className="text-[13px] font-bold text-ink">Department records only</div>
+              <p className="mt-0.5 text-[12.5px] text-ink-muted">
                 Other departments are outside this view.
               </p>
             </div>
             <div className="py-3 last:pb-1">
-              <div className="text-[13px] font-bold text-[#133334]">Escalations</div>
-              <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+              <div className="text-[13px] font-bold text-ink">Escalations</div>
+              <p className="mt-0.5 text-[12.5px] text-ink-muted">
                 Route cases that need a designated decision.
               </p>
             </div>

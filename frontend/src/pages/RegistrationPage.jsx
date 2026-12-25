@@ -39,8 +39,8 @@ export default function RegistrationPage() {
       <SurfaceCard>
         {activeStep === '05' ? (
           <div>
-            <h2 className="text-[17px] font-bold text-[#102E2F]">Research information</h2>
-            <p className="mt-1 text-[12.5px] text-[#567374]">
+            <h2 className="text-[17px] font-bold text-ink">Research information</h2>
+            <p className="mt-1 text-[12.5px] text-ink-muted">
               Enter details for your Doctoral Centre record.
             </p>
 
@@ -96,17 +96,17 @@ export default function RegistrationPage() {
           </div>
         ) : (
           <div>
-            <h2 className="text-[17px] font-bold text-[#102E2F]">
+            <h2 className="text-[17px] font-bold text-ink">
               {STEPS[currentIdx]?.label}
             </h2>
-            <p className="mt-1 text-[12.5px] text-[#567374]">
+            <p className="mt-1 text-[12.5px] text-ink-muted">
               Enter details for your Doctoral Centre record.
             </p>
             <div className="mt-4 grid gap-4 sm:grid-cols-2">
-              <div className="rounded-xl border border-[#dfece8] bg-white px-4 py-3 text-[12.5px] text-[#5F7B7C]">
+              <div className="rounded-xl border border-[#dfece8] bg-white px-4 py-3 text-[12.5px] text-ink-muted">
                 Step {activeStep} fields configured by Doctoral Centre admissions.
               </div>
-              <div className="rounded-xl border border-[#dfece8] bg-white px-4 py-3 text-[12.5px] text-[#5F7B7C]">
+              <div className="rounded-xl border border-[#dfece8] bg-white px-4 py-3 text-[12.5px] text-ink-muted">
                 [Official admission record placeholder]
               </div>
             </div>

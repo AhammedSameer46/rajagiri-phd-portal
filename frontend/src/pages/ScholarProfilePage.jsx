@@ -27,14 +27,14 @@ export default function ScholarProfilePage() {
 
           <SurfaceCard className="flex items-center justify-between gap-4 py-4">
             <div>
-              <h2 className="text-[18px] font-bold text-[#102E2F]">Anjali Menon</h2>
-              <p className="text-[12.5px] text-[#5B7778]">Computer Science &nbsp;/&nbsp; PhD scholar</p>
+              <h2 className="text-[18px] font-bold text-ink">Anjali Menon</h2>
+              <p className="text-[12.5px] text-ink-muted">Computer Science &nbsp;/&nbsp; PhD scholar</p>
             </div>
             <StatusBadge tone="green">Active</StatusBadge>
           </SurfaceCard>
 
           <SurfaceCard>
-            <h3 className="text-[17px] font-bold text-[#102E2F]">Personal contact details</h3>
+            <h3 className="text-[17px] font-bold text-ink">Personal contact details</h3>
 
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <FieldBox label="Personal email ID" value="[Current contact details]" />
@@ -59,7 +59,7 @@ export default function ScholarProfilePage() {
               <button
                 type="button"
                 onClick={() => setIsEditing(false)}
-                className="rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12.5px] font-semibold text-[#133839] hover:bg-[#ECF6F3]"
+                className="rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12.5px] font-semibold text-ink hover:bg-[#ECF6F3]"
               >
                 Cancel
               </button>
@@ -75,14 +75,14 @@ export default function ScholarProfilePage() {
         </>
       ) : (
         <>
-          <section className="rounded-2xl border border-[#cde1dc] bg-gradient-to-r from-[#F4FAF8]/95 to-[#E5F2EE]/95 px-7 py-6 text-[#0E2F30] shadow-card backdrop-blur-sm">
+          <section className="rounded-2xl border border-[#cde1dc] bg-gradient-to-r from-[#F4FAF8]/95 to-[#E5F2EE]/95 px-7 py-6 text-ink shadow-card backdrop-blur-sm">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="space-y-1.5">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#125556]">
                   SCHOLAR RECORD
                 </p>
                 <h1 className="text-[28px] font-bold leading-tight tracking-tight">My profile</h1>
-                <p className="text-[13px] text-[#4F6E6F]">
+                <p className="text-[13px] text-ink-muted">
                   View your registration record, academic information and research details.
                 </p>
               </div>
@@ -97,7 +97,7 @@ export default function ScholarProfilePage() {
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12.5px] font-semibold text-[#133839] hover:bg-[#ECF6F3]"
+                  className="rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12.5px] font-semibold text-ink hover:bg-[#ECF6F3]"
                 >
                   Download profile PDF
                 </button>
@@ -107,8 +107,8 @@ export default function ScholarProfilePage() {
 
           <SurfaceCard className="flex items-center justify-between gap-4 py-4">
             <div>
-              <h2 className="text-[18px] font-bold text-[#102E2F]">Anjali Menon</h2>
-              <p className="text-[12.5px] text-[#5B7778]">Computer Science &nbsp;/&nbsp; PhD scholar</p>
+              <h2 className="text-[18px] font-bold text-ink">Anjali Menon</h2>
+              <p className="text-[12.5px] text-ink-muted">Computer Science &nbsp;/&nbsp; PhD scholar</p>
             </div>
             <StatusBadge tone="green">Active</StatusBadge>
           </SurfaceCard>
@@ -118,7 +118,7 @@ export default function ScholarProfilePage() {
           {activeTab === 'Personal' && (
             <div className="grid gap-5 lg:grid-cols-2">
               <SurfaceCard>
-                <h3 className="text-[17px] font-bold text-[#102E2F]">Personal information</h3>
+                <h3 className="text-[17px] font-bold text-ink">Personal information</h3>
                 <div className="mt-4 grid gap-3 sm:grid-cols-2">
                   <FieldBox label="Full name (official record)" value="Anjali Menon" />
                   <FieldBox label="Photograph" value="[Scholar photograph]" />
@@ -137,7 +137,7 @@ export default function ScholarProfilePage() {
               </SurfaceCard>
 
               <SurfaceCard>
-                <h3 className="text-[17px] font-bold text-[#102E2F]">Registration and guide</h3>
+                <h3 className="text-[17px] font-bold text-ink">Registration and guide</h3>
                 <div className="mt-4 grid gap-3 sm:grid-cols-2">
                   <FieldBox label="Research discipline" value="Computer Science" />
                   <FieldBox label="Research guide" value="Dr. Suresh Kumar" />
@@ -161,7 +161,7 @@ export default function ScholarProfilePage() {
           {activeTab === 'Academic' && (
             <>
               <SurfaceCard>
-                <h3 className="text-[17px] font-bold text-[#102E2F]">Academic information</h3>
+                <h3 className="text-[17px] font-bold text-ink">Academic information</h3>
                 <div className="mt-4 grid gap-3 sm:grid-cols-2">
                   <FieldBox label="Highest qualification" value="[Official record]" />
                   <FieldBox label="UG qualification" value="[Official record]" />
@@ -179,7 +179,7 @@ export default function ScholarProfilePage() {
               </SurfaceCard>
 
               <SurfaceCard>
-                <h3 className="text-[17px] font-bold text-[#102E2F]">Qualification evidence</h3>
+                <h3 className="text-[17px] font-bold text-ink">Qualification evidence</h3>
                 <div className="mt-4 grid gap-3 sm:grid-cols-2">
                   <FieldBox label="Qualification certificate" value="[No certificate selected]" />
                   <FieldBox label="Verification status" value="[Pending verification]" />
@@ -187,7 +187,7 @@ export default function ScholarProfilePage() {
                 <div className="mt-4">
                   <button
                     type="button"
-                    className="rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12.5px] font-semibold text-[#133839] hover:bg-[#ECF6F3]"
+                    className="rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12.5px] font-semibold text-ink hover:bg-[#ECF6F3]"
                   >
                     Upload certificate
                   </button>
@@ -198,7 +198,7 @@ export default function ScholarProfilePage() {
 
           {activeTab === 'Admission & regulation' && (
             <SurfaceCard>
-              <h3 className="text-[17px] font-bold text-[#102E2F]">Admission &amp; regulation</h3>
+              <h3 className="text-[17px] font-bold text-ink">Admission &amp; regulation</h3>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 <FieldBox label="Date of admission" value="[Official record]" />
                 <FieldBox label="Admission category" value="Full-time / Part-time" />
@@ -219,7 +219,7 @@ export default function ScholarProfilePage() {
 
           {activeTab === 'Research' && (
             <SurfaceCard>
-              <h3 className="text-[17px] font-bold text-[#102E2F]">Research</h3>
+              <h3 className="text-[17px] font-bold text-ink">Research</h3>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 <FieldBox label="Research title" value="[Approved research topic]" />
                 <FieldBox label="Research area" value="[Official record]" />
@@ -240,7 +240,7 @@ export default function ScholarProfilePage() {
 
           {activeTab === 'Guide assignment' && (
             <SurfaceCard>
-              <h3 className="text-[17px] font-bold text-[#102E2F]">Guide assignment</h3>
+              <h3 className="text-[17px] font-bold text-ink">Guide assignment</h3>
               <div className="mt-4 grid gap-3 sm:grid-cols-2">
                 <FieldBox label="Research guide name" value="Dr. Suresh Kumar" />
                 <FieldBox label="Designation" value="[Official record]" />

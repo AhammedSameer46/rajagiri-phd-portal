@@ -13,6 +13,12 @@ export default {
         sidebar: '224px',
       },
       colors: {
+        // Text on light backgrounds. Text on dark backgrounds stays white.
+        ink: {
+          DEFAULT: '#111827',
+          muted: '#374151',
+          placeholder: '#4B5563',
+        },
         teal: {
           950: '#072E2F',
           900: '#09393A',

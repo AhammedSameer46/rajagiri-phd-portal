@@ -50,8 +50,8 @@ export default function GuideSubmissionsPage() {
       />
 
       <SurfaceCard>
-        <h2 className="text-[17px] font-bold text-[#102E2F]">Submission inbox</h2>
-        <p className="mt-1 text-[12.5px] text-[#5B7778]">
+        <h2 className="text-[17px] font-bold text-ink">Submission inbox</h2>
+        <p className="mt-1 text-[12.5px] text-ink-muted">
           Documents from assigned scholars only.
         </p>
 
@@ -73,7 +73,7 @@ export default function GuideSubmissionsPage() {
               {
                 label: 'Document',
                 key: 'document',
-                cellClassName: 'font-semibold text-[#102E2F]',
+                cellClassName: 'font-semibold text-ink',
               },
               { label: 'Scholar', key: 'scholar' },
               { label: 'Version', key: 'version' },
@@ -100,17 +100,17 @@ export default function GuideSubmissionsPage() {
 
       <div className="grid gap-5 lg:grid-cols-2">
         <SurfaceCard>
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Selected record</h2>
-          <p className="mt-1 text-[12px] text-[#5B7778]">Research proposal · A. Scholar</p>
+          <h2 className="text-[17px] font-bold text-ink">Selected record</h2>
+          <p className="mt-1 text-[12px] text-ink-muted">Research proposal · A. Scholar</p>
 
           <div className="mt-4 space-y-3">
             <div>
-              <div className="text-[12.5px] font-bold text-[#133334]">Current version</div>
-              <div className="text-[12px] text-[#5B7778]">v1 · Submitted [date]</div>
+              <div className="text-[12.5px] font-bold text-ink">Current version</div>
+              <div className="text-[12px] text-ink-muted">v1 · Submitted [date]</div>
             </div>
             <div>
-              <div className="text-[12.5px] font-bold text-[#133334]">Access</div>
-              <div className="text-[12px] text-[#5B7778]">
+              <div className="text-[12.5px] font-bold text-ink">Access</div>
+              <div className="text-[12px] text-ink-muted">
                 Assigned guide and authorised reviewers
               </div>
             </div>
@@ -123,13 +123,13 @@ export default function GuideSubmissionsPage() {
           <div className="mt-4 flex gap-2.5">
             <button
               type="button"
-              className="rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12px] font-semibold text-[#133839] hover:bg-[#ECF6F3]"
+              className="rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12px] font-semibold text-ink hover:bg-[#ECF6F3]"
             >
               Preview
             </button>
             <button
               type="button"
-              className="rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12px] font-semibold text-[#133839] hover:bg-[#ECF6F3]"
+              className="rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12px] font-semibold text-ink hover:bg-[#ECF6F3]"
             >
               Download
             </button>
@@ -137,17 +137,17 @@ export default function GuideSubmissionsPage() {
         </SurfaceCard>
 
         <SurfaceCard>
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Review history</h2>
+          <h2 className="text-[17px] font-bold text-ink">Review history</h2>
           <div className="mt-3 divide-y divide-[#dbeae6]">
             <div className="py-3 first:pt-1">
-              <div className="text-[13px] font-bold text-[#133334]">Submitted by scholar</div>
-              <p className="mt-0.5 text-[12px] text-[#5B7778]">
+              <div className="text-[13px] font-bold text-ink">Submitted by scholar</div>
+              <p className="mt-0.5 text-[12px] text-ink-muted">
                 Version and timestamp retained.
               </p>
             </div>
             <div className="py-3 last:pb-1">
-              <div className="text-[13px] font-bold text-[#133334]">Guide feedback</div>
-              <p className="mt-0.5 text-[12px] text-[#5B7778]">
+              <div className="text-[13px] font-bold text-ink">Guide feedback</div>
+              <p className="mt-0.5 text-[12px] text-ink-muted">
                 Comments and recommendations appear in the review record.
               </p>
             </div>
@@ -156,7 +156,7 @@ export default function GuideSubmissionsPage() {
       </div>
 
       <SurfaceCard>
-        <h2 className="text-[17px] font-bold text-[#102E2F]">Document types for guide review</h2>
+        <h2 className="text-[17px] font-bold text-ink">Document types for guide review</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <FieldBox
             label="Proposals & synopsis"

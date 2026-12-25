@@ -65,16 +65,16 @@ export default function ScholarDocumentsPage() {
       <div className="grid gap-5 lg:grid-cols-12">
         {/* New submission */}
         <SurfaceCard className="lg:col-span-8">
-          <h2 className="text-[17px] font-bold text-[#102E2F]">New submission</h2>
+          <h2 className="text-[17px] font-bold text-ink">New submission</h2>
 
           <div className="mt-4 grid gap-4 sm:grid-cols-2">
             <div>
-              <label className="block text-[12px] font-semibold text-[#143536]">
+              <label className="block text-[12px] font-semibold text-ink">
                 Document type
               </label>
               <select
                 defaultValue=""
-                className="mt-1.5 w-full rounded-lg border border-[#d4e5e0] bg-white px-3.5 py-2.5 text-[12.5px] text-[#4C6869] focus:border-[#0A4748] focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-[#d4e5e0] bg-white px-3.5 py-2.5 text-[12.5px] text-ink-muted focus:border-[#0A4748] focus:outline-none"
               >
                 <option value="">Select a document type</option>
                 <option>Registration &amp; Admission Documents</option>
@@ -86,12 +86,12 @@ export default function ScholarDocumentsPage() {
             </div>
 
             <div>
-              <label className="block text-[12px] font-semibold text-[#143536]">
+              <label className="block text-[12px] font-semibold text-ink">
                 Reporting period
               </label>
               <select
                 defaultValue=""
-                className="mt-1.5 w-full rounded-lg border border-[#d4e5e0] bg-white px-3.5 py-2.5 text-[12.5px] text-[#4C6869] focus:border-[#0A4748] focus:outline-none"
+                className="mt-1.5 w-full rounded-lg border border-[#d4e5e0] bg-white px-3.5 py-2.5 text-[12.5px] text-ink-muted focus:border-[#0A4748] focus:outline-none"
               >
                 <option value="">Select a period</option>
                 <option>First Half</option>
@@ -101,8 +101,8 @@ export default function ScholarDocumentsPage() {
           </div>
 
           <div className="mt-4 rounded-xl border border-[#dfece8] bg-[#F7FBFA] px-4 py-3.5">
-            <div className="text-[12px] font-bold text-[#143536]">Document categories</div>
-            <ul className="mt-1.5 space-y-1 text-[12px] text-[#5B7778]">
+            <div className="text-[12px] font-bold text-ink">Document categories</div>
+            <ul className="mt-1.5 space-y-1 text-[12px] text-ink-muted">
               <li>Registration &amp; Admission Documents</li>
               <li>Academic &amp; Coursework Documents</li>
               <li>Research Proposal &amp; Synopsis</li>
@@ -115,10 +115,10 @@ export default function ScholarDocumentsPage() {
             <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-[#145152] shadow-sm">
               <Upload className="h-4 w-4" />
             </span>
-            <p className="mt-2.5 text-[12.5px] text-[#466364]">
+            <p className="mt-2.5 text-[12.5px] text-ink-muted">
               {selectedFile ? `Selected: ${selectedFile}` : 'Drag a file here or browse'}
             </p>
-            <label className="mt-3 cursor-pointer rounded-lg border border-[#cfe1dc] bg-white px-4 py-1.5 text-[12px] font-semibold text-[#133839] shadow-sm hover:bg-[#ECF6F3]">
+            <label className="mt-3 cursor-pointer rounded-lg border border-[#cfe1dc] bg-white px-4 py-1.5 text-[12px] font-semibold text-ink shadow-sm hover:bg-[#ECF6F3]">
               Choose file
               <input
                 type="file"
@@ -137,7 +137,7 @@ export default function ScholarDocumentsPage() {
             </button>
             <button
               type="button"
-              className="rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12.5px] font-semibold text-[#133839] hover:bg-[#ECF6F3]"
+              className="rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12.5px] font-semibold text-ink hover:bg-[#ECF6F3]"
             >
               Save draft
             </button>
@@ -146,12 +146,12 @@ export default function ScholarDocumentsPage() {
 
         {/* Review path */}
         <SurfaceCard className="lg:col-span-4">
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Review path</h2>
+          <h2 className="text-[17px] font-bold text-ink">Review path</h2>
           <div className="mt-3 divide-y divide-[#dbeae6]">
             {REVIEW_STEPS.map((item) => (
               <div key={item.step} className="py-3 first:pt-1 last:pb-1">
-                <div className="text-[12.5px] font-bold text-[#133334]">{item.step}</div>
-                <p className="mt-0.5 text-[12px] text-[#5B7778]">{item.desc}</p>
+                <div className="text-[12.5px] font-bold text-ink">{item.step}</div>
+                <p className="mt-0.5 text-[12px] text-ink-muted">{item.desc}</p>
               </div>
             ))}
           </div>
@@ -160,8 +160,8 @@ export default function ScholarDocumentsPage() {
 
       {/* Tracked submissions */}
       <SurfaceCard>
-        <h2 className="text-[17px] font-bold text-[#102E2F]">Tracked submissions</h2>
-        <p className="mt-1 text-[12.5px] text-[#5B7778]">
+        <h2 className="text-[17px] font-bold text-ink">Tracked submissions</h2>
+        <p className="mt-1 text-[12.5px] text-ink-muted">
           Returned documents can be revised and resubmitted; earlier versions remain in the record.
         </p>
 
@@ -171,7 +171,7 @@ export default function ScholarDocumentsPage() {
               {
                 label: 'Document',
                 key: 'document',
-                cellClassName: 'font-semibold text-[#102E2F]',
+                cellClassName: 'font-semibold text-ink',
               },
               { label: 'Version', key: 'version' },
               {

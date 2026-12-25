@@ -40,8 +40,8 @@ export default function GuideMeetingNotesPage() {
       />
 
       <SurfaceCard>
-        <h2 className="text-[17px] font-bold text-[#102E2F]">Meeting records</h2>
-        <p className="mt-1 text-[12.5px] text-[#5B7778]">
+        <h2 className="text-[17px] font-bold text-ink">Meeting records</h2>
+        <p className="mt-1 text-[12.5px] text-ink-muted">
           Maintain a shared record of academic follow-up.
         </p>
 
@@ -60,7 +60,7 @@ export default function GuideMeetingNotesPage() {
         <div className="mt-4">
           <DataTable
             columns={[
-              { label: 'Meeting', key: 'meeting', cellClassName: 'font-semibold text-[#102E2F]' },
+              { label: 'Meeting', key: 'meeting', cellClassName: 'font-semibold text-ink' },
               { label: 'Scholar', key: 'scholar' },
               { label: 'Date', key: 'date' },
               {
@@ -75,17 +75,17 @@ export default function GuideMeetingNotesPage() {
 
       <div className="grid gap-5 lg:grid-cols-2">
         <SurfaceCard>
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Meeting details</h2>
+          <h2 className="text-[17px] font-bold text-ink">Meeting details</h2>
           <div className="mt-3 divide-y divide-[#dbeae6]">
             <div className="py-3 first:pt-1">
-              <div className="text-[13px] font-bold text-[#133334]">
+              <div className="text-[13px] font-bold text-ink">
                 Participants &amp; Attendees
               </div>
-              <p className="mt-0.5 text-[12.5px] text-[#5B7778]">Record names and roles.</p>
+              <p className="mt-0.5 text-[12.5px] text-ink-muted">Record names and roles.</p>
             </div>
             <div className="py-3 last:pb-1">
-              <div className="text-[13px] font-bold text-[#133334]">Discussion and comments</div>
-              <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+              <div className="text-[13px] font-bold text-ink">Discussion and comments</div>
+              <p className="mt-0.5 text-[12.5px] text-ink-muted">
                 Capture the feedback shared during the meeting.
               </p>
             </div>
@@ -93,17 +93,17 @@ export default function GuideMeetingNotesPage() {
         </SurfaceCard>
 
         <SurfaceCard>
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Agreed action plan</h2>
+          <h2 className="text-[17px] font-bold text-ink">Agreed action plan</h2>
           <div className="mt-3 divide-y divide-[#dbeae6]">
             <div className="py-3 first:pt-1">
-              <div className="text-[13px] font-bold text-[#133334]">Responsible Person</div>
-              <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+              <div className="text-[13px] font-bold text-ink">Responsible Person</div>
+              <p className="mt-0.5 text-[12.5px] text-ink-muted">
                 Name the person responsible for the next action.
               </p>
             </div>
             <div className="py-3 last:pb-1">
-              <div className="text-[13px] font-bold text-[#133334]">Set a follow-up date</div>
-              <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+              <div className="text-[13px] font-bold text-ink">Set a follow-up date</div>
+              <p className="mt-0.5 text-[12.5px] text-ink-muted">
                 Add the agreed target date when available.
               </p>
             </div>

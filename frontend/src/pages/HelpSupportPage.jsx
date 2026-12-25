@@ -14,17 +14,17 @@ export default function HelpSupportPage({ role = 'scholar' }) {
 
       <div className="grid gap-5 lg:grid-cols-2">
         <SurfaceCard>
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Technical support</h2>
+          <h2 className="text-[17px] font-bold text-ink">Technical support</h2>
           <div className="mt-3 divide-y divide-[#dbeae6]">
             <div className="py-3 first:pt-1">
-              <div className="text-[13px] font-bold text-[#133334]">Unable to sign in?</div>
-              <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+              <div className="text-[13px] font-bold text-ink">Unable to sign in?</div>
+              <p className="mt-0.5 text-[12.5px] text-ink-muted">
                 Use the password recovery option or contact institutional IT.
               </p>
             </div>
             <div className="py-3 last:pb-1">
-              <div className="text-[13px] font-bold text-[#133334]">Upload not working?</div>
-              <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+              <div className="text-[13px] font-bold text-ink">Upload not working?</div>
+              <p className="mt-0.5 text-[12.5px] text-ink-muted">
                 Share the document type, time and error message. Do not share passwords.
               </p>
             </div>
@@ -32,19 +32,19 @@ export default function HelpSupportPage({ role = 'scholar' }) {
         </SurfaceCard>
 
         <SurfaceCard>
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Academic support</h2>
+          <h2 className="text-[17px] font-bold text-ink">Academic support</h2>
           <div className="mt-3 divide-y divide-[#dbeae6]">
             <div className="py-3 first:pt-1">
-              <div className="text-[13px] font-bold text-[#133334]">
+              <div className="text-[13px] font-bold text-ink">
                 Deadlines and requirements
               </div>
-              <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+              <p className="mt-0.5 text-[12.5px] text-ink-muted">
                 Contact the Doctoral Centre about official due dates or document requirements.
               </p>
             </div>
             <div className="py-3 last:pb-1">
-              <div className="text-[13px] font-bold text-[#133334]">Research feedback</div>
-              <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+              <div className="text-[13px] font-bold text-ink">Research feedback</div>
+              <p className="mt-0.5 text-[12.5px] text-ink-muted">
                 Contact your assigned guide for academic guidance.
               </p>
             </div>
@@ -53,21 +53,21 @@ export default function HelpSupportPage({ role = 'scholar' }) {
       </div>
 
       <SurfaceCard>
-        <h2 className="text-[17px] font-bold text-[#102E2F]">Before contacting support</h2>
-        <p className="mt-1 text-[12.5px] text-[#5B7778]">
+        <h2 className="text-[17px] font-bold text-ink">Before contacting support</h2>
+        <p className="mt-1 text-[12.5px] text-ink-muted">
           Include enough detail to help the right team respond.
         </p>
 
         <div className="mt-3 divide-y divide-[#dbeae6]">
           <div className="py-3">
-            <div className="text-[13px] font-bold text-[#133334]">What you were trying to do</div>
-            <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+            <div className="text-[13px] font-bold text-ink">What you were trying to do</div>
+            <p className="mt-0.5 text-[12.5px] text-ink-muted">
               Include the screen or task and when the issue occurred.
             </p>
           </div>
           <div className="py-3 last:pb-1">
-            <div className="text-[13px] font-bold text-[#133334]">What happened instead</div>
-            <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+            <div className="text-[13px] font-bold text-ink">What happened instead</div>
+            <p className="mt-0.5 text-[12.5px] text-ink-muted">
               Describe the issue without including confidential academic records.
             </p>
           </div>

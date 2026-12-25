@@ -37,8 +37,8 @@ export default function CentreVerificationPage() {
       />
 
       <SurfaceCard>
-        <h2 className="text-[17px] font-bold text-[#102E2F]">Submissions to verify</h2>
-        <p className="mt-1 text-[12.5px] text-[#5B7778]">
+        <h2 className="text-[17px] font-bold text-ink">Submissions to verify</h2>
+        <p className="mt-1 text-[12.5px] text-ink-muted">
           Verification is separate from a final academic decision.
         </p>
 
@@ -54,7 +54,7 @@ export default function CentreVerificationPage() {
               {
                 label: 'Document / scholar',
                 key: 'title',
-                cellClassName: 'font-semibold text-[#102E2F]',
+                cellClassName: 'font-semibold text-ink',
               },
               { label: 'Department', key: 'dept' },
               {
@@ -80,19 +80,19 @@ export default function CentreVerificationPage() {
 
       <div className="grid gap-5 lg:grid-cols-2">
         <SurfaceCard>
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Verification checklist</h2>
+          <h2 className="text-[17px] font-bold text-ink">Verification checklist</h2>
           <div className="mt-3 divide-y divide-[#dbeae6]">
             <div className="py-3 first:pt-1">
-              <div className="text-[13px] font-bold text-[#133334]">
+              <div className="text-[13px] font-bold text-ink">
                 Confirm document type and period
               </div>
-              <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+              <p className="mt-0.5 text-[12.5px] text-ink-muted">
                 Check that the appropriate form was used.
               </p>
             </div>
             <div className="py-3 last:pb-1">
-              <div className="text-[13px] font-bold text-[#133334]">Check the current version</div>
-              <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+              <div className="text-[13px] font-bold text-ink">Check the current version</div>
+              <p className="mt-0.5 text-[12.5px] text-ink-muted">
                 Review required fields and supporting attachments.
               </p>
             </div>
@@ -100,17 +100,17 @@ export default function CentreVerificationPage() {
         </SurfaceCard>
 
         <SurfaceCard>
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Record the outcome</h2>
+          <h2 className="text-[17px] font-bold text-ink">Record the outcome</h2>
           <div className="mt-3 divide-y divide-[#dbeae6]">
             <div className="py-3 first:pt-1">
-              <div className="text-[13px] font-bold text-[#133334]">Request corrections</div>
-              <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+              <div className="text-[13px] font-bold text-ink">Request corrections</div>
+              <p className="mt-0.5 text-[12.5px] text-ink-muted">
                 Leave a reason and return the record where applicable.
               </p>
             </div>
             <div className="py-3 last:pb-1">
-              <div className="text-[13px] font-bold text-[#133334]">Route for decision</div>
-              <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+              <div className="text-[13px] font-bold text-ink">Route for decision</div>
+              <p className="mt-0.5 text-[12.5px] text-ink-muted">
                 Send it to the designated approver if required.
               </p>
             </div>

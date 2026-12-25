@@ -68,11 +68,11 @@ export default function GuideDashboardPage() {
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         <SurfaceCard className="lg:col-span-8">
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Scholar progress</h2>
+          <h2 className="text-[17px] font-bold text-ink">Scholar progress</h2>
           <div className="mt-4">
             <DataTable
               columns={[
-                { label: 'Scholar', key: 'scholar', cellClassName: 'font-semibold text-[#102E2F]' },
+                { label: 'Scholar', key: 'scholar', cellClassName: 'font-semibold text-ink' },
                 { label: 'Stage', key: 'stage' },
                 { label: 'Progress', key: 'progress' },
                 { label: 'Next review', key: 'nextReview' },
@@ -94,21 +94,21 @@ export default function GuideDashboardPage() {
         </SurfaceCard>
 
         <SurfaceCard className="lg:col-span-4">
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Guide actions</h2>
+          <h2 className="text-[17px] font-bold text-ink">Guide actions</h2>
           <div className="mt-3 divide-y divide-[#dbeae6]">
             <div className="py-2.5 first:pt-1">
-              <div className="text-[12.5px] font-bold text-[#133334]">Review progress report</div>
-              <div className="text-[12px] text-[#5B7778]">A. Scholar</div>
+              <div className="text-[12.5px] font-bold text-ink">Review progress report</div>
+              <div className="text-[12px] text-ink-muted">A. Scholar</div>
             </div>
             <div className="py-2.5">
-              <div className="text-[12.5px] font-bold text-[#133334]">
+              <div className="text-[12.5px] font-bold text-ink">
                 Add feedback to draft chapter
               </div>
-              <div className="text-[12px] text-[#5B7778]">B. Scholar</div>
+              <div className="text-[12px] text-ink-muted">B. Scholar</div>
             </div>
             <div className="py-2.5">
-              <div className="text-[12.5px] font-bold text-[#133334]">Confirm review meeting</div>
-              <div className="text-[12px] text-[#5B7778]">C. Scholar</div>
+              <div className="text-[12.5px] font-bold text-ink">Confirm review meeting</div>
+              <div className="text-[12px] text-ink-muted">C. Scholar</div>
             </div>
           </div>
 
@@ -126,8 +126,8 @@ export default function GuideDashboardPage() {
       </div>
 
       <SurfaceCard>
-        <h2 className="text-[17px] font-bold text-[#102E2F]">Review decisions</h2>
-        <p className="mt-1 text-[12.5px] text-[#5B7778]">
+        <h2 className="text-[17px] font-bold text-ink">Review decisions</h2>
+        <p className="mt-1 text-[12.5px] text-ink-muted">
           Provide feedback, return for correction, or recommend approval. Record a final approval
           only where authority has been delegated.
         </p>

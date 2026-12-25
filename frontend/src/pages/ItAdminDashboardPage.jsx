@@ -72,8 +72,8 @@ export default function ItAdminDashboardPage() {
       </div>
 
       <SurfaceCard>
-        <h2 className="text-[17px] font-bold text-[#102E2F]">Technical operations</h2>
-        <p className="mt-1 text-[12.5px] text-[#5B7778]">
+        <h2 className="text-[17px] font-bold text-ink">Technical operations</h2>
+        <p className="mt-1 text-[12.5px] text-ink-muted">
           Academic approvals and private research content are not exposed here.
         </p>
 
@@ -98,7 +98,7 @@ export default function ItAdminDashboardPage() {
               {
                 label: 'Queue item',
                 key: 'item',
-                cellClassName: 'font-semibold text-[#102E2F]',
+                cellClassName: 'font-semibold text-ink',
               },
               { label: 'Category', key: 'category' },
               {
@@ -124,17 +124,17 @@ export default function ItAdminDashboardPage() {
 
       <div className="grid gap-5 lg:grid-cols-2">
         <SurfaceCard>
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Access administration</h2>
+          <h2 className="text-[17px] font-bold text-ink">Access administration</h2>
           <div className="mt-3 divide-y divide-[#dbeae6]">
             <div className="py-3 first:pt-1">
-              <div className="text-[13px] font-bold text-[#133334]">Manage assigned roles</div>
-              <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+              <div className="text-[13px] font-bold text-ink">Manage assigned roles</div>
+              <p className="mt-0.5 text-[12.5px] text-ink-muted">
                 Apply approved role changes and retain audit records.
               </p>
             </div>
             <div className="py-3 last:pb-1">
-              <div className="text-[13px] font-bold text-[#133334]">Review technical logs</div>
-              <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+              <div className="text-[13px] font-bold text-ink">Review technical logs</div>
+              <p className="mt-0.5 text-[12.5px] text-ink-muted">
                 Troubleshoot authentication and system events.
               </p>
             </div>
@@ -142,17 +142,17 @@ export default function ItAdminDashboardPage() {
         </SurfaceCard>
 
         <SurfaceCard>
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Operational safeguards</h2>
+          <h2 className="text-[17px] font-bold text-ink">Operational safeguards</h2>
           <div className="mt-3 divide-y divide-[#dbeae6]">
             <div className="py-3 first:pt-1">
-              <div className="text-[13px] font-bold text-[#133334]">Check backups</div>
-              <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+              <div className="text-[13px] font-bold text-ink">Check backups</div>
+              <p className="mt-0.5 text-[12.5px] text-ink-muted">
                 Review backup and restore readiness.
               </p>
             </div>
             <div className="py-3 last:pb-1">
-              <div className="text-[13px] font-bold text-[#133334]">Escalate academic issues</div>
-              <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+              <div className="text-[13px] font-bold text-ink">Escalate academic issues</div>
+              <p className="mt-0.5 text-[12.5px] text-ink-muted">
                 Send them to the Doctoral Centre.
               </p>
             </div>

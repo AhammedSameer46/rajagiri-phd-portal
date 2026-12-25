@@ -23,7 +23,7 @@ export default function SignInPage() {
               alt="RCSS Rajagiri College of Social Sciences"
               className="h-11 w-auto object-contain"
             />
-            <span className="text-[14px] font-bold text-[#102E2F]">
+            <span className="text-[14px] font-bold text-ink">
               Rajagiri College of Social Sciences (Autonomous)
             </span>
           </Link>
@@ -67,8 +67,8 @@ export default function SignInPage() {
 
             {/* Right Sign in Card */}
             <div className="flex flex-col justify-center rounded-2xl border border-[#cfe2dd] bg-[#ECF5F3]/95 p-8 shadow-xl backdrop-blur-md lg:col-span-5">
-              <h2 className="text-[32px] font-bold text-[#102E2F]">Sign in</h2>
-              <p className="mt-1.5 text-[13px] text-[#4C6A6B]">
+              <h2 className="text-[32px] font-bold text-ink">Sign in</h2>
+              <p className="mt-1.5 text-[13px] text-ink-muted">
                 Use your institutional account to access the portal.
               </p>
 
@@ -115,7 +115,7 @@ export default function SignInPage() {
                     Start registration
                   </Link>
                 </div>
-                <p className="mt-2 text-[12px] text-[#557172]">
+                <p className="mt-2 text-[12px] text-ink-muted">
                   Need help? Contact the Doctoral Centre.
                 </p>
               </div>

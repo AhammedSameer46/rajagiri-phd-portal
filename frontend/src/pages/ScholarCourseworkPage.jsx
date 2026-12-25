@@ -78,11 +78,11 @@ export default function ScholarCourseworkPage() {
           </div>
 
           <SurfaceCard>
-            <h2 className="text-[17px] font-bold text-[#102E2F]">Registered courses</h2>
+            <h2 className="text-[17px] font-bold text-ink">Registered courses</h2>
             <div className="mt-4">
               <DataTable
                 columns={[
-                  { label: 'Course', key: 'course', cellClassName: 'font-semibold text-[#102E2F]' },
+                  { label: 'Course', key: 'course', cellClassName: 'font-semibold text-ink' },
                   { label: 'Credits', key: 'credits' },
                   { label: 'Attendance', key: 'attendance' },
                   { label: 'Assessment', key: 'assessment' },
@@ -97,7 +97,7 @@ export default function ScholarCourseworkPage() {
           </SurfaceCard>
 
           <SurfaceCard>
-            <h2 className="text-[17px] font-bold text-[#102E2F]">Attendance records</h2>
+            <h2 className="text-[17px] font-bold text-ink">Attendance records</h2>
             <div className="mt-4 grid gap-3 sm:grid-cols-2">
               <FieldBox
                 label="Research Methodology"
@@ -116,10 +116,10 @@ export default function ScholarCourseworkPage() {
           </SurfaceCard>
 
           <SurfaceCard>
-            <h2 className="text-[17px] font-bold text-[#102E2F]">Coursework Notices &amp; Updates</h2>
+            <h2 className="text-[17px] font-bold text-ink">Coursework Notices &amp; Updates</h2>
             <div className="mt-3">
-              <div className="text-[13px] font-bold text-[#133334]">Assessment schedule</div>
-              <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+              <div className="text-[13px] font-bold text-ink">Assessment schedule</div>
+              <p className="mt-0.5 text-[12.5px] text-ink-muted">
                 Dates will appear here once published.
               </p>
             </div>
@@ -129,7 +129,7 @@ export default function ScholarCourseworkPage() {
 
       {activeTab === 'Assessments' && (
         <SurfaceCard>
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Assessment records</h2>
+          <h2 className="text-[17px] font-bold text-ink">Assessment records</h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <FieldBox
               label="Research Methodology · Coursework assignment"
@@ -153,7 +153,7 @@ export default function ScholarCourseworkPage() {
 
       {activeTab === 'Materials' && (
         <SurfaceCard>
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Course materials</h2>
+          <h2 className="text-[17px] font-bold text-ink">Course materials</h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <FieldBox label="Research Methodology" value="Syllabus, lecture slides and reading list" />
             <FieldBox
@@ -171,7 +171,7 @@ export default function ScholarCourseworkPage() {
 
       {activeTab === 'Assignments' && (
         <SurfaceCard>
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Assignments</h2>
+          <h2 className="text-[17px] font-bold text-ink">Assignments</h2>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             <FieldBox
               label="Research Methodology · Coursework assignment"
@@ -184,10 +184,10 @@ export default function ScholarCourseworkPage() {
 
       {activeTab === 'Announcements' && (
         <SurfaceCard>
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Coursework Notices &amp; Updates</h2>
+          <h2 className="text-[17px] font-bold text-ink">Coursework Notices &amp; Updates</h2>
           <div className="mt-3">
-            <div className="text-[13px] font-bold text-[#133334]">Assessment schedule</div>
-            <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+            <div className="text-[13px] font-bold text-ink">Assessment schedule</div>
+            <p className="mt-0.5 text-[12.5px] text-ink-muted">
               Dates will appear here once published.
             </p>
           </div>

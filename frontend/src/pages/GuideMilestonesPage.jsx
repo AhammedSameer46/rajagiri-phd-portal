@@ -39,8 +39,8 @@ export default function GuideMilestonesPage() {
       />
 
       <SurfaceCard>
-        <h2 className="text-[17px] font-bold text-[#102E2F]">Milestone tracker</h2>
-        <p className="mt-1 text-[12.5px] text-[#5B7778]">
+        <h2 className="text-[17px] font-bold text-ink">Milestone tracker</h2>
+        <p className="mt-1 text-[12.5px] text-ink-muted">
           Use the stage and next action to plan follow-up.
         </p>
 
@@ -56,7 +56,7 @@ export default function GuideMilestonesPage() {
         <div className="mt-4">
           <DataTable
             columns={[
-              { label: 'Scholar', key: 'scholar', cellClassName: 'font-semibold text-[#102E2F]' },
+              { label: 'Scholar', key: 'scholar', cellClassName: 'font-semibold text-ink' },
               { label: 'Current milestone', key: 'milestone' },
               {
                 label: 'Status',
@@ -71,17 +71,17 @@ export default function GuideMilestonesPage() {
 
       <div className="grid gap-5 lg:grid-cols-2">
         <SurfaceCard>
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Upcoming checkpoints</h2>
+          <h2 className="text-[17px] font-bold text-ink">Upcoming checkpoints</h2>
           <div className="mt-3 divide-y divide-[#dbeae6]">
             <div className="py-3 first:pt-1">
-              <div className="text-[13px] font-bold text-[#133334]">Periodic review</div>
-              <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+              <div className="text-[13px] font-bold text-ink">Periodic review</div>
+              <p className="mt-0.5 text-[12.5px] text-ink-muted">
                 Check submission and meeting readiness.
               </p>
             </div>
             <div className="py-3 last:pb-1">
-              <div className="text-[13px] font-bold text-[#133334]">Synopsis</div>
-              <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+              <div className="text-[13px] font-bold text-ink">Synopsis</div>
+              <p className="mt-0.5 text-[12.5px] text-ink-muted">
                 Review the synopsis when the scholar reaches that stage.
               </p>
             </div>
@@ -89,17 +89,17 @@ export default function GuideMilestonesPage() {
         </SurfaceCard>
 
         <SurfaceCard>
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Follow-up notes</h2>
+          <h2 className="text-[17px] font-bold text-ink">Follow-up notes</h2>
           <div className="mt-3 divide-y divide-[#dbeae6]">
             <div className="py-3 first:pt-1">
-              <div className="text-[13px] font-bold text-[#133334]">Record changes</div>
-              <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+              <div className="text-[13px] font-bold text-ink">Record changes</div>
+              <p className="mt-0.5 text-[12.5px] text-ink-muted">
                 Document milestone changes and their reasons.
               </p>
             </div>
             <div className="py-3 last:pb-1">
-              <div className="text-[13px] font-bold text-[#133334]">Confirm dates</div>
-              <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+              <div className="text-[13px] font-bold text-ink">Confirm dates</div>
+              <p className="mt-0.5 text-[12.5px] text-ink-muted">
                 Use the dates set by the Doctoral Centre.
               </p>
             </div>

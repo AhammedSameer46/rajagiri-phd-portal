@@ -43,14 +43,14 @@ export default function GuideDetailedReviewPage() {
       <div>
         <Link
           to="/guide/reviews"
-          className="inline-block rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12.5px] font-semibold text-[#133839] hover:bg-[#ECF6F3]"
+          className="inline-block rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12.5px] font-semibold text-ink hover:bg-[#ECF6F3]"
         >
           Back to review queue
         </Link>
       </div>
 
       <SurfaceCard>
-        <h2 className="text-[17px] font-bold text-[#102E2F]">Scholar information</h2>
+        <h2 className="text-[17px] font-bold text-ink">Scholar information</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <FieldBox label="Scholar name" value={scholarName} />
           <FieldBox label="Registration number" value="[Official record]" />
@@ -62,7 +62,7 @@ export default function GuideDetailedReviewPage() {
       </SurfaceCard>
 
       <SurfaceCard>
-        <h2 className="text-[17px] font-bold text-[#102E2F]">Progress report details</h2>
+        <h2 className="text-[17px] font-bold text-ink">Progress report details</h2>
         <p className="mt-1 text-[12px] font-medium text-[#154B4C]">
           Read only · Information submitted by the scholar.
         </p>
@@ -83,7 +83,7 @@ export default function GuideDetailedReviewPage() {
 
       <div className="grid gap-5 lg:grid-cols-12">
         <SurfaceCard className="lg:col-span-6">
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Previous review history</h2>
+          <h2 className="text-[17px] font-bold text-ink">Previous review history</h2>
           <div className="mt-4 space-y-3">
             <FieldBox
               label="Prior Bi-Annual Progress Report"
@@ -98,21 +98,21 @@ export default function GuideDetailedReviewPage() {
         </SurfaceCard>
 
         <SurfaceCard className="lg:col-span-6">
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Uploaded documents</h2>
+          <h2 className="text-[17px] font-bold text-ink">Uploaded documents</h2>
           <div className="mt-4 divide-y divide-[#dbeae6]">
             {UPLOADED_DOCS.map((doc) => (
               <div key={doc} className="flex items-center justify-between gap-3 py-3 first:pt-1">
-                <span className="text-[12.5px] font-medium text-[#1F4243]">{doc}</span>
+                <span className="text-[12.5px] font-medium text-ink">{doc}</span>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
-                    className="rounded-lg border border-[#cfe1dc] bg-white px-3 py-1.5 text-[11.5px] font-semibold text-[#133839] hover:bg-[#ECF6F3]"
+                    className="rounded-lg border border-[#cfe1dc] bg-white px-3 py-1.5 text-[11.5px] font-semibold text-ink hover:bg-[#ECF6F3]"
                   >
                     Preview
                   </button>
                   <button
                     type="button"
-                    className="rounded-lg border border-[#cfe1dc] bg-white px-3 py-1.5 text-[11.5px] font-semibold text-[#133839] hover:bg-[#ECF6F3]"
+                    className="rounded-lg border border-[#cfe1dc] bg-white px-3 py-1.5 text-[11.5px] font-semibold text-ink hover:bg-[#ECF6F3]"
                   >
                     Download
                   </button>
@@ -124,18 +124,18 @@ export default function GuideDetailedReviewPage() {
       </div>
 
       <SurfaceCard>
-        <h2 className="text-[17px] font-bold text-[#102E2F]">Review checklist</h2>
+        <h2 className="text-[17px] font-bold text-ink">Review checklist</h2>
         <div className="mt-4 space-y-2.5">
           {CHECKLIST_ROWS.map((row) => (
             <div
               key={row.item}
               className="grid items-center gap-3 rounded-xl border border-[#dfece8] bg-[#F7FBFA] px-4 py-3 sm:grid-cols-12"
             >
-              <div className="text-[12.5px] font-semibold text-[#133334] sm:col-span-4">
+              <div className="text-[12.5px] font-semibold text-ink sm:col-span-4">
                 {row.item}
               </div>
-              <div className="text-[12px] text-[#5B7778] sm:col-span-5">{row.options}</div>
-              <div className="text-[12px] font-medium text-[#4A6869] sm:col-span-3">
+              <div className="text-[12px] text-ink-muted sm:col-span-5">{row.options}</div>
+              <div className="text-[12px] font-medium text-ink-muted sm:col-span-3">
                 [Add remarks]
               </div>
             </div>
@@ -146,7 +146,7 @@ export default function GuideDetailedReviewPage() {
       <div className="flex flex-wrap items-center gap-3">
         <button
           type="button"
-          className="rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12.5px] font-semibold text-[#133839] hover:bg-[#ECF6F3]"
+          className="rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12.5px] font-semibold text-ink hover:bg-[#ECF6F3]"
         >
           Save draft
         </button>

@@ -57,8 +57,8 @@ export default function CentreScholarsGuidesPage() {
       />
 
       <SurfaceCard>
-        <h2 className="text-[17px] font-bold text-[#102E2F]">Scholar Directory</h2>
-        <p className="mt-1 text-[12.5px] text-[#5B7778]">
+        <h2 className="text-[17px] font-bold text-ink">Scholar Directory</h2>
+        <p className="mt-1 text-[12.5px] text-ink-muted">
           Filter scholar records by programme or guide.
         </p>
 
@@ -82,7 +82,7 @@ export default function CentreScholarsGuidesPage() {
               {
                 label: 'Scholar / ID',
                 key: 'id',
-                cellClassName: 'font-semibold text-[#102E2F]',
+                cellClassName: 'font-semibold text-ink',
               },
               { label: 'Department', key: 'dept' },
               { label: 'Assigned guide', key: 'guide' },
@@ -98,15 +98,15 @@ export default function CentreScholarsGuidesPage() {
 
       <div className="grid gap-5 lg:grid-cols-12">
         <SurfaceCard className="lg:col-span-7">
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Guide directory</h2>
+          <h2 className="text-[17px] font-bold text-ink">Guide directory</h2>
           <div className="mt-3 divide-y divide-[#dbeae6]">
             <div className="py-2.5 first:pt-1">
-              <div className="text-[13px] font-bold text-[#133334]">Guide A</div>
-              <div className="text-[12px] text-[#5B7778]">Psychology</div>
+              <div className="text-[13px] font-bold text-ink">Guide A</div>
+              <div className="text-[12px] text-ink-muted">Psychology</div>
             </div>
             <div className="py-2.5">
-              <div className="text-[13px] font-bold text-[#133334]">Guide B</div>
-              <div className="text-[12px] text-[#5B7778]">Management Studies</div>
+              <div className="text-[13px] font-bold text-ink">Guide B</div>
+              <div className="text-[12px] text-ink-muted">Management Studies</div>
             </div>
           </div>
 
@@ -132,23 +132,23 @@ export default function CentreScholarsGuidesPage() {
         </SurfaceCard>
 
         <SurfaceCard className="lg:col-span-5">
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Registration checks</h2>
+          <h2 className="text-[17px] font-bold text-ink">Registration checks</h2>
           <div className="mt-3 divide-y divide-[#dbeae6]">
             <div className="py-3 first:pt-1">
-              <div className="text-[13px] font-bold text-[#133334]">Admission record</div>
-              <p className="mt-0.5 text-[12px] text-[#5B7778]">
+              <div className="text-[13px] font-bold text-ink">Admission record</div>
+              <p className="mt-0.5 text-[12px] text-ink-muted">
                 Check registration number, batch and study mode.
               </p>
             </div>
             <div className="py-3">
-              <div className="text-[13px] font-bold text-[#133334]">Guide allotment</div>
-              <p className="mt-0.5 text-[12px] text-[#5B7778]">
+              <div className="text-[13px] font-bold text-ink">Guide allotment</div>
+              <p className="mt-0.5 text-[12px] text-ink-muted">
                 Confirm the authorised assignment before saving.
               </p>
             </div>
           </div>
 
-          <ul className="mt-2 list-disc space-y-2 pl-4 text-[12.5px] font-medium text-[#1F4243]">
+          <ul className="mt-2 list-disc space-y-2 pl-4 text-[12.5px] font-medium text-ink">
             {REGISTRATION_DOCS.map((doc) => (
               <li key={doc}>{doc}</li>
             ))}
@@ -157,7 +157,7 @@ export default function CentreScholarsGuidesPage() {
       </div>
 
       <SurfaceCard>
-        <h2 className="text-[17px] font-bold text-[#102E2F]">Scholar record details</h2>
+        <h2 className="text-[17px] font-bold text-ink">Scholar record details</h2>
         <div className="mt-3 flex flex-wrap gap-2">
           <FilterChip>Edit Scholar Profile</FilterChip>
           <FilterChip>Scholar Transfer History</FilterChip>

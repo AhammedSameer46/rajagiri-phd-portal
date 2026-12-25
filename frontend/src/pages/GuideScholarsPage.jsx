@@ -79,8 +79,8 @@ export default function GuideScholarsPage() {
       </div>
 
       <SurfaceCard>
-        <h2 className="text-[17px] font-bold text-[#102E2F]">Assigned scholars</h2>
-        <p className="mt-1 text-[12.5px] text-[#5B7778]">
+        <h2 className="text-[17px] font-bold text-ink">Assigned scholars</h2>
+        <p className="mt-1 text-[12.5px] text-ink-muted">
           Only scholars assigned to this research guide are shown.
         </p>
 
@@ -96,7 +96,7 @@ export default function GuideScholarsPage() {
         <div className="mt-4">
           <DataTable
             columns={[
-              { label: 'Scholar', key: 'scholar', cellClassName: 'font-semibold text-[#102E2F]' },
+              { label: 'Scholar', key: 'scholar', cellClassName: 'font-semibold text-ink' },
               { label: 'Mode of study', key: 'mode' },
               { label: 'Stage', key: 'stage' },
               { label: 'Latest activity', key: 'latestActivity' },
@@ -120,7 +120,7 @@ export default function GuideScholarsPage() {
 
       <div className="grid gap-5 lg:grid-cols-12">
         <SurfaceCard className="lg:col-span-7">
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Scholar records</h2>
+          <h2 className="text-[17px] font-bold text-ink">Scholar records</h2>
           <div className="mt-4 space-y-2.5">
             <FieldBox
               label="Research Profile"
@@ -142,16 +142,16 @@ export default function GuideScholarsPage() {
         </SurfaceCard>
 
         <SurfaceCard className="lg:col-span-5">
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Next actions</h2>
-          <p className="mt-1 text-[12px] text-[#5B7778]">Items from the guide dashboard</p>
+          <h2 className="text-[17px] font-bold text-ink">Next actions</h2>
+          <p className="mt-1 text-[12px] text-ink-muted">Items from the guide dashboard</p>
           <div className="mt-3 divide-y divide-[#dbeae6]">
             <div className="py-3">
-              <div className="text-[13px] font-bold text-[#133334]">A. Scholar</div>
-              <div className="text-[12.5px] text-[#5B7778]">Review the progress report</div>
+              <div className="text-[13px] font-bold text-ink">A. Scholar</div>
+              <div className="text-[12.5px] text-ink-muted">Review the progress report</div>
             </div>
             <div className="py-3 last:pb-1">
-              <div className="text-[13px] font-bold text-[#133334]">C. Scholar</div>
-              <div className="text-[12.5px] text-[#5B7778]">Confirm the next review meeting</div>
+              <div className="text-[13px] font-bold text-ink">C. Scholar</div>
+              <div className="text-[12.5px] text-ink-muted">Confirm the next review meeting</div>
             </div>
           </div>
         </SurfaceCard>

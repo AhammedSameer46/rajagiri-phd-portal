@@ -14,6 +14,11 @@ import {
   Flag,
   Wallet,
   Bell,
+  Folder,
+  GraduationCap,
+  History,
+  LogOut,
+  ShieldCheck,
   PanelLeft,
   Menu,
   X,
@@ -34,6 +39,12 @@ const ICONS = {
   check: Check,
   flag: Flag,
   wallet: Wallet,
+  bell: Bell,
+  folder: Folder,
+  graduation: GraduationCap,
+  history: History,
+  logout: LogOut,
+  shield: ShieldCheck,
 }
 
 export default function PortalLayout({ role = 'scholar', breadcrumb = 'Overview', children }) {
@@ -161,17 +172,20 @@ export default function PortalLayout({ role = 'scholar', breadcrumb = 'Overview'
             >
               <Menu className="h-5 w-5" />
             </button>
-            <div className="text-[12.5px] text-[#5B7677]">
-              <span>PhD Scholar Portal</span>
-              <span className="mx-2 text-[#9AB1B2]">/</span>
-              <span className="font-medium text-[#375556]">{breadcrumb}</span>
+            <div className="text-[12.5px] text-ink-muted">
+              <span className="hidden sm:inline">PhD Scholar Portal</span>
+              <span className="mx-2 hidden text-ink-muted sm:inline">/</span>
+              <span className="font-medium text-ink-muted">{breadcrumb}</span>
             </div>
           </div>
 
           <div className="flex items-center gap-4">
             {navConfig.showNotifications && (
               <Link
-                to={role === 'centre' ? '/centre/calendar' : '/scholar/calendar'}
+                to={
+                  navConfig.notificationsPath ||
+                  (role === 'centre' ? '/centre/calendar' : '/scholar/calendar')
+                }
                 className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#1A4344] hover:text-[#0A4748]"
               >
                 <Bell className="h-3.5 w-3.5" />
@@ -179,41 +193,47 @@ export default function PortalLayout({ role = 'scholar', breadcrumb = 'Overview'
               </Link>
             )}
 
-            <div className="relative" ref={menuRef}>
-              <button
-                type="button"
-                onClick={() => setRoleMenuOpen((prev) => !prev)}
-                title="Switch portal view or role"
-                className="rounded-full border border-[#cce0da] bg-[#EAF5F2] px-3 py-1 text-[11.5px] font-semibold text-[#0B4647] transition hover:bg-[#dceee9]"
-              >
+            {navConfig.hideWorkspaceSwitcher ? (
+              <span className="rounded-full border border-[#cce0da] bg-[#EAF5F2] px-3 py-1 text-[11.5px] font-semibold text-[#0B4647]">
                 {navConfig.rolePill}
-              </button>
+              </span>
+            ) : (
+              <div className="relative" ref={menuRef}>
+                <button
+                  type="button"
+                  onClick={() => setRoleMenuOpen((prev) => !prev)}
+                  title="Switch portal view or role"
+                  className="rounded-full border border-[#cce0da] bg-[#EAF5F2] px-3 py-1 text-[11.5px] font-semibold text-[#0B4647] transition hover:bg-[#dceee9]"
+                >
+                  {navConfig.rolePill}
+                </button>
 
-              {roleMenuOpen && (
-                <div className="absolute right-0 mt-2 w-56 rounded-xl border border-[#cfe2dd] bg-white p-1.5 shadow-lg">
-                  <div className="px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#5F7B7C]">
-                    Switch workspace / page
+                {roleMenuOpen && (
+                  <div className="absolute right-0 mt-2 w-56 rounded-xl border border-[#cfe2dd] bg-white p-1.5 shadow-lg">
+                    <div className="px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-wider text-ink-muted">
+                      Switch workspace / page
+                    </div>
+                    {ROLE_WORKSPACES.map((w) => (
+                      <button
+                        key={w.key}
+                        type="button"
+                        onClick={() => {
+                          setRoleMenuOpen(false)
+                          navigate(w.path)
+                        }}
+                        className={`flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[12px] font-medium transition ${
+                          w.key === role
+                            ? 'bg-[#EAF5F2] text-[#0A4748]'
+                            : 'text-ink hover:bg-[#F4FAF8]'
+                        }`}
+                      >
+                        <span>{w.label}</span>
+                      </button>
+                    ))}
                   </div>
-                  {ROLE_WORKSPACES.map((w) => (
-                    <button
-                      key={w.key}
-                      type="button"
-                      onClick={() => {
-                        setRoleMenuOpen(false)
-                        navigate(w.path)
-                      }}
-                      className={`flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[12px] font-medium transition ${
-                        w.key === role
-                          ? 'bg-[#EAF5F2] text-[#0A4748]'
-                          : 'text-[#284748] hover:bg-[#F4FAF8]'
-                      }`}
-                    >
-                      <span>{w.label}</span>
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
+                )}
+              </div>
+            )}
           </div>
         </header>
 

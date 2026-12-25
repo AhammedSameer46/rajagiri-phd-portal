@@ -59,8 +59,8 @@ export default function CentreReportsPage() {
       </div>
 
       <SurfaceCard>
-        <h2 className="text-[17px] font-bold text-[#102E2F]">Reporting views</h2>
-        <p className="mt-1 text-[12.5px] text-[#5B7778]">
+        <h2 className="text-[17px] font-bold text-ink">Reporting views</h2>
+        <p className="mt-1 text-[12.5px] text-ink-muted">
           Choose a view to check records or prepare an authorised export.
         </p>
 
@@ -73,7 +73,7 @@ export default function CentreReportsPage() {
         <div className="mt-4">
           <DataTable
             columns={[
-              { label: 'Report', key: 'report', cellClassName: 'font-semibold text-[#102E2F]' },
+              { label: 'Report', key: 'report', cellClassName: 'font-semibold text-ink' },
               { label: 'Includes', key: 'includes' },
               { label: 'Format', key: 'format' },
               {

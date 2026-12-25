@@ -39,8 +39,8 @@ export default function CentreFeesPage() {
       />
 
       <SurfaceCard>
-        <h2 className="text-[17px] font-bold text-[#102E2F]">Financial records</h2>
-        <p className="mt-1 text-[12.5px] text-[#5B7778]">
+        <h2 className="text-[17px] font-bold text-ink">Financial records</h2>
+        <p className="mt-1 text-[12.5px] text-ink-muted">
           Restricted to authorised Doctoral Centre administrators.
         </p>
 
@@ -58,7 +58,7 @@ export default function CentreFeesPage() {
               {
                 label: 'Scholar / record',
                 key: 'record',
-                cellClassName: 'font-semibold text-[#102E2F]',
+                cellClassName: 'font-semibold text-ink',
               },
               { label: 'Category', key: 'category' },
               { label: 'Period', key: 'period' },
@@ -74,17 +74,17 @@ export default function CentreFeesPage() {
 
       <div className="grid gap-5 lg:grid-cols-2">
         <SurfaceCard>
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Fee records</h2>
+          <h2 className="text-[17px] font-bold text-ink">Fee records</h2>
           <div className="mt-3 divide-y divide-[#dbeae6]">
             <div className="py-3 first:pt-1">
-              <div className="text-[13px] font-bold text-[#133334]">Payment status</div>
-              <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+              <div className="text-[13px] font-bold text-ink">Payment status</div>
+              <p className="mt-0.5 text-[12.5px] text-ink-muted">
                 Verify recorded payments against institutional records.
               </p>
             </div>
             <div className="py-3 last:pb-1">
-              <div className="text-[13px] font-bold text-[#133334]">Receipts</div>
-              <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+              <div className="text-[13px] font-bold text-ink">Receipts</div>
+              <p className="mt-0.5 text-[12.5px] text-ink-muted">
                 Review receipt references where available.
               </p>
             </div>
@@ -92,17 +92,17 @@ export default function CentreFeesPage() {
         </SurfaceCard>
 
         <SurfaceCard>
-          <h2 className="text-[17px] font-bold text-[#102E2F]">Fellowship checklist</h2>
+          <h2 className="text-[17px] font-bold text-ink">Fellowship checklist</h2>
           <div className="mt-3 divide-y divide-[#dbeae6]">
             <div className="py-3 first:pt-1">
-              <div className="text-[13px] font-bold text-[#133334]">Review eligibility</div>
-              <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+              <div className="text-[13px] font-bold text-ink">Review eligibility</div>
+              <p className="mt-0.5 text-[12.5px] text-ink-muted">
                 Use the applicable fellowship criteria.
               </p>
             </div>
             <div className="py-3 last:pb-1">
-              <div className="text-[13px] font-bold text-[#133334]">Maintain payment records</div>
-              <p className="mt-0.5 text-[12.5px] text-[#5B7778]">
+              <div className="text-[13px] font-bold text-ink">Maintain payment records</div>
+              <p className="mt-0.5 text-[12.5px] text-ink-muted">
                 Track stipend periods and supporting approvals.
               </p>
             </div>

@@ -93,8 +93,8 @@ export default function CentreDashboardPage() {
       </div>
 
       <SurfaceCard>
-        <h2 className="text-[17px] font-bold text-[#102E2F]">Follow-up queue</h2>
-        <p className="mt-1 text-[12.5px] text-[#5B7778]">
+        <h2 className="text-[17px] font-bold text-ink">Follow-up queue</h2>
+        <p className="mt-1 text-[12.5px] text-ink-muted">
           Identify outstanding actions and who owns them.
         </p>
 
@@ -112,7 +112,7 @@ export default function CentreDashboardPage() {
               {
                 label: 'Scholar name',
                 key: 'scholar',
-                cellClassName: 'font-semibold text-[#102E2F]',
+                cellClassName: 'font-semibold text-ink',
               },
               { label: 'Registration number', key: 'regNo' },
               { label: 'Department', key: 'dept' },
@@ -129,13 +129,13 @@ export default function CentreDashboardPage() {
       </SurfaceCard>
 
       <SurfaceCard>
-        <h2 className="text-[17px] font-bold text-[#102E2F]">Administration shortcuts</h2>
+        <h2 className="text-[17px] font-bold text-ink">Administration shortcuts</h2>
         <div className="mt-4 flex flex-wrap gap-2.5">
           {SHORTCUTS.map((s) => (
             <Link
               key={s.label}
               to={s.to}
-              className="rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12.5px] font-semibold text-[#113A3B] hover:bg-[#ECF6F3]"
+              className="rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12.5px] font-semibold text-ink hover:bg-[#ECF6F3]"
             >
               {s.label}
             </Link>
@@ -144,26 +144,26 @@ export default function CentreDashboardPage() {
       </SurfaceCard>
 
       <SurfaceCard>
-        <h2 className="text-[17px] font-bold text-[#102E2F]">Pending guide reviews</h2>
-        <p className="mt-1 text-[12.5px] text-[#5B7778]">
+        <h2 className="text-[17px] font-bold text-ink">Pending guide reviews</h2>
+        <p className="mt-1 text-[12.5px] text-ink-muted">
           Monitor outstanding guide reviews by scholar, assigned guide and review period.
         </p>
         <div className="mt-4 grid grid-cols-2 gap-4 rounded-xl border border-[#dfece8] bg-[#F7FBFA] px-4 py-3 text-[12px] sm:grid-cols-4">
           <div>
-            <div className="font-semibold text-[#133334]">Scholar</div>
-            <div className="mt-0.5 text-[#5B7778]">Scholar 001</div>
+            <div className="font-semibold text-ink">Scholar</div>
+            <div className="mt-0.5 text-ink-muted">Scholar 001</div>
           </div>
           <div>
-            <div className="font-semibold text-[#133334]">Guide</div>
-            <div className="mt-0.5 text-[#5B7778]">Guide A</div>
+            <div className="font-semibold text-ink">Guide</div>
+            <div className="mt-0.5 text-ink-muted">Guide A</div>
           </div>
           <div>
-            <div className="font-semibold text-[#133334]">Review period</div>
-            <div className="mt-0.5 text-[#5B7778]">[Review period]</div>
+            <div className="font-semibold text-ink">Review period</div>
+            <div className="mt-0.5 text-ink-muted">[Review period]</div>
           </div>
           <div>
-            <div className="font-semibold text-[#133334]">Status</div>
-            <div className="mt-0.5 text-[#5B7778]">Pending</div>
+            <div className="font-semibold text-ink">Status</div>
+            <div className="mt-0.5 text-ink-muted">Pending</div>
           </div>
         </div>
       </SurfaceCard>

@@ -25,14 +25,14 @@ export default function GuideScholarProfilePage() {
       <div>
         <Link
           to="/guide/scholars"
-          className="inline-block rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12.5px] font-semibold text-[#133839] hover:bg-[#ECF6F3]"
+          className="inline-block rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12.5px] font-semibold text-ink hover:bg-[#ECF6F3]"
         >
           Back to My scholars
         </Link>
       </div>
 
       <SurfaceCard>
-        <h2 className="text-[17px] font-bold text-[#102E2F]">Scholar information</h2>
+        <h2 className="text-[17px] font-bold text-ink">Scholar information</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <FieldBox label="Scholar name" value={scholarName} />
           <FieldBox label="Registration number" value="[Official record]" />
@@ -42,7 +42,7 @@ export default function GuideScholarProfilePage() {
       </SurfaceCard>
 
       <SurfaceCard>
-        <h2 className="text-[17px] font-bold text-[#102E2F]">Research Profile</h2>
+        <h2 className="text-[17px] font-bold text-ink">Research Profile</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <FieldBox label="Research title" value="[Official record]" />
           <FieldBox label="Synopsis" value="[Official record]" />
@@ -51,7 +51,7 @@ export default function GuideScholarProfilePage() {
       </SurfaceCard>
 
       <SurfaceCard>
-        <h2 className="text-[17px] font-bold text-[#102E2F]">Academic Record</h2>
+        <h2 className="text-[17px] font-bold text-ink">Academic Record</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <FieldBox label="Coursework" value="[Official record]" />
           <FieldBox label="Marks" value="[Official record]" />
@@ -60,7 +60,7 @@ export default function GuideScholarProfilePage() {
       </SurfaceCard>
 
       <SurfaceCard>
-        <h2 className="text-[17px] font-bold text-[#102E2F]">Research Activity</h2>
+        <h2 className="text-[17px] font-bold text-ink">Research Activity</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <FieldBox label="Publications" value="[Official record]" />
           <FieldBox label="Seminars" value="[Official record]" />
@@ -69,7 +69,7 @@ export default function GuideScholarProfilePage() {
       </SurfaceCard>
 
       <SurfaceCard>
-        <h2 className="text-[17px] font-bold text-[#102E2F]">Supervision History</h2>
+        <h2 className="text-[17px] font-bold text-ink">Supervision History</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           <FieldBox label="Guide meetings" value="[Official record]" />
           <FieldBox label="Feedback" value="[Official record]" />

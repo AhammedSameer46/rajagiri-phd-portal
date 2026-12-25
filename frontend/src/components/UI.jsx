@@ -13,6 +13,12 @@ const BUTTON_SIZES = {
   lg: 'px-4 py-2.5 text-[13px] shadow-sm',
 }
 
+function buttonClasses(variant, size, className) {
+  return `rounded-lg font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:border-transparent disabled:bg-[#D9DEDE] disabled:text-ink-muted ${
+    BUTTON_VARIANTS[variant] || BUTTON_VARIANTS.primary
+  } ${BUTTON_SIZES[size] || BUTTON_SIZES.md} ${className}`
+}
+
 export function Button({
   variant = 'primary',
   size = 'md',
@@ -22,15 +28,21 @@ export function Button({
   ...props
 }) {
   return (
-    <button
-      type={type}
-      className={`rounded-lg font-semibold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 ${
-        BUTTON_VARIANTS[variant] || BUTTON_VARIANTS.primary
-      } ${BUTTON_SIZES[size] || BUTTON_SIZES.md} ${className}`}
+    <button type={type} className={buttonClasses(variant, size, className)} {...props}>
+      {children}
+    </button>
+  )
+}
+
+// A router link that looks like a Button.
+export function ButtonLink({ variant = 'primary', size = 'md', className = '', children, ...props }) {
+  return (
+    <Link
+      className={buttonClasses(variant, size, `inline-flex items-center justify-center ${className}`)}
       {...props}
     >
       {children}
-    </button>
+    </Link>
   )
 }
 
@@ -40,10 +52,13 @@ const INPUT_SIZES = {
 }
 
 // Labelled form field. Use `as` to render a select or textarea instead of an input.
+// `trailing` sits inside the right edge of the field, for example a show/hide button.
 export function Input({
   as: Control = 'input',
   label,
   error,
+  hint,
+  trailing,
   id,
   size = 'md',
   muted = false,
@@ -54,26 +69,45 @@ export function Input({
   const generatedId = useId()
   const fieldId = id || generatedId
   const errorId = `${fieldId}-error`
+  const hintId = `${fieldId}-hint`
   return (
     <div className={className}>
       {label && (
-        <label htmlFor={fieldId} className="block text-[12px] font-semibold text-teal-950">
+        <label htmlFor={fieldId} className="block text-[12px] font-semibold text-ink">
           {label}
+          {props.required && (
+            <span aria-hidden="true" className="text-red-700">
+              {' '}
+              *
+            </span>
+          )}
         </label>
       )}
-      <Control
-        {...props}
-        id={fieldId}
-        aria-invalid={error ? true : undefined}
-        aria-describedby={[describedBy, error && errorId].filter(Boolean).join(' ') || undefined}
-        className={`mt-1.5 w-full rounded-lg border bg-white px-3.5 py-2.5 placeholder-teal-950/65 focus:outline-none focus-visible:ring-2 ${
-          INPUT_SIZES[size] || INPUT_SIZES.md
-        } ${muted ? 'text-teal-950/70' : 'text-teal-950'} ${
-          error
-            ? 'border-red-700 focus-visible:ring-red-700'
-            : 'border-mint-300 focus:border-teal-850 focus-visible:ring-teal-600'
-        }`}
-      />
+      <div className="relative mt-1.5">
+        <Control
+          {...props}
+          id={fieldId}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={
+            [describedBy, hint && hintId, error && errorId].filter(Boolean).join(' ') || undefined
+          }
+          className={`block w-full rounded-lg border px-3.5 py-2.5 focus:outline-none focus-visible:ring-2 disabled:cursor-not-allowed ${
+            props.readOnly || props.disabled ? 'bg-mint-100' : 'bg-white'
+          } ${trailing ? 'pr-16' : ''} ${INPUT_SIZES[size] || INPUT_SIZES.md} ${
+            muted ? 'text-ink-muted' : 'text-ink'
+          } ${
+            error
+              ? 'border-red-700 focus-visible:ring-red-700'
+              : 'border-mint-300 focus:border-teal-850 focus-visible:ring-teal-600'
+          }`}
+        />
+        {trailing && <div className="absolute inset-y-0 right-1.5 flex items-center">{trailing}</div>}
+      </div>
+      {hint && (
+        <p id={hintId} className="mt-1 text-[12px] text-ink-muted">
+          {hint}
+        </p>
+      )}
       {error && (
         <p id={errorId} className="mt-1 text-[12px] font-medium text-red-700">
           {error}
@@ -99,7 +133,7 @@ export function HeroBanner({
       className={
         isDark
           ? 'rounded-2xl bg-gradient-to-r from-[#083B3D] to-[#0F5557] px-7 py-6 text-white shadow-card'
-          : 'rounded-2xl border border-[#cde1dc] bg-gradient-to-r from-[#F4FAF8]/95 to-[#E5F2EE]/95 px-7 py-6 text-[#0E2F30] shadow-card backdrop-blur-sm'
+          : 'rounded-2xl border border-[#cde1dc] bg-gradient-to-r from-[#F4FAF8]/95 to-[#E5F2EE]/95 px-7 py-6 text-ink shadow-card backdrop-blur-sm'
       }
     >
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
@@ -115,12 +149,12 @@ export function HeroBanner({
           )}
           <h1 className="text-[28px] font-bold leading-tight tracking-tight">{title}</h1>
           {subtitle && (
-            <p className={`text-[13px] leading-relaxed ${isDark ? 'text-white/85' : 'text-[#4F6E6F]'}`}>
+            <p className={`text-[13px] leading-relaxed ${isDark ? 'text-white/85' : 'text-ink-muted'}`}>
               {subtitle}
             </p>
           )}
           {meta && (
-            <p className={`text-[12px] leading-relaxed ${isDark ? 'text-white/80' : 'text-[#557475]'}`}>
+            <p className={`text-[12px] leading-relaxed ${isDark ? 'text-white/80' : 'text-ink-muted'}`}>
               {meta}
             </p>
           )}
@@ -177,12 +211,12 @@ export function StatCard({ icon, iconBg = 'bg-[#E3F0ED] text-[#115051]', label, 
             {icon}
           </span>
         )}
-        <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-[#4C6B6C]">
+        <span className="text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-muted">
           {label}
         </span>
       </div>
       <div className="mt-3 text-[24px] font-bold leading-none text-[#0D4647]">{value}</div>
-      {subtitle && <p className="mt-2 text-[12px] text-[#5B7778]">{subtitle}</p>}
+      {subtitle && <p className="mt-2 text-[12px] text-ink-muted">{subtitle}</p>}
     </div>
   )
 }
@@ -202,7 +236,7 @@ export function TabBar({ tabs, activeTab, onChange }) {
             className={`rounded-lg px-4 py-2 text-[12.5px] font-semibold transition ${
               active
                 ? 'bg-[#0A4748] text-white shadow-sm'
-                : 'text-[#486566] hover:bg-[#ECF6F3] hover:text-[#0A4748]'
+                : 'text-ink-muted hover:bg-[#ECF6F3] hover:text-[#0A4748]'
             }`}
           >
             {label}
@@ -216,8 +250,8 @@ export function TabBar({ tabs, activeTab, onChange }) {
 export function FieldBox({ label, value, className = '' }) {
   return (
     <div className={`rounded-xl border border-[#dfece8] bg-[#F7FBFA] px-4 py-3 ${className}`}>
-      <div className="text-[12px] font-semibold text-[#133334]">{label}</div>
-      <div className="mt-0.5 text-[12px] text-[#607A7B]">{value}</div>
+      <div className="text-[12px] font-semibold text-ink">{label}</div>
+      <div className="mt-0.5 text-[12px] text-ink-muted">{value}</div>
     </div>
   )
 }
@@ -227,6 +261,10 @@ const BADGE_TONES = {
   teal: 'bg-[#DFF1ED] text-[#0F5354]',
   green: 'bg-[#E1F1E4] text-[#226434]',
   neutral: 'bg-[#EBF2F0] text-[#456364]',
+  grey: 'bg-[#D9DEDE] text-[#3D4C4D]',
+  blue: 'bg-[#E0ECF9] text-[#1D4F86]',
+  orange: 'bg-[#FDE8D7] text-[#9A4A12]',
+  red: 'bg-[#FBE4E2] text-[#9B2C24]',
 }
 
 export function StatusBadge({ children, tone = 'neutral' }) {
@@ -249,7 +287,7 @@ export function FilterChip({ children, active = false, onClick }) {
       className={`rounded-lg border px-3.5 py-2 text-[12px] font-semibold transition ${
         active
           ? 'border-[#0A4748] bg-[#0A4748] text-white'
-          : 'border-[#cfe1dc] bg-white text-[#133839] hover:bg-[#ECF6F3]'
+          : 'border-[#cfe1dc] bg-white text-ink hover:bg-[#ECF6F3]'
       }`}
     >
       {children}
@@ -324,7 +362,7 @@ export function DataTable({ columns, rows, emptyText, label = 'Table' }) {
             <tbody className="divide-y divide-[#e4efec]">
               {rows.length === 0 ? (
                 <tr>
-                  <td colSpan={columns.length} className="px-4 py-6 text-center text-[#5E7A7B]">
+                  <td colSpan={columns.length} className="px-4 py-6 text-center text-ink-muted">
                     {emptyText || 'No records available.'}
                   </td>
                 </tr>
@@ -334,7 +372,7 @@ export function DataTable({ columns, rows, emptyText, label = 'Table' }) {
                     {columns.map((col, cIdx) => (
                       <td
                         key={cIdx}
-                        className={`px-4 py-3 text-[#29494A] ${
+                        className={`px-4 py-3 text-ink ${
                           rIdx > 0 ? 'max-sm:border-t max-sm:border-[#e4efec]' : ''
                         } ${
                           cIdx === 0 ? `max-sm:bg-white max-sm:group-hover:bg-mint-50 ${pinned}` : ''
@@ -363,6 +401,25 @@ export function DataTable({ columns, rows, emptyText, label = 'Table' }) {
 export function FooterNote({ children }) {
   return (
     <div className="rounded-xl border border-[#cfe2dd] bg-[#ECF5F3]/92 px-4 py-2.5 text-[12px] font-medium text-[#154B4C] backdrop-blur-sm">
+      {children}
+    </div>
+  )
+}
+
+const ALERT_TONES = {
+  error: 'border-red-200 bg-red-50 text-red-800',
+  success: 'border-[#c3dfd7] bg-[#E3F2EE] text-[#114C4D]',
+  warning: 'border-[#eeddb4] bg-[#FCF0D4] text-[#49360D]',
+}
+
+export function Alert({ tone = 'error', children, className = '' }) {
+  return (
+    <div
+      role={tone === 'error' ? 'alert' : 'status'}
+      className={`rounded-lg border px-3.5 py-2.5 text-[12.5px] font-medium ${
+        ALERT_TONES[tone] || ALERT_TONES.error
+      } ${className}`}
+    >
       {children}
     </div>
   )

@@ -15,26 +15,26 @@ export default function SignInPage() {
   return (
     <div className="flex min-h-screen flex-col bg-[#dfece9]">
       {/* Header */}
-      <header className="relative z-20 border-b border-[#ddeae6] bg-white px-7 py-3">
-        <div className="mx-auto flex max-w-[1140px] items-center justify-between">
-          <Link to="/" className="flex items-center gap-3.5">
+      <header className="relative z-20 border-b border-[#ddeae6] bg-white px-4 py-3 sm:px-7">
+        <div className="mx-auto flex max-w-[1140px] items-center justify-between gap-4">
+          <Link to="/" className="flex min-h-[44px] min-w-0 items-center gap-3.5">
             <img
               src="/images/rcss-logo.png"
               alt="RCSS Rajagiri College of Social Sciences"
-              className="h-11 w-auto object-contain"
+              className="h-9 w-auto object-contain sm:h-11"
             />
-            <span className="text-[14px] font-bold text-ink">
+            <span className="hidden text-[14px] font-bold text-ink md:inline">
               Rajagiri College of Social Sciences (Autonomous)
             </span>
           </Link>
-          <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#175556]">
+          <span className="shrink-0 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#175556]">
             DOCTORAL CENTRE
           </span>
         </div>
       </header>
 
       {/* Main Content */}
-      <main className="relative flex flex-1 items-center justify-center px-6 py-10">
+      <main className="relative flex flex-1 items-center justify-center px-4 py-6 sm:px-6 sm:py-10">
         <img
           src="/images/campus.jpg"
           alt=""
@@ -42,9 +42,9 @@ export default function SignInPage() {
         />
 
         <div className="relative z-10 w-full max-w-[1060px] space-y-5">
-          <div className="grid gap-6 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* Left Campus Visual Card */}
-            <div className="relative flex min-h-[470px] flex-col justify-end overflow-hidden rounded-2xl bg-[#072E2F] p-8 text-white shadow-xl lg:col-span-7">
+            <div className="relative flex min-h-[200px] min-w-0 flex-col justify-end overflow-hidden rounded-2xl bg-[#072E2F] p-5 text-white shadow-xl sm:min-h-[320px] sm:p-8 lg:col-span-7 lg:min-h-[470px]">
               <img
                 src="/images/campus.jpg"
                 alt="Rajagiri Campus"
@@ -56,7 +56,7 @@ export default function SignInPage() {
                 <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E7C675]">
                   RESEARCH &amp; LEARNING
                 </p>
-                <h1 className="text-[40px] font-extrabold leading-tight tracking-tight">
+                <h1 className="text-2xl font-extrabold leading-tight tracking-tight sm:text-4xl sm:leading-tight lg:text-[40px]">
                   PhD Scholar Portal
                 </h1>
                 <p className="max-w-[460px] text-[14px] text-white/85">
@@ -66,8 +66,8 @@ export default function SignInPage() {
             </div>
 
             {/* Right Sign in Card */}
-            <div className="flex flex-col justify-center rounded-2xl border border-[#cfe2dd] bg-[#ECF5F3]/95 p-8 shadow-xl backdrop-blur-md lg:col-span-5">
-              <h2 className="text-[32px] font-bold text-ink">Sign in</h2>
+            <div className="flex flex-col justify-center rounded-2xl border border-[#cfe2dd] bg-[#ECF5F3]/95 p-5 shadow-xl backdrop-blur-md sm:p-8 lg:col-span-5">
+              <h2 className="text-2xl font-bold sm:text-[32px] text-ink">Sign in</h2>
               <p className="mt-1.5 text-[13px] text-ink-muted">
                 Use your institutional account to access the portal.
               </p>
@@ -94,7 +94,7 @@ export default function SignInPage() {
                 <div>
                   <button
                     type="button"
-                    className="text-[12px] font-semibold text-[#135455] hover:underline"
+                    className="inline-flex min-h-[44px] items-center text-[12px] font-semibold text-[#135455] hover:underline sm:min-h-0"
                   >
                     Forgot password?
                   </button>

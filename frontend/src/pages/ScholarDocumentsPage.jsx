@@ -62,19 +62,19 @@ export default function ScholarDocumentsPage() {
         subtitle="Upload academic records and follow their review and verification status."
       />
 
-      <div className="grid gap-5 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         {/* New submission */}
         <SurfaceCard className="lg:col-span-8">
           <h2 className="text-[17px] font-bold text-ink">New submission</h2>
 
-          <div className="mt-4 grid gap-4 sm:grid-cols-2">
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
               <label className="block text-[12px] font-semibold text-ink">
                 Document type
               </label>
               <select
                 defaultValue=""
-                className="mt-1.5 w-full rounded-lg border border-[#d4e5e0] bg-white px-3.5 py-2.5 text-[12.5px] text-ink-muted focus:border-[#0A4748] focus:outline-none"
+                className="mt-1.5 min-h-[44px] w-full min-w-0 max-w-full rounded-lg border border-[#d4e5e0] bg-white px-3.5 py-2.5 text-[16px] lg:min-h-0 lg:text-[12.5px] text-ink-muted focus:border-[#0A4748] focus:outline-none"
               >
                 <option value="">Select a document type</option>
                 <option>Registration &amp; Admission Documents</option>
@@ -91,7 +91,7 @@ export default function ScholarDocumentsPage() {
               </label>
               <select
                 defaultValue=""
-                className="mt-1.5 w-full rounded-lg border border-[#d4e5e0] bg-white px-3.5 py-2.5 text-[12.5px] text-ink-muted focus:border-[#0A4748] focus:outline-none"
+                className="mt-1.5 min-h-[44px] w-full min-w-0 max-w-full rounded-lg border border-[#d4e5e0] bg-white px-3.5 py-2.5 text-[16px] lg:min-h-0 lg:text-[12.5px] text-ink-muted focus:border-[#0A4748] focus:outline-none"
               >
                 <option value="">Select a period</option>
                 <option>First Half</option>
@@ -111,14 +111,14 @@ export default function ScholarDocumentsPage() {
             </ul>
           </div>
 
-          <div className="mt-4 flex flex-col items-center justify-center rounded-xl border border-dashed border-[#b6d1ca] bg-[#F4FAF8] px-6 py-7 text-center">
+          <div className="mt-4 flex flex-col items-center justify-center rounded-xl border border-dashed border-[#b6d1ca] bg-[#F4FAF8] px-4 py-6 text-center sm:px-6 sm:py-7">
             <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-white text-[#145152] shadow-sm">
               <Upload className="h-4 w-4" />
             </span>
-            <p className="mt-2.5 text-[12.5px] text-ink-muted">
+            <p className="mt-2.5 max-w-full break-words text-[12.5px] text-ink-muted">
               {selectedFile ? `Selected: ${selectedFile}` : 'Drag a file here or browse'}
             </p>
-            <label className="mt-3 cursor-pointer rounded-lg border border-[#cfe1dc] bg-white px-4 py-1.5 text-[12px] font-semibold text-ink shadow-sm hover:bg-[#ECF6F3]">
+            <label className="mt-3 inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-lg border border-[#cfe1dc] bg-white px-4 py-1.5 text-[12px] font-semibold text-ink shadow-sm hover:bg-[#ECF6F3] sm:min-h-0 sm:w-auto">
               Choose file
               <input
                 type="file"
@@ -128,16 +128,16 @@ export default function ScholarDocumentsPage() {
             </label>
           </div>
 
-          <div className="mt-4 flex flex-wrap items-center gap-3">
+          <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <button
               type="button"
-              className="rounded-lg bg-[#0A4748] px-4 py-2 text-[12.5px] font-semibold text-white hover:bg-[#083839]"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#0A4748] px-4 py-2 text-[12.5px] font-semibold text-white hover:bg-[#083839] sm:min-h-0"
             >
               Submit for review
             </button>
             <button
               type="button"
-              className="rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12.5px] font-semibold text-ink hover:bg-[#ECF6F3]"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12.5px] font-semibold text-ink hover:bg-[#ECF6F3] sm:min-h-0"
             >
               Save draft
             </button>
@@ -167,6 +167,7 @@ export default function ScholarDocumentsPage() {
 
         <div className="mt-4">
           <DataTable
+            stacked
             columns={[
               {
                 label: 'Document',
@@ -183,7 +184,7 @@ export default function ScholarDocumentsPage() {
                 render: (row) => (
                   <button
                     type="button"
-                    className="text-[12px] font-semibold text-[#135455] hover:underline"
+                    className="inline-flex min-h-[44px] items-center text-[12px] font-semibold text-[#135455] hover:underline sm:min-h-0"
                   >
                     {row.action}
                   </button>

@@ -1,6 +1,6 @@
 import React from 'react'
 import PortalLayout from '../components/PortalLayout'
-import { HeroBanner, SurfaceCard, FilterChip, DataTable, StatusBadge, FooterNote } from '../components/UI'
+import { HeroBanner, SurfaceCard, FilterBar, FilterChip, DataTable, StatusBadge, FooterNote } from '../components/UI'
 
 const ITEMS = [
   {
@@ -42,14 +42,15 @@ export default function CentreVerificationPage() {
           Verification is separate from a final academic decision.
         </p>
 
-        <div className="mt-4 flex flex-wrap gap-2">
+        <FilterBar className="mt-4">
           <FilterChip>Document type</FilterChip>
           <FilterChip>Department</FilterChip>
           <FilterChip>Status</FilterChip>
-        </div>
+        </FilterBar>
 
         <div className="mt-4">
           <DataTable
+            stacked
             columns={[
               {
                 label: 'Document / scholar',
@@ -66,7 +67,7 @@ export default function CentreVerificationPage() {
                 render: (row) => (
                   <button
                     type="button"
-                    className="text-[12px] font-semibold text-[#135455] hover:underline"
+                    className="inline-flex min-h-[44px] items-center text-[12px] font-semibold text-[#135455] hover:underline sm:min-h-0"
                   >
                     {row.action}
                   </button>
@@ -78,7 +79,7 @@ export default function CentreVerificationPage() {
         </div>
       </SurfaceCard>
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <SurfaceCard>
           <h2 className="text-[17px] font-bold text-ink">Verification checklist</h2>
           <div className="mt-3 divide-y divide-[#dbeae6]">

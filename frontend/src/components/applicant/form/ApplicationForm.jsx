@@ -243,7 +243,7 @@ export default function ApplicationForm({
             {step === 5 && requirementsError && !requirements && (
               <div>
                 <Alert>{requirementsError.message}</Alert>
-                <Button className="mt-3" onClick={reloadRequirements}>
+                <Button className="mt-3 w-full sm:w-auto" onClick={reloadRequirements}>
                   Try again
                 </Button>
               </div>
@@ -287,7 +287,7 @@ export default function ApplicationForm({
                       onChange={(e) => setDeclared(e.target.checked)}
                       aria-invalid={declarationError || undefined}
                       aria-describedby={declarationError ? 'declaration-error' : undefined}
-                      className="mt-0.5 h-4 w-4 shrink-0 accent-teal-800"
+                      className="mt-0.5 h-5 w-5 shrink-0 accent-teal-800 sm:h-4 sm:w-4"
                     />
                     I declare that the information and documents in this application are true and
                     complete to the best of my knowledge.
@@ -308,18 +308,17 @@ export default function ApplicationForm({
           <Alert className="mt-4">Your draft was not saved. {saveState.message}</Alert>
         )}
 
-        <div className="mt-6 flex flex-col gap-3 border-t border-[#dbeae6] pt-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap items-center gap-3">
+        <div className="mt-6 flex flex-col-reverse gap-3 border-t border-[#dbeae6] pt-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-2 text-center sm:flex-row sm:flex-wrap sm:items-center sm:gap-3 sm:text-left">
             <Button variant="secondary" onClick={() => save(step)} disabled={saveState.status === 'saving'}>
               Save draft
             </Button>
             <SaveStatus saveState={saveState} dirty={dirty} />
           </div>
-          <div className="flex gap-2.5">
+          <div className="flex flex-col-reverse gap-3 sm:flex-row sm:gap-2.5">
             {step > 1 && (
               <Button
                 variant="secondary"
-                className="flex-1 sm:flex-none"
                 onClick={() => goTo(step - 1)}
                 disabled={moving}
               >
@@ -327,12 +326,12 @@ export default function ApplicationForm({
               </Button>
             )}
             {step < 6 && (
-              <Button className="flex-1 sm:flex-none" onClick={() => goTo(step + 1)} disabled={moving}>
+              <Button onClick={() => goTo(step + 1)} disabled={moving}>
                 {moving ? 'Saving…' : 'Next'}
               </Button>
             )}
             {step === 6 && (
-              <Button className="flex-1 sm:flex-none" onClick={askToSubmit} disabled={moving}>
+              <Button onClick={askToSubmit} disabled={moving}>
                 Submit application
               </Button>
             )}

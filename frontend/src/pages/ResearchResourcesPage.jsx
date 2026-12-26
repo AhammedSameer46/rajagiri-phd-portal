@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import PortalLayout from '../components/PortalLayout'
-import { HeroBanner, SurfaceCard, FilterChip, DataTable } from '../components/UI'
+import { HeroBanner, SurfaceCard, FilterBar, FilterChip, DataTable } from '../components/UI'
 
 const RESOURCES = [
   {
@@ -46,13 +46,13 @@ export default function ResearchResourcesPage() {
         <h2 className="text-[17px] font-bold text-ink">Resource directory</h2>
         <p className="mt-1 text-[12.5px] text-ink-muted">Browse resources by topic.</p>
 
-        <div className="mt-4 flex flex-wrap gap-2">
+        <FilterBar className="mt-4">
           {TOPICS.map((t) => (
             <FilterChip key={t} active={topicFilter === t} onClick={() => setTopicFilter(t)}>
               {t}
             </FilterChip>
           ))}
-        </div>
+        </FilterBar>
 
         <div className="mt-4">
           <DataTable
@@ -65,7 +65,7 @@ export default function ResearchResourcesPage() {
                 render: (row) => (
                   <button
                     type="button"
-                    className="text-[12px] font-semibold text-[#135455] hover:underline"
+                    className="inline-flex min-h-[44px] items-center text-[12px] font-semibold text-[#135455] hover:underline sm:min-h-0"
                   >
                     {row.action}
                   </button>
@@ -77,7 +77,7 @@ export default function ResearchResourcesPage() {
         </div>
       </SurfaceCard>
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <SurfaceCard>
           <h2 className="text-[17px] font-bold text-ink">Coursework materials</h2>
           <div className="mt-3 divide-y divide-[#dbeae6]">

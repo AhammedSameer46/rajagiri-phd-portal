@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import PortalLayout from '../components/PortalLayout'
-import { HeroBanner, SurfaceCard, FilterChip, DataTable, StatusBadge, FooterNote } from '../components/UI'
+import { HeroBanner, SurfaceCard, FilterBar, FilterChip, DataTable, StatusBadge, FooterNote } from '../components/UI'
 
 const REVIEWS = [
   {
@@ -60,16 +60,17 @@ export default function GuideProgressReviewsPage() {
           Prioritise reports awaiting feedback or action.
         </p>
 
-        <div className="mt-4 flex flex-wrap gap-2">
+        <FilterBar className="mt-4">
           {FILTERS.map((f) => (
             <FilterChip key={f} active={activeFilter === f} onClick={() => setActiveFilter(f)}>
               {f}
             </FilterChip>
           ))}
-        </div>
+        </FilterBar>
 
         <div className="mt-4">
           <DataTable
+            stacked
             columns={[
               {
                 label: 'Scholar / report',
@@ -87,7 +88,7 @@ export default function GuideProgressReviewsPage() {
                 render: (row) => (
                   <Link
                     to={`/guide/reviews/${row.id}`}
-                    className="text-[12px] font-semibold text-[#135455] hover:underline"
+                    className="inline-flex min-h-[44px] items-center text-[12px] font-semibold text-[#135455] hover:underline sm:min-h-0"
                   >
                     {row.action}
                   </Link>

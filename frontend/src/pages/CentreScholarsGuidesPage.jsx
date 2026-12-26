@@ -3,6 +3,7 @@ import PortalLayout from '../components/PortalLayout'
 import {
   HeroBanner,
   SurfaceCard,
+  FilterBar,
   FilterChip,
   DataTable,
   StatusBadge,
@@ -62,19 +63,19 @@ export default function CentreScholarsGuidesPage() {
           Filter scholar records by programme or guide.
         </p>
 
-        <div className="mt-4 flex flex-wrap gap-2">
+        <FilterBar className="mt-4">
           <FilterChip>Department</FilterChip>
           <FilterChip>Admission year</FilterChip>
           <FilterChip>Study mode</FilterChip>
           <FilterChip>Search by Registration Number</FilterChip>
-        </div>
+        </FilterBar>
 
-        <div className="mt-2.5 flex flex-wrap gap-2">
+        <FilterBar className="mt-2.5">
           <FilterChip>Import Scholar Data from Excel</FilterChip>
           <FilterChip>Export Scholar List</FilterChip>
           <FilterChip>Department-wise Scholar List</FilterChip>
           <FilterChip>Guide-wise Scholar List</FilterChip>
-        </div>
+        </FilterBar>
 
         <div className="mt-4">
           <DataTable
@@ -96,7 +97,7 @@ export default function CentreScholarsGuidesPage() {
         </div>
       </SurfaceCard>
 
-      <div className="grid gap-5 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         <SurfaceCard className="lg:col-span-7">
           <h2 className="text-[17px] font-bold text-ink">Guide directory</h2>
           <div className="mt-3 divide-y divide-[#dbeae6]">
@@ -114,7 +115,7 @@ export default function CentreScholarsGuidesPage() {
             Selected guide: Guide A
           </p>
 
-          <div className="mt-3 grid gap-3 sm:grid-cols-2">
+          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <FieldBox label="Guide Name" value="Guide A" />
             <FieldBox label="Department" value="Psychology" />
             <FieldBox label="Designation" value="[Official record]" />
@@ -158,12 +159,12 @@ export default function CentreScholarsGuidesPage() {
 
       <SurfaceCard>
         <h2 className="text-[17px] font-bold text-ink">Scholar record details</h2>
-        <div className="mt-3 flex flex-wrap gap-2">
+        <FilterBar className="mt-3">
           <FilterChip>Edit Scholar Profile</FilterChip>
           <FilterChip>Scholar Transfer History</FilterChip>
-        </div>
+        </FilterBar>
 
-        <div className="mt-4 grid gap-3 sm:grid-cols-3">
+        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
           <FieldBox label="Scholar ID" value="Scholar 001" />
           <FieldBox label="University Registration Number" value="[Official record]" />
           <FieldBox label="Scholar Name" value="[Official record]" />

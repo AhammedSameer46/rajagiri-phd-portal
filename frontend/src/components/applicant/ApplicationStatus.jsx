@@ -104,7 +104,7 @@ export function ApplicationTimeline({ application }) {
             >
               {!event.pending && <Icon className="h-3 w-3" />}
             </span>
-            <div>
+            <div className="min-w-0">
               <div
                 className={`text-[13px] font-bold ${event.pending ? 'text-ink-muted' : 'text-ink'}`}
               >
@@ -128,7 +128,7 @@ export function ApplicationHeading({ application }) {
   const { batch, application_number: number } = application
   return (
     <div className="flex flex-wrap items-start justify-between gap-3">
-      <div>
+      <div className="min-w-0">
         <h2 className="text-[17px] font-bold text-ink">
           {batch.name}, {batch.academic_year_name}
         </h2>

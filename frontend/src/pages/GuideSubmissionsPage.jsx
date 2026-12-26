@@ -3,6 +3,7 @@ import PortalLayout from '../components/PortalLayout'
 import {
   HeroBanner,
   SurfaceCard,
+  FilterBar,
   FilterChip,
   DataTable,
   StatusBadge,
@@ -55,7 +56,7 @@ export default function GuideSubmissionsPage() {
           Documents from assigned scholars only.
         </p>
 
-        <div className="mt-4 flex flex-wrap gap-2">
+        <FilterBar className="mt-4">
           <FilterChip
             active={filter === 'All document types'}
             onClick={() => setFilter('All document types')}
@@ -65,10 +66,11 @@ export default function GuideSubmissionsPage() {
           <FilterChip active={filter === 'Status'} onClick={() => setFilter('Status')}>
             Status
           </FilterChip>
-        </div>
+        </FilterBar>
 
         <div className="mt-4">
           <DataTable
+            stacked
             columns={[
               {
                 label: 'Document',
@@ -86,7 +88,7 @@ export default function GuideSubmissionsPage() {
                 render: (row) => (
                   <button
                     type="button"
-                    className="text-[12px] font-semibold text-[#135455] hover:underline"
+                    className="inline-flex min-h-[44px] items-center text-[12px] font-semibold text-[#135455] hover:underline sm:min-h-0"
                   >
                     {row.action}
                   </button>
@@ -98,7 +100,7 @@ export default function GuideSubmissionsPage() {
         </div>
       </SurfaceCard>
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <SurfaceCard>
           <h2 className="text-[17px] font-bold text-ink">Selected record</h2>
           <p className="mt-1 text-[12px] text-ink-muted">Research proposal · A. Scholar</p>
@@ -120,16 +122,16 @@ export default function GuideSubmissionsPage() {
             <FieldBox label="Submitted on" value="[Submission timestamp]" />
           </div>
 
-          <div className="mt-4 flex gap-2.5">
+          <div className="mt-4 flex flex-col gap-2.5 sm:flex-row">
             <button
               type="button"
-              className="rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12px] font-semibold text-ink hover:bg-[#ECF6F3]"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12px] font-semibold text-ink hover:bg-[#ECF6F3] sm:min-h-0"
             >
               Preview
             </button>
             <button
               type="button"
-              className="rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12px] font-semibold text-ink hover:bg-[#ECF6F3]"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12px] font-semibold text-ink hover:bg-[#ECF6F3] sm:min-h-0"
             >
               Download
             </button>
@@ -157,7 +159,7 @@ export default function GuideSubmissionsPage() {
 
       <SurfaceCard>
         <h2 className="text-[17px] font-bold text-ink">Document types for guide review</h2>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
           <FieldBox
             label="Proposals & synopsis"
             value="Research Proposal · Revised Research Proposal · Research Synopsis · Revised Research Synopsis"

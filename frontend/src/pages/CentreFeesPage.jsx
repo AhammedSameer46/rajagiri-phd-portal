@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import PortalLayout from '../components/PortalLayout'
-import { HeroBanner, SurfaceCard, FilterChip, DataTable, StatusBadge, FooterNote } from '../components/UI'
+import { HeroBanner, SurfaceCard, FilterBar, FilterChip, DataTable, StatusBadge, FooterNote } from '../components/UI'
 
 const RECORDS = [
   {
@@ -44,13 +44,13 @@ export default function CentreFeesPage() {
           Restricted to authorised Doctoral Centre administrators.
         </p>
 
-        <div className="mt-4 flex flex-wrap gap-2">
+        <FilterBar className="mt-4">
           {['Record type', 'Scholar', 'Status'].map((f) => (
             <FilterChip key={f} active={filter === f} onClick={() => setFilter(f)}>
               {f}
             </FilterChip>
           ))}
-        </div>
+        </FilterBar>
 
         <div className="mt-4">
           <DataTable
@@ -72,7 +72,7 @@ export default function CentreFeesPage() {
         </div>
       </SurfaceCard>
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <SurfaceCard>
           <h2 className="text-[17px] font-bold text-ink">Fee records</h2>
           <div className="mt-3 divide-y divide-[#dbeae6]">

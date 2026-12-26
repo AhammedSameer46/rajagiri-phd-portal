@@ -17,7 +17,7 @@ export default function ApplicationListPage({ title, subtitle, showTimeline = fa
             <SurfaceCard>
               <div className="py-6 text-center">
                 <p className="mb-4 text-[13px] text-ink-muted">You have no applications yet.</p>
-                <ButtonLink to="/applicant/admissions">View open admissions</ButtonLink>
+                <ButtonLink to="/applicant/admissions" className="w-full sm:w-auto">View open admissions</ButtonLink>
               </div>
             </SurfaceCard>
           )}

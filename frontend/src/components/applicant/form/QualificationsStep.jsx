@@ -54,7 +54,7 @@ function QualificationEditor({ entry, options, onSave, onCancel }) {
       <h3 className="text-[14px] font-bold text-ink">
         {entry.id ? 'Edit qualification' : 'Add qualification'}
       </h3>
-      <div className="mt-3 grid gap-4 sm:grid-cols-2">
+      <div className="mt-3 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <SelectField
           {...select('level')}
           label="Qualification level"
@@ -80,12 +80,12 @@ function QualificationEditor({ entry, options, onSave, onCancel }) {
           }}
           required
         />
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <Input {...text('marks_obtained')} label="Obtained" type="number" min="0" step="any" required />
           <Input {...text('marks_maximum')} label="Maximum" type="number" min="0" step="any" required />
         </div>
       </div>
-      <div className="mt-4 flex flex-wrap gap-2.5">
+      <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
         <Button onClick={submit}>{entry.id ? 'Update qualification' : 'Add to list'}</Button>
         <Button variant="secondary" onClick={onCancel}>
           Cancel
@@ -163,6 +163,7 @@ export default function QualificationsStep({ value, errors, onChange, options, o
             <div className="flex shrink-0 gap-2">
               <Button
                 variant="secondary"
+                className="flex-1 sm:flex-none"
                 disabled={editing !== null}
                 aria-label={`Edit ${entry.degree}`}
                 onClick={() => setEditing(entry)}
@@ -171,6 +172,7 @@ export default function QualificationsStep({ value, errors, onChange, options, o
               </Button>
               <Button
                 variant="secondary"
+                className="flex-1 sm:flex-none"
                 disabled={editing !== null}
                 aria-label={`Remove ${entry.degree}`}
                 onClick={() => setRemoving(entry)}
@@ -183,7 +185,11 @@ export default function QualificationsStep({ value, errors, onChange, options, o
       )}
       {editing && !editing.id && editor}
       {!editing && (
-        <Button variant="secondary" onClick={() => setEditing(EMPTY_ENTRY)}>
+        <Button
+          variant="secondary"
+          className="w-full sm:w-auto"
+          onClick={() => setEditing(EMPTY_ENTRY)}
+        >
           + Add Qualification
         </Button>
       )}

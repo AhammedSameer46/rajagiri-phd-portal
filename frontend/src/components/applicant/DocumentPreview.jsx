@@ -36,7 +36,7 @@ export default function DocumentPreview({ applicationId, document, onClose }) {
               href={state.url}
               target="_blank"
               rel="noreferrer"
-              className="rounded-lg border border-mint-300 px-4 py-2 text-center text-[12.5px] font-semibold text-teal-900 hover:bg-mint-100"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-mint-300 px-4 py-2 text-center text-[12.5px] font-semibold text-teal-900 hover:bg-mint-100 sm:min-h-0"
             >
               Open in new tab
             </a>
@@ -52,13 +52,13 @@ export default function DocumentPreview({ applicationId, document, onClose }) {
           <img
             src={state.url}
             alt={document.file_name}
-            className="mx-auto max-h-[60vh] max-w-full object-contain"
+            className="mx-auto h-auto max-h-[50vh] max-w-full object-contain sm:max-h-[60vh]"
           />
         ) : (
           <iframe
             src={state.url}
             title={document.file_name}
-            className="h-[60vh] w-full rounded-lg border border-mint-300"
+            className="h-[50vh] w-full rounded-lg border border-mint-300 sm:h-[60vh]"
           />
         ))}
     </Dialog>

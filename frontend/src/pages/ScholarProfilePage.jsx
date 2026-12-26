@@ -25,7 +25,7 @@ export default function ScholarProfilePage() {
             subtitle="Changes are submitted for verification before the official profile is updated."
           />
 
-          <SurfaceCard className="flex items-center justify-between gap-4 py-4">
+          <SurfaceCard className="flex items-center justify-between gap-4 sm:py-4">
             <div>
               <h2 className="text-[18px] font-bold text-ink">Anjali Menon</h2>
               <p className="text-[12.5px] text-ink-muted">Computer Science &nbsp;/&nbsp; PhD scholar</p>
@@ -36,7 +36,7 @@ export default function ScholarProfilePage() {
           <SurfaceCard>
             <h3 className="text-[17px] font-bold text-ink">Personal contact details</h3>
 
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <FieldBox label="Personal email ID" value="[Current contact details]" />
               <FieldBox label="Mobile number" value="[Current contact details]" />
               <FieldBox label="Alternate contact number" value="[Current contact details]" />
@@ -55,18 +55,18 @@ export default function ScholarProfilePage() {
               read-only. Contact the Doctoral Centre for corrections.
             </p>
 
-            <div className="mt-5 flex items-center gap-3">
+            <div className="mt-5 flex flex-col-reverse gap-3 sm:flex-row sm:items-center">
               <button
                 type="button"
                 onClick={() => setIsEditing(false)}
-                className="rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12.5px] font-semibold text-ink hover:bg-[#ECF6F3]"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12.5px] font-semibold text-ink hover:bg-[#ECF6F3] sm:min-h-0"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={() => setIsEditing(false)}
-                className="rounded-lg bg-[#0A4748] px-4 py-2 text-[12.5px] font-semibold text-white hover:bg-[#083839]"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#0A4748] px-4 py-2 text-[12.5px] font-semibold text-white hover:bg-[#083839] sm:min-h-0"
               >
                 Submit for verification
               </button>
@@ -75,29 +75,29 @@ export default function ScholarProfilePage() {
         </>
       ) : (
         <>
-          <section className="rounded-2xl border border-[#cde1dc] bg-gradient-to-r from-[#F4FAF8]/95 to-[#E5F2EE]/95 px-7 py-6 text-ink shadow-card backdrop-blur-sm">
+          <section className="rounded-2xl border border-[#cde1dc] bg-gradient-to-r from-[#F4FAF8]/95 to-[#E5F2EE]/95 px-5 py-5 sm:px-7 sm:py-6 text-ink shadow-card backdrop-blur-sm">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
               <div className="space-y-1.5">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#125556]">
                   SCHOLAR RECORD
                 </p>
-                <h1 className="text-[28px] font-bold leading-tight tracking-tight">My profile</h1>
+                <h1 className="text-2xl font-bold leading-tight tracking-tight sm:text-[28px]">My profile</h1>
                 <p className="text-[13px] text-ink-muted">
                   View your registration record, academic information and research details.
                 </p>
               </div>
-              <div className="flex flex-wrap items-center gap-2.5">
+              <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
                 <button
                   type="button"
                   onClick={() => setIsEditing(true)}
-                  className="rounded-lg bg-[#0A4748] px-4 py-2 text-[12.5px] font-semibold text-white shadow-sm hover:bg-[#083839]"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#0A4748] px-4 py-2 text-[12.5px] font-semibold text-white shadow-sm hover:bg-[#083839] sm:min-h-0"
                 >
                   Edit profile
                 </button>
                 <button
                   type="button"
                   onClick={() => window.print()}
-                  className="rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12.5px] font-semibold text-ink hover:bg-[#ECF6F3]"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12.5px] font-semibold text-ink hover:bg-[#ECF6F3] sm:min-h-0"
                 >
                   Download profile PDF
                 </button>
@@ -105,7 +105,7 @@ export default function ScholarProfilePage() {
             </div>
           </section>
 
-          <SurfaceCard className="flex items-center justify-between gap-4 py-4">
+          <SurfaceCard className="flex items-center justify-between gap-4 sm:py-4">
             <div>
               <h2 className="text-[18px] font-bold text-ink">Anjali Menon</h2>
               <p className="text-[12.5px] text-ink-muted">Computer Science &nbsp;/&nbsp; PhD scholar</p>
@@ -116,10 +116,10 @@ export default function ScholarProfilePage() {
           <TabBar tabs={PROFILE_TABS} activeTab={activeTab} onChange={setActiveTab} />
 
           {activeTab === 'Personal' && (
-            <div className="grid gap-5 lg:grid-cols-2">
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
               <SurfaceCard>
                 <h3 className="text-[17px] font-bold text-ink">Personal information</h3>
-                <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <FieldBox label="Full name (official record)" value="Anjali Menon" />
                   <FieldBox label="Photograph" value="[Scholar photograph]" />
                   <FieldBox label="Personal email ID" value="[Personal email]" />
@@ -138,7 +138,7 @@ export default function ScholarProfilePage() {
 
               <SurfaceCard>
                 <h3 className="text-[17px] font-bold text-ink">Registration and guide</h3>
-                <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <FieldBox label="Research discipline" value="Computer Science" />
                   <FieldBox label="Research guide" value="Dr. Suresh Kumar" />
                   <FieldBox label="University registration number" value="[Registration number]" />
@@ -162,7 +162,7 @@ export default function ScholarProfilePage() {
             <>
               <SurfaceCard>
                 <h3 className="text-[17px] font-bold text-ink">Academic information</h3>
-                <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <FieldBox label="Highest qualification" value="[Official record]" />
                   <FieldBox label="UG qualification" value="[Official record]" />
                   <FieldBox label="PG qualification" value="[Official record]" />
@@ -180,14 +180,14 @@ export default function ScholarProfilePage() {
 
               <SurfaceCard>
                 <h3 className="text-[17px] font-bold text-ink">Qualification evidence</h3>
-                <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                   <FieldBox label="Qualification certificate" value="[No certificate selected]" />
                   <FieldBox label="Verification status" value="[Pending verification]" />
                 </div>
-                <div className="mt-4">
+                <div className="mt-4 flex flex-col sm:items-start">
                   <button
                     type="button"
-                    className="rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12.5px] font-semibold text-ink hover:bg-[#ECF6F3]"
+                    className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12.5px] font-semibold text-ink hover:bg-[#ECF6F3] sm:min-h-0"
                   >
                     Upload certificate
                   </button>
@@ -199,7 +199,7 @@ export default function ScholarProfilePage() {
           {activeTab === 'Admission & regulation' && (
             <SurfaceCard>
               <h3 className="text-[17px] font-bold text-ink">Admission &amp; regulation</h3>
-              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <FieldBox label="Date of admission" value="[Official record]" />
                 <FieldBox label="Admission category" value="Full-time / Part-time" />
                 <FieldBox label="Research discipline" value="Computer Science" />
@@ -220,7 +220,7 @@ export default function ScholarProfilePage() {
           {activeTab === 'Research' && (
             <SurfaceCard>
               <h3 className="text-[17px] font-bold text-ink">Research</h3>
-              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <FieldBox label="Research title" value="[Approved research topic]" />
                 <FieldBox label="Research area" value="[Official record]" />
                 <FieldBox label="Research objectives" value="[Official record]" />
@@ -241,7 +241,7 @@ export default function ScholarProfilePage() {
           {activeTab === 'Guide assignment' && (
             <SurfaceCard>
               <h3 className="text-[17px] font-bold text-ink">Guide assignment</h3>
-              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
                 <FieldBox label="Research guide name" value="Dr. Suresh Kumar" />
                 <FieldBox label="Designation" value="[Official record]" />
                 <FieldBox label="Department" value="[Official record]" />

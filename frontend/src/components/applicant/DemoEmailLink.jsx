@@ -22,7 +22,7 @@ export default function DemoEmailLink({ kind, email, refreshKey }) {
   return (
     <Alert tone="warning">
       Demo mode: no email is sent.{' '}
-      <Link to={link} className="font-bold underline">
+      <Link to={link} className="inline-flex min-h-[44px] items-center font-bold underline sm:inline sm:min-h-0">
         Open the emailed link
       </Link>
     </Alert>

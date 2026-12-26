@@ -52,6 +52,8 @@ export default function PortalLayout({ role = 'scholar', breadcrumb = 'Overview'
   const [roleMenuOpen, setRoleMenuOpen] = useState(false)
   const [mobileNavOpen, setMobileNavOpen] = useState(false)
   const menuRef = useRef(null)
+  const menuButtonRef = useRef(null)
+  const closeButtonRef = useRef(null)
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -64,6 +66,28 @@ export default function PortalLayout({ role = 'scholar', breadcrumb = 'Overview'
     return () => document.removeEventListener('mousedown', handleClick)
   }, [])
 
+  // While the drawer is open: lock page scrolling, close on Escape, and close if the window
+  // grows to the size where the sidebar is always visible.
+  useEffect(() => {
+    if (!mobileNavOpen) return undefined
+    const menuButton = menuButtonRef.current
+    const close = () => setMobileNavOpen(false)
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') close()
+    }
+    const desktop = window.matchMedia('(min-width: 1024px)')
+    document.body.style.overflow = 'hidden'
+    closeButtonRef.current?.focus()
+    document.addEventListener('keydown', handleKeyDown)
+    desktop.addEventListener('change', close)
+    return () => {
+      document.body.style.overflow = ''
+      document.removeEventListener('keydown', handleKeyDown)
+      desktop.removeEventListener('change', close)
+      menuButton?.focus()
+    }
+  }, [mobileNavOpen])
+
   const renderNavItem = (item) => {
     const Icon = ICONS[item.icon] || LayoutGrid
     return (
@@ -73,7 +97,7 @@ export default function PortalLayout({ role = 'scholar', breadcrumb = 'Overview'
         end={item.end}
         onClick={() => setMobileNavOpen(false)}
         className={({ isActive }) =>
-          `flex items-center gap-2.5 rounded-lg px-3 py-2 text-[12.5px] font-medium transition ${
+          `flex min-h-[44px] items-center gap-2.5 rounded-lg px-3 py-2 text-[14px] font-medium transition lg:min-h-0 lg:text-[12.5px] ${
             isActive
               ? 'border border-white/15 bg-[#2A5D5E]/90 text-white shadow-sm'
               : 'text-white/80 hover:bg-white/10 hover:text-white'
@@ -92,7 +116,7 @@ export default function PortalLayout({ role = 'scholar', breadcrumb = 'Overview'
         <div className="border-b border-white/10 pb-4">
           <Link
             to="/"
-            className="inline-flex items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-4 focus-visible:ring-offset-teal-950"
+            className="inline-flex min-h-[44px] items-center gap-3 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-4 focus-visible:ring-offset-teal-950"
             title="Rajagiri PhD Portal Home"
           >
             <span className="h-10 w-10 shrink-0 overflow-hidden rounded-full bg-white">
@@ -141,64 +165,98 @@ export default function PortalLayout({ role = 'scholar', breadcrumb = 'Overview'
 
       {/* Mobile drawer */}
       {mobileNavOpen && (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Navigation"
+          className="fixed inset-0 z-50 flex justify-end lg:hidden"
+        >
           <div
             className="fixed inset-0 bg-black/45"
             onClick={() => setMobileNavOpen(false)}
           />
-          <aside className="relative z-10 flex w-[236px] flex-col bg-[#072E2F] text-white">
+          <aside className="relative z-10 flex w-[280px] max-w-[85vw] flex-col overflow-y-auto overscroll-contain bg-[#072E2F] pb-4 text-white">
             <button
               type="button"
+              ref={closeButtonRef}
               onClick={() => setMobileNavOpen(false)}
-              className="absolute right-3 top-3 rounded-md p-1 text-white/80 hover:bg-white/10"
+              className="absolute right-2 top-3 flex h-11 w-11 items-center justify-center rounded-md text-white/80 hover:bg-white/10"
               aria-label="Close navigation"
             >
-              <X className="h-4 w-4" />
+              <X className="h-5 w-5" />
             </button>
             {sidebarContent}
+            {/* On phones the header has no room for the workspace switcher. */}
+            {!navConfig.hideWorkspaceSwitcher && (
+              <div className="mx-3 mt-3 border-t border-white/10 pt-3 sm:hidden">
+                <p className="px-3 pb-1 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-white/60">
+                  Switch workspace
+                </p>
+                {ROLE_WORKSPACES.map((w) => (
+                  <button
+                    key={w.key}
+                    type="button"
+                    onClick={() => {
+                      setMobileNavOpen(false)
+                      navigate(w.path)
+                    }}
+                    aria-current={w.key === role ? 'true' : undefined}
+                    className={`flex min-h-[44px] w-full items-center rounded-lg px-3 text-left text-[14px] font-medium transition hover:bg-white/10 hover:text-white ${
+                      w.key === role ? 'text-white' : 'text-white/80'
+                    }`}
+                  >
+                    {w.label}
+                  </button>
+                ))}
+              </div>
+            )}
           </aside>
         </div>
       )}
 
       {/* Main workspace column */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="relative z-30 flex h-14 items-center justify-between border-b border-[#e1ece9] bg-white px-5 sm:px-7">
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              onClick={() => setMobileNavOpen(true)}
-              className="rounded-md p-1.5 text-[#134748] hover:bg-[#ECF6F3] lg:hidden"
-              aria-label="Open menu"
+        <header className="relative z-30 flex h-14 items-center justify-between gap-2 border-b border-[#e1ece9] bg-white px-4 sm:gap-4 sm:px-7">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <Link
+              to="/"
+              title="Rajagiri PhD Portal Home"
+              className="flex h-11 w-11 shrink-0 items-center justify-center rounded-md lg:hidden"
             >
-              <Menu className="h-5 w-5" />
-            </button>
-            <div className="text-[12.5px] text-ink-muted">
+              <img
+                src={rcssEmblem}
+                alt="Rajagiri College of Social Sciences emblem"
+                className="h-9 w-9 object-contain"
+              />
+            </Link>
+            <div className="min-w-0 truncate text-[12.5px] text-ink-muted">
               <span className="hidden sm:inline">PhD Scholar Portal</span>
               <span className="mx-2 hidden text-ink-muted sm:inline">/</span>
               <span className="font-medium text-ink-muted">{breadcrumb}</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex shrink-0 items-center gap-1 sm:gap-4">
             {navConfig.showNotifications && (
               <Link
                 to={
                   navConfig.notificationsPath ||
                   (role === 'centre' ? '/centre/calendar' : '/scholar/calendar')
                 }
-                className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#1A4344] hover:text-[#0A4748]"
+                aria-label="Notifications"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-1.5 text-[12px] font-medium text-[#1A4344] hover:text-[#0A4748] sm:min-h-0 sm:min-w-0"
               >
-                <Bell className="h-3.5 w-3.5" />
+                <Bell className="h-[18px] w-[18px] sm:h-3.5 sm:w-3.5" />
                 <span className="hidden sm:inline">Notifications</span>
               </Link>
             )}
 
             {navConfig.hideWorkspaceSwitcher ? (
-              <span className="rounded-full border border-[#cce0da] bg-[#EAF5F2] px-3 py-1 text-[11.5px] font-semibold text-[#0B4647]">
+              <span className="hidden rounded-full border sm:inline border-[#cce0da] bg-[#EAF5F2] px-3 py-1 text-[11.5px] font-semibold text-[#0B4647]">
                 {navConfig.rolePill}
               </span>
             ) : (
-              <div className="relative" ref={menuRef}>
+              <div className="relative hidden sm:block" ref={menuRef}>
                 <button
                   type="button"
                   onClick={() => setRoleMenuOpen((prev) => !prev)}
@@ -234,11 +292,22 @@ export default function PortalLayout({ role = 'scholar', breadcrumb = 'Overview'
                 )}
               </div>
             )}
+
+            <button
+              ref={menuButtonRef}
+              type="button"
+              onClick={() => setMobileNavOpen(true)}
+              aria-expanded={mobileNavOpen}
+              className="-mr-2 flex h-11 w-11 items-center justify-center rounded-md text-[#134748] hover:bg-[#ECF6F3] lg:hidden"
+              aria-label="Open menu"
+            >
+              <Menu className="h-6 w-6" />
+            </button>
           </div>
         </header>
 
-        <main className="portal-canvas flex-1 px-5 py-6 sm:px-7">
-          <div className="relative z-10 mx-auto max-w-[980px] space-y-5">{children}</div>
+        <main className="portal-canvas flex-1 px-4 py-5 sm:px-7 sm:py-6">
+          <div className="relative z-10 mx-auto max-w-[980px] space-y-4 break-words sm:space-y-5">{children}</div>
         </main>
       </div>
     </div>

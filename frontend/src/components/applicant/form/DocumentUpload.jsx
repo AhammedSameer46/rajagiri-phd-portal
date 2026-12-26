@@ -7,7 +7,7 @@ import { Alert, Button, DataTable, StatusBadge } from '../../UI'
 import DocumentPreview from '../DocumentPreview'
 
 const ACTION =
-  'rounded text-[12px] font-semibold text-[#135455] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600'
+  'inline-flex min-h-[44px] items-center rounded text-[12px] font-semibold text-[#135455] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 sm:min-h-0'
 
 function FileButton({ requirement, label, onSelect }) {
   const inputRef = useRef(null)
@@ -40,7 +40,7 @@ function FileButton({ requirement, label, onSelect }) {
 
 function DocumentStatus({ document, upload }) {
   return (
-    <div className="min-w-[150px] space-y-1">
+    <div className="space-y-1 sm:min-w-[150px]">
       {upload?.progress !== undefined ? (
         <>
           <span className="text-[12px] text-ink-muted">Uploading {upload.progress}%</span>
@@ -145,6 +145,7 @@ export default function DocumentUpload({
     <div className="space-y-4">
       {error && <Alert>{error}</Alert>}
       <DataTable
+        stacked
         label="Documents"
         emptyText="No documents are needed for this application."
         rows={rows}
@@ -177,7 +178,7 @@ export default function DocumentUpload({
             label: 'Action',
             render: ({ requirement, document, upload: state }) =>
               state?.progress !== undefined ? null : (
-                <div className="flex flex-wrap gap-x-3 gap-y-1.5">
+                <div className="flex flex-wrap gap-x-3 sm:gap-y-1.5">
                   {document && (
                     <button
                       type="button"

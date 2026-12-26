@@ -74,7 +74,7 @@ export default function LoginPage() {
           required
         />
         <PasswordInput {...form.field('password')} autoComplete="current-password" required />
-        <Link to="/applicant/forgot-password" className={`inline-block text-[12px] ${AUTH_LINK}`}>
+        <Link to="/applicant/forgot-password" className={`inline-flex min-h-[44px] items-center text-[12px] sm:min-h-0 ${AUTH_LINK}`}>
           Forgot password
         </Link>
         <Button type="submit" size="lg" className="w-full" disabled={form.submitting}>

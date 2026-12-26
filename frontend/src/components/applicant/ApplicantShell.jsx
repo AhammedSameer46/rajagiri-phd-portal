@@ -33,7 +33,7 @@ export default function ApplicantShell({ breadcrumb, request, children }) {
     content = (
       <SurfaceCard>
         <Alert>{request.error.message}</Alert>
-        <Button className="mt-4" onClick={request.reload}>
+        <Button className="mt-4 w-full sm:w-auto" onClick={request.reload}>
           Try again
         </Button>
       </SurfaceCard>

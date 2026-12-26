@@ -40,10 +40,10 @@ export default function GuideDetailedReviewPage() {
         subtitle={`${scholarName} · Bi-Annual Progress Report · Assigned guide only`}
       />
 
-      <div>
+      <div className="flex flex-col sm:items-start">
         <Link
           to="/guide/reviews"
-          className="inline-block rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12.5px] font-semibold text-ink hover:bg-[#ECF6F3]"
+          className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12.5px] font-semibold text-ink hover:bg-[#ECF6F3] sm:min-h-0"
         >
           Back to review queue
         </Link>
@@ -51,7 +51,7 @@ export default function GuideDetailedReviewPage() {
 
       <SurfaceCard>
         <h2 className="text-[17px] font-bold text-ink">Scholar information</h2>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
           <FieldBox label="Scholar name" value={scholarName} />
           <FieldBox label="Registration number" value="[Official record]" />
           <FieldBox label="Research title" value="[Official record]" />
@@ -66,7 +66,7 @@ export default function GuideDetailedReviewPage() {
         <p className="mt-1 text-[12px] font-medium text-[#154B4C]">
           Read only · Information submitted by the scholar.
         </p>
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
           <FieldBox label="Review period" value="[Official record]" />
           <FieldBox label="Research work completed" value="[Official record]" />
           <FieldBox label="Literature review progress" value="[Official record]" />
@@ -81,7 +81,7 @@ export default function GuideDetailedReviewPage() {
         </div>
       </SurfaceCard>
 
-      <div className="grid gap-5 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         <SurfaceCard className="lg:col-span-6">
           <h2 className="text-[17px] font-bold text-ink">Previous review history</h2>
           <div className="mt-4 space-y-3">
@@ -101,18 +101,18 @@ export default function GuideDetailedReviewPage() {
           <h2 className="text-[17px] font-bold text-ink">Uploaded documents</h2>
           <div className="mt-4 divide-y divide-[#dbeae6]">
             {UPLOADED_DOCS.map((doc) => (
-              <div key={doc} className="flex items-center justify-between gap-3 py-3 first:pt-1">
+              <div key={doc} className="flex flex-col gap-2 py-3 first:pt-1 sm:flex-row sm:items-center sm:justify-between sm:gap-3">
                 <span className="text-[12.5px] font-medium text-ink">{doc}</span>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
-                    className="rounded-lg border border-[#cfe1dc] bg-white px-3 py-1.5 text-[11.5px] font-semibold text-ink hover:bg-[#ECF6F3]"
+                    className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-lg border border-[#cfe1dc] bg-white px-3 py-1.5 text-[11.5px] font-semibold text-ink hover:bg-[#ECF6F3] sm:min-h-0 sm:flex-none"
                   >
                     Preview
                   </button>
                   <button
                     type="button"
-                    className="rounded-lg border border-[#cfe1dc] bg-white px-3 py-1.5 text-[11.5px] font-semibold text-ink hover:bg-[#ECF6F3]"
+                    className="inline-flex min-h-[44px] flex-1 items-center justify-center rounded-lg border border-[#cfe1dc] bg-white px-3 py-1.5 text-[11.5px] font-semibold text-ink hover:bg-[#ECF6F3] sm:min-h-0 sm:flex-none"
                   >
                     Download
                   </button>
@@ -129,7 +129,7 @@ export default function GuideDetailedReviewPage() {
           {CHECKLIST_ROWS.map((row) => (
             <div
               key={row.item}
-              className="grid items-center gap-3 rounded-xl border border-[#dfece8] bg-[#F7FBFA] px-4 py-3 sm:grid-cols-12"
+              className="grid grid-cols-1 items-center gap-3 rounded-xl border border-[#dfece8] bg-[#F7FBFA] px-4 py-3 sm:grid-cols-12"
             >
               <div className="text-[12.5px] font-semibold text-ink sm:col-span-4">
                 {row.item}
@@ -143,16 +143,16 @@ export default function GuideDetailedReviewPage() {
         </div>
       </SurfaceCard>
 
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
         <button
           type="button"
-          className="rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12.5px] font-semibold text-ink hover:bg-[#ECF6F3]"
+          className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12.5px] font-semibold text-ink hover:bg-[#ECF6F3] sm:min-h-0"
         >
           Save draft
         </button>
         <button
           type="button"
-          className="rounded-lg bg-[#0A4748] px-4 py-2 text-[12.5px] font-semibold text-white hover:bg-[#083839]"
+          className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-[#0A4748] px-4 py-2 text-[12.5px] font-semibold text-white hover:bg-[#083839] sm:min-h-0"
         >
           Submit feedback
         </button>

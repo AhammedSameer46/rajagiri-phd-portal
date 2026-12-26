@@ -10,7 +10,7 @@ const SECTION_LINKS = [
   { href: '#contact', label: 'Contact' },
 ]
 
-const CONTAINER = 'mx-auto max-w-[1120px] px-6'
+const CONTAINER = 'mx-auto max-w-[1120px] px-4 sm:px-6'
 
 // Keeps anchored sections clear of the 64px sticky nav bar.
 const SECTION_ANCHOR = 'scroll-mt-16'
@@ -81,8 +81,8 @@ export default function HomePage() {
     <div className="min-h-screen bg-[#EDF5F3] text-ink">
       {/* Top Navbar */}
       <header className="sticky top-0 z-50 h-16 border-b border-[#ddeae6] bg-white">
-        <div className="flex h-full items-center justify-between px-6 lg:px-8">
-          <Link to="/" className="flex items-center gap-2 sm:gap-3.5">
+        <div className="flex h-full items-center justify-between gap-3 px-4 sm:px-6 lg:px-8">
+          <Link to="/" className="flex min-h-[44px] min-w-0 items-center gap-2 sm:gap-3.5">
             <img
               src="/images/rcss-logo.png"
               alt="RCSS Rajagiri College of Social Sciences"
@@ -110,7 +110,7 @@ export default function HomePage() {
             ))}
             <Link
               to="/sign-in"
-              className="whitespace-nowrap rounded-lg bg-[#083F40] px-3 py-2 sm:px-4 text-[13px] font-semibold text-white transition hover:bg-[#062F30]"
+              className="hidden whitespace-nowrap rounded-lg bg-[#083F40] px-4 py-2 md:inline-block text-[13px] font-semibold text-white transition hover:bg-[#062F30]"
             >
               Sign in
             </Link>
@@ -121,9 +121,9 @@ export default function HomePage() {
               aria-expanded={menuOpen}
               aria-controls="home-mobile-menu"
               aria-label={menuOpen ? 'Close menu' : 'Open menu'}
-              className="rounded-lg p-2.5 text-teal-900 transition hover:bg-mint-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 md:hidden"
+              className="-mr-2 flex h-11 w-11 items-center justify-center rounded-lg text-teal-900 transition hover:bg-mint-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 md:hidden"
             >
-              {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
           </nav>
         </div>
@@ -131,10 +131,10 @@ export default function HomePage() {
         {/* Mobile section menu */}
         <nav
           id="home-mobile-menu"
-          aria-label="Page sections"
+          aria-label="Menu"
           className={`${
             menuOpen ? 'block' : 'hidden'
-          } absolute inset-x-0 top-full border-b border-t-2 border-b-mint-300 border-t-gold-400 bg-mint-50 px-6 py-2 shadow-card md:hidden`}
+          } absolute inset-x-0 top-full border-b border-t-2 border-b-mint-300 border-t-gold-400 bg-mint-50 px-4 py-2 shadow-card sm:px-6 md:hidden`}
         >
           <ul className="divide-y divide-mint-200">
             {SECTION_LINKS.map((link) => (
@@ -149,17 +149,23 @@ export default function HomePage() {
               </li>
             ))}
           </ul>
+          <Link
+            to="/sign-in"
+            className="my-2 flex min-h-[44px] items-center justify-center rounded-lg bg-[#083F40] px-4 text-[14px] font-semibold text-white transition hover:bg-[#062F30]"
+          >
+            Sign in
+          </Link>
         </nav>
       </header>
 
       {/* Dark Hero */}
       <section className="bg-[#073B3C] text-white">
-        <div className={`${CONTAINER} grid items-center gap-10 py-12 lg:grid-cols-12`}>
+        <div className={`${CONTAINER} grid grid-cols-1 items-center gap-8 py-10 sm:gap-10 sm:py-12 lg:grid-cols-12`}>
           <div className="space-y-5 lg:col-span-6">
             <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#E6C677]">
               RAJAGIRI COLLEGE OF SOCIAL SCIENCES
             </p>
-            <h1 className="text-[42px] font-extrabold leading-[1.12] tracking-tight sm:text-[48px]">
+            <h1 className="text-3xl font-extrabold leading-[1.12] tracking-tight sm:text-4xl sm:leading-[1.12] lg:text-5xl lg:leading-[1.12]">
               Your PhD journey starts at Rajagiri
             </h1>
             <p className="max-w-[460px] text-[15px] leading-relaxed text-white/80">
@@ -169,19 +175,19 @@ export default function HomePage() {
             <div className="flex flex-col flex-wrap gap-3 pt-1 text-center sm:flex-row">
               <a
                 href="#admissions"
-                className="rounded-lg bg-[#ECD089] px-5 py-2.5 text-[13px] font-semibold text-[#0A3536] transition hover:bg-[#e5c26b]"
+                className="flex min-h-[44px] items-center justify-center rounded-lg bg-[#ECD089] px-5 py-2.5 text-[13px] font-semibold text-[#0A3536] transition hover:bg-[#e5c26b]"
               >
                 Explore doctoral admissions
               </a>
               <Link
                 to="/sign-in"
-                className="rounded-lg border border-white/30 px-5 py-2.5 text-[13px] font-semibold text-white transition hover:bg-white/10"
+                className="flex min-h-[44px] items-center justify-center rounded-lg border border-white/30 px-5 py-2.5 text-[13px] font-semibold text-white transition hover:bg-white/10"
               >
                 Sign in to portal
               </Link>
               <Link
                 to="/applicant/register"
-                className="rounded-lg border border-white/30 px-5 py-2.5 text-[13px] font-semibold text-white transition hover:bg-white/10"
+                className="flex min-h-[44px] items-center justify-center rounded-lg border border-white/30 px-5 py-2.5 text-[13px] font-semibold text-white transition hover:bg-white/10"
               >
                 New scholar registration
               </Link>
@@ -193,7 +199,7 @@ export default function HomePage() {
               <img
                 src="/images/campus.jpg"
                 alt="Rajagiri Campus Kalamassery"
-                className="h-[310px] w-full object-cover"
+                className="h-[200px] w-full max-w-full sm:h-[310px] object-cover"
               />
               <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#042324]/95 via-[#042324]/60 to-transparent px-5 pb-4 pt-12">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/90">
@@ -212,12 +218,12 @@ export default function HomePage() {
           alt=""
           className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-20"
         />
-        <div className="relative mx-auto grid max-w-[1120px] items-center gap-8 px-6 py-12 lg:grid-cols-12">
+        <div className="relative mx-auto grid max-w-[1120px] grid-cols-1 items-center gap-6 px-4 py-10 sm:gap-8 sm:px-6 sm:py-12 lg:grid-cols-12">
           <div className="space-y-3 lg:col-span-7">
             <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#175556]">
               01 &nbsp;/&nbsp; ABOUT RAJAGIRI
             </p>
-            <h2 className="text-[32px] font-bold leading-tight text-ink">
+            <h2 className="text-2xl font-bold sm:text-[32px] leading-tight text-ink">
               Doctoral education at Rajagiri
             </h2>
             <p className="max-w-[560px] text-[14px] leading-relaxed text-ink-muted">
@@ -226,7 +232,7 @@ export default function HomePage() {
             </p>
           </div>
           <div className="lg:col-span-5">
-            <div className="rounded-2xl border border-[#cde0db] bg-[#EAF4F1]/90 p-6 shadow-card backdrop-blur-sm">
+            <div className="rounded-2xl border border-[#cde0db] bg-[#EAF4F1]/90 p-5 sm:p-6 shadow-card backdrop-blur-sm">
               <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#16595A]">
                 SOCIAL WORK DOCTORAL CENTRE
               </p>
@@ -243,17 +249,17 @@ export default function HomePage() {
       </section>
 
       {/* 02 / RESEARCH DISCIPLINES */}
-      <section id="research" className={`${SECTION_ANCHOR} bg-[#EEF6F4] py-14`}>
-        <div className="mx-auto max-w-[1120px] px-6">
+      <section id="research" className={`${SECTION_ANCHOR} bg-[#EEF6F4] py-10 sm:py-14`}>
+        <div className={CONTAINER}>
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#175556]">
             02 &nbsp;/&nbsp; RESEARCH DISCIPLINES
           </p>
-          <h2 className="mt-1.5 text-[30px] font-bold text-ink">Find your research area</h2>
+          <h2 className="mt-1.5 text-2xl font-bold sm:text-[30px] text-ink">Find your research area</h2>
           <p className="mt-1 text-[14px] text-ink-muted">
             Explore the disciplines represented in Rajagiri&apos;s doctoral community.
           </p>
 
-          <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {DISCIPLINES.map((d) => (
               <div
                 key={d.num}
@@ -270,22 +276,22 @@ export default function HomePage() {
       </section>
 
       {/* 03 / PROSPECTIVE SCHOLARS */}
-      <section id="admissions" className={`${SECTION_ANCHOR} border-y border-[#ddebe7] bg-[#F6FBFA] py-14`}>
-        <div className="mx-auto max-w-[1120px] px-6">
+      <section id="admissions" className={`${SECTION_ANCHOR} border-y border-[#ddebe7] bg-[#F6FBFA] py-10 sm:py-14`}>
+        <div className={CONTAINER}>
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#175556]">
             03 &nbsp;/&nbsp; PROSPECTIVE SCHOLARS
           </p>
-          <h2 className="mt-1.5 text-[30px] font-bold text-ink">Planning to apply?</h2>
+          <h2 className="mt-1.5 text-2xl font-bold sm:text-[30px] text-ink">Planning to apply?</h2>
           <p className="mt-1 text-[14px] text-ink-muted">
             Use the current official admission notice to confirm eligibility, requirements and dates
             for your programme.
           </p>
 
-          <div className="mt-7 grid gap-5 md:grid-cols-3">
+          <div className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-3">
             {APPLICATION_STEPS.map((item) => (
               <div
                 key={item.step}
-                className="rounded-xl border border-[#d9e9e5] bg-[#F3F9F7] p-6 shadow-sm"
+                className="rounded-xl border border-[#d9e9e5] bg-[#F3F9F7] p-5 sm:p-6 shadow-sm"
               >
                 <p className="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#286364]">
                   {item.step}
@@ -310,11 +316,11 @@ export default function HomePage() {
             </ButtonLink>
           </div>
 
-          <div className="mt-5 flex flex-wrap items-center gap-4 rounded-xl border border-[#eeddb4] bg-[#FCF0D4] px-5 py-3.5 text-[13px]">
+          <div className="mt-5 flex flex-wrap items-center gap-x-4 rounded-xl border border-[#eeddb4] bg-[#FCF0D4] px-4 sm:px-5 py-3.5 text-[13px]">
             <span className="font-bold text-[#49360D]">Admissions enquiries</span>
             <a
               href="mailto:rcssadmission@rajagiri.edu"
-              className="font-medium text-[#5A4618] hover:underline"
+              className="inline-flex min-h-[44px] max-w-full items-center break-all font-medium text-[#5A4618] hover:underline sm:min-h-0"
             >
               rcssadmission@rajagiri.edu
             </a>
@@ -323,19 +329,19 @@ export default function HomePage() {
       </section>
 
       {/* 04 / CURRENT SCHOLARS */}
-      <section className="bg-[#EEF6F4] py-14">
-        <div className="mx-auto max-w-[1120px] px-6">
+      <section className="bg-[#EEF6F4] py-10 sm:py-14">
+        <div className={CONTAINER}>
           <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#175556]">
             04 &nbsp;/&nbsp; CURRENT SCHOLARS
           </p>
-          <h2 className="mt-1.5 text-[30px] font-bold text-ink">
+          <h2 className="mt-1.5 text-2xl font-bold sm:text-[30px] text-ink">
             Manage your PhD in one place
           </h2>
           <p className="mt-1 text-[14px] text-ink-muted">
             The portal brings academic work, research records and deadlines together.
           </p>
 
-          <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {PORTAL_MODULES.map((m) => (
               <div
                 key={m.title}
@@ -351,14 +357,14 @@ export default function HomePage() {
       </section>
 
       {/* Portal Access CTA */}
-      <section className="bg-[#EEF6F4] pb-14 pt-4">
-        <div className="mx-auto max-w-[1120px] px-6">
-          <div className="flex flex-col gap-5 rounded-2xl bg-[#073B3C] px-8 py-8 text-white sm:flex-row sm:items-center sm:justify-between">
+      <section className="bg-[#EEF6F4] pb-10 pt-0 sm:pb-14 sm:pt-4">
+        <div className={CONTAINER}>
+          <div className="flex flex-col gap-5 rounded-2xl bg-[#073B3C] px-5 py-6 sm:px-8 sm:py-8 text-white sm:flex-row sm:items-center sm:justify-between">
             <div>
               <p className="text-[10.5px] font-semibold uppercase tracking-[0.14em] text-[#E6C677]">
                 PORTAL ACCESS
               </p>
-              <h2 className="mt-1.5 text-[24px] font-bold">
+              <h2 className="mt-1.5 text-xl font-bold sm:text-2xl">
                 Already part of the Doctoral Centre?
               </h2>
               <p className="mt-1 text-[13px] text-white/80">
@@ -368,7 +374,7 @@ export default function HomePage() {
             </div>
             <Link
               to="/sign-in"
-              className="shrink-0 rounded-lg bg-[#ECD089] px-5 py-2.5 text-[13px] font-semibold text-[#0A3536] transition hover:bg-[#e5c26b]"
+              className="flex min-h-[44px] shrink-0 items-center justify-center rounded-lg bg-[#ECD089] px-5 py-2.5 text-[13px] font-semibold text-[#0A3536] transition hover:bg-[#e5c26b]"
             >
               Sign in to portal
             </Link>
@@ -378,7 +384,7 @@ export default function HomePage() {
 
       {/* Footer */}
       <footer id="contact" className={`${SECTION_ANCHOR} bg-[#05292A] text-white`}>
-        <div className="mx-auto max-w-[1120px] px-6 py-10">
+        <div className={`${CONTAINER} py-8 sm:py-10`}>
           <div className="flex flex-col justify-between gap-8 md:flex-row">
             <div className="space-y-3">
               <div className="inline-block rounded-lg bg-white px-2.5 py-1.5">
@@ -396,7 +402,7 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-12 text-[12px]">
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-12 text-[12px]">
               <div className="space-y-1.5">
                 <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/60">
                   CAMPUS
@@ -408,7 +414,7 @@ export default function HomePage() {
                 <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-white/60">
                   CONTACT
                 </p>
-                <p className="text-white/85">rcssadmission@rajagiri.edu</p>
+                <p className="break-words text-white/85">rcssadmission@rajagiri.edu</p>
                 <p className="font-semibold text-white">rajagiri.edu</p>
               </div>
             </div>

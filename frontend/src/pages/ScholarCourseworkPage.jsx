@@ -54,7 +54,7 @@ export default function ScholarCourseworkPage() {
 
       {activeTab === 'Courses' && (
         <>
-          <div className="grid gap-4 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <StatCard
               icon={<BookOpen className="h-3.5 w-3.5" />}
               label="COURSEWORK STATUS"
@@ -98,7 +98,7 @@ export default function ScholarCourseworkPage() {
 
           <SurfaceCard>
             <h2 className="text-[17px] font-bold text-ink">Attendance records</h2>
-            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
               <FieldBox
                 label="Research Methodology"
                 value="85% · [Sessions attended / scheduled]"
@@ -130,7 +130,7 @@ export default function ScholarCourseworkPage() {
       {activeTab === 'Assessments' && (
         <SurfaceCard>
           <h2 className="text-[17px] font-bold text-ink">Assessment records</h2>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <FieldBox
               label="Research Methodology · Coursework assignment"
               value="Submitted · Marks and feedback pending"
@@ -154,7 +154,7 @@ export default function ScholarCourseworkPage() {
       {activeTab === 'Materials' && (
         <SurfaceCard>
           <h2 className="text-[17px] font-bold text-ink">Course materials</h2>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <FieldBox label="Research Methodology" value="Syllabus, lecture slides and reading list" />
             <FieldBox
               label="Research & Publication Ethics"
@@ -172,7 +172,7 @@ export default function ScholarCourseworkPage() {
       {activeTab === 'Assignments' && (
         <SurfaceCard>
           <h2 className="text-[17px] font-bold text-ink">Assignments</h2>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <FieldBox
               label="Research Methodology · Coursework assignment"
               value="Submitted · Awaiting reviewer feedback"

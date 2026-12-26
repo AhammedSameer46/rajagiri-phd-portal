@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Users, Check, Clock } from 'lucide-react'
 import PortalLayout from '../components/PortalLayout'
-import { HeroBanner, StatCard, SurfaceCard, FilterChip, DataTable, FieldBox, FooterNote } from '../components/UI'
+import { HeroBanner, StatCard, SurfaceCard, FilterBar, FilterChip, DataTable, FieldBox, FooterNote } from '../components/UI'
 
 const ASSIGNED_SCHOLARS = [
   {
@@ -43,7 +43,7 @@ export default function GuideScholarsPage() {
         subtitle="View assigned scholars and the next action for each research record."
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <StatCard
           icon={<Users className="h-3.5 w-3.5" />}
           label="ASSIGNED"
@@ -84,17 +84,18 @@ export default function GuideScholarsPage() {
           Only scholars assigned to this research guide are shown.
         </p>
 
-        <div className="mt-4 flex flex-wrap gap-2">
+        <FilterBar className="mt-4">
           <FilterChip active={filter === 'All stages'} onClick={() => setFilter('All stages')}>
             All stages
           </FilterChip>
           <FilterChip active={filter === 'Review status'} onClick={() => setFilter('Review status')}>
             Review status
           </FilterChip>
-        </div>
+        </FilterBar>
 
         <div className="mt-4">
           <DataTable
+            stacked
             columns={[
               { label: 'Scholar', key: 'scholar', cellClassName: 'font-semibold text-ink' },
               { label: 'Mode of study', key: 'mode' },
@@ -106,7 +107,7 @@ export default function GuideScholarsPage() {
                 render: (row) => (
                   <Link
                     to={`/guide/scholars/${row.id}`}
-                    className="text-[12px] font-semibold text-[#135455] hover:underline"
+                    className="inline-flex min-h-[44px] items-center text-[12px] font-semibold text-[#135455] hover:underline sm:min-h-0"
                   >
                     View profile
                   </Link>
@@ -118,7 +119,7 @@ export default function GuideScholarsPage() {
         </div>
       </SurfaceCard>
 
-      <div className="grid gap-5 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         <SurfaceCard className="lg:col-span-7">
           <h2 className="text-[17px] font-bold text-ink">Scholar records</h2>
           <div className="mt-4 space-y-2.5">

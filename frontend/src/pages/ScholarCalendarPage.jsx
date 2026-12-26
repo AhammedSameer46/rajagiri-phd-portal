@@ -42,7 +42,7 @@ export default function ScholarCalendarPage() {
 
       {activeTab === 'Schedule' && (
         <>
-          <div className="grid gap-5 lg:grid-cols-12">
+          <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
             <SurfaceCard className="lg:col-span-8">
               <h2 className="text-[17px] font-bold text-ink">Upcoming schedule</h2>
               <p className="mt-1 text-[12.5px] text-ink-muted">Agenda view</p>

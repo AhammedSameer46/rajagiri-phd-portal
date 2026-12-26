@@ -43,7 +43,7 @@ export default function GuideDashboardPage() {
         actionTo="/guide/reviews"
       />
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <StatCard
           icon={<Users className="h-3.5 w-3.5" />}
           label="MY SCHOLARS"
@@ -81,7 +81,7 @@ export default function GuideDashboardPage() {
                   render: (row) => (
                     <Link
                       to={row.to}
-                      className="text-[12px] font-semibold text-[#135455] hover:underline"
+                      className="inline-flex min-h-[44px] items-center text-[12px] font-semibold text-[#135455] hover:underline sm:min-h-0"
                     >
                       {row.action}
                     </Link>
@@ -132,7 +132,7 @@ export default function GuideDashboardPage() {
           only where authority has been delegated.
         </p>
 
-        <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
           <FieldBox label="Pending" value="Awaiting guide review" />
           <FieldBox label="Under Review" value="Guide is reviewing" />
           <FieldBox label="Approved / Recommended" value="Guide has recommended approval" />

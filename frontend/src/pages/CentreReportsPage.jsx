@@ -1,7 +1,7 @@
 import React from 'react'
 import { Users, Clock, Calendar } from 'lucide-react'
 import PortalLayout from '../components/PortalLayout'
-import { HeroBanner, StatCard, SurfaceCard, FilterChip, DataTable, FooterNote } from '../components/UI'
+import { HeroBanner, StatCard, SurfaceCard, FilterBar, FilterChip, DataTable, FooterNote } from '../components/UI'
 
 const REPORTS = [
   {
@@ -35,7 +35,7 @@ export default function CentreReportsPage() {
         actionLabel="Export report"
       />
 
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <StatCard
           icon={<Users className="h-3.5 w-3.5" />}
           label="COHORT SIZE"
@@ -64,11 +64,11 @@ export default function CentreReportsPage() {
           Choose a view to check records or prepare an authorised export.
         </p>
 
-        <div className="mt-4 flex flex-wrap gap-2">
+        <FilterBar className="mt-4">
           {['Admission year', 'Department', 'Guide', 'Study mode'].map((f) => (
             <FilterChip key={f}>{f}</FilterChip>
           ))}
-        </div>
+        </FilterBar>
 
         <div className="mt-4">
           <DataTable
@@ -81,7 +81,7 @@ export default function CentreReportsPage() {
                 render: (row) => (
                   <button
                     type="button"
-                    className="text-[12px] font-semibold text-[#135455] hover:underline"
+                    className="inline-flex min-h-[44px] items-center text-[12px] font-semibold text-[#135455] hover:underline sm:min-h-0"
                   >
                     {row.action}
                   </button>

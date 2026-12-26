@@ -6,6 +6,7 @@ import {
   HeroBanner,
   StatCard,
   SurfaceCard,
+  FilterBar,
   FilterChip,
   DataTable,
   StatusBadge,
@@ -62,7 +63,7 @@ export default function CentreDashboardPage() {
         actionTo="/centre/reports"
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           icon={<Users className="h-3.5 w-3.5" />}
           label="ACTIVE SCHOLARS"
@@ -98,16 +99,17 @@ export default function CentreDashboardPage() {
           Identify outstanding actions and who owns them.
         </p>
 
-        <div className="mt-4 flex flex-wrap gap-2">
+        <FilterBar className="mt-4">
           {['Admission year ▾', 'Department ▾', 'Study mode ▾', 'Guide ▾', 'Status ▾', 'Due date ▾'].map(
             (label) => (
               <FilterChip key={label}>{label}</FilterChip>
             ),
           )}
-        </div>
+        </FilterBar>
 
         <div className="mt-4">
           <DataTable
+            stacked
             columns={[
               {
                 label: 'Scholar name',
@@ -130,12 +132,12 @@ export default function CentreDashboardPage() {
 
       <SurfaceCard>
         <h2 className="text-[17px] font-bold text-ink">Administration shortcuts</h2>
-        <div className="mt-4 flex flex-wrap gap-2.5">
+        <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
           {SHORTCUTS.map((s) => (
             <Link
               key={s.label}
               to={s.to}
-              className="rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12.5px] font-semibold text-ink hover:bg-[#ECF6F3]"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12.5px] font-semibold text-ink hover:bg-[#ECF6F3] sm:min-h-0"
             >
               {s.label}
             </Link>
@@ -148,7 +150,7 @@ export default function CentreDashboardPage() {
         <p className="mt-1 text-[12.5px] text-ink-muted">
           Monitor outstanding guide reviews by scholar, assigned guide and review period.
         </p>
-        <div className="mt-4 grid grid-cols-2 gap-4 rounded-xl border border-[#dfece8] bg-[#F7FBFA] px-4 py-3 text-[12px] sm:grid-cols-4">
+        <div className="mt-4 grid grid-cols-1 gap-4 rounded-xl border border-[#dfece8] bg-[#F7FBFA] px-4 py-3 text-[12px] sm:grid-cols-4">
           <div>
             <div className="font-semibold text-ink">Scholar</div>
             <div className="mt-0.5 text-ink-muted">Scholar 001</div>

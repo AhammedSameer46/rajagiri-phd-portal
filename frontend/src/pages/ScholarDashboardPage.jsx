@@ -54,7 +54,7 @@ export default function ScholarDashboardPage() {
       />
 
       {/* 4 top stat cards */}
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           icon={<BookOpen className="h-3.5 w-3.5" />}
           label="COURSEWORK"
@@ -85,7 +85,7 @@ export default function ScholarDashboardPage() {
       </div>
 
       {/* 2 middle stat cards */}
-      <div className="grid gap-4 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <StatCard
           icon={<Check className="h-3.5 w-3.5" />}
           iconBg="bg-[#E2EFE8] text-[#1E5C48]"
@@ -103,7 +103,7 @@ export default function ScholarDashboardPage() {
       </div>
 
       {/* Action list & Notifications */}
-      <div className="grid gap-5 lg:grid-cols-12">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
         <SurfaceCard className="lg:col-span-8">
           <h2 className="text-[17px] font-bold text-ink">My action list</h2>
           <p className="mt-1 text-[12.5px] text-ink-muted">See what needs your attention.</p>
@@ -141,12 +141,12 @@ export default function ScholarDashboardPage() {
       {/* Quick links */}
       <SurfaceCard>
         <h2 className="text-[17px] font-bold text-ink">Quick links</h2>
-        <div className="mt-4 flex flex-wrap gap-3">
+        <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           {QUICK_LINKS.map((link) => (
             <Link
               key={link.label}
               to={link.to}
-              className="rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12.5px] font-semibold text-ink transition hover:bg-[#ECF6F3]"
+              className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-[#cfe1dc] bg-white px-4 py-2 text-[12.5px] font-semibold text-ink transition hover:bg-[#ECF6F3] sm:min-h-0"
             >
               {link.label}
             </Link>

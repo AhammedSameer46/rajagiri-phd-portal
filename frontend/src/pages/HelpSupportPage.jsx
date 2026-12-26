@@ -12,7 +12,7 @@ export default function HelpSupportPage({ role = 'scholar' }) {
         subtitle="Find the right contact for sign-in issues, submissions and academic questions."
       />
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <SurfaceCard>
           <h2 className="text-[17px] font-bold text-ink">Technical support</h2>
           <div className="mt-3 divide-y divide-[#dbeae6]">

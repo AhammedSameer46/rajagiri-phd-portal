@@ -28,7 +28,7 @@ async function loadAdmissions() {
 
 function Detail({ label, children }) {
   return (
-    <div>
+    <div className="min-w-0">
       <dt className="text-[12px] font-semibold text-ink">{label}</dt>
       <dd className="mt-0.5 text-[12.5px] text-ink-muted">{children}</dd>
     </div>
@@ -69,7 +69,7 @@ function AdmissionCard({ admission, application, applying, error, onApply }) {
   return (
     <SurfaceCard>
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div>
+        <div className="min-w-0">
           <h2 className="text-[18px] font-bold text-ink">{admission.name}</h2>
           <p className="mt-0.5 text-[12.5px] text-ink-muted">
             Academic year {admission.academic_year_name}
@@ -78,7 +78,7 @@ function AdmissionCard({ admission, application, applying, error, onApply }) {
         <StatusBadge tone={badge.tone}>{badge.label}</StatusBadge>
       </div>
 
-      <dl className="mt-4 grid gap-4 sm:grid-cols-2">
+      <dl className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Detail label="Opening date">{formatDate(admission.opens_on)}</Detail>
         <Detail label="Closing date">{formatDate(admission.closes_on)}</Detail>
         <Detail label="Departments">{admission.departments.map((d) => d.name).join(', ')}</Detail>
@@ -98,14 +98,14 @@ function AdmissionCard({ admission, application, applying, error, onApply }) {
               href={admission.notice_url}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-[12.5px] font-semibold text-[#135455] hover:underline"
+              className="inline-flex min-h-[44px] items-center gap-1.5 text-[12.5px] font-semibold text-[#135455] hover:underline sm:min-h-0"
             >
               <FileText aria-hidden="true" className="h-4 w-4" />
               Admission notice (PDF)
             </a>
           )}
           {application && (
-            <span className="flex items-center gap-2 text-[12px] text-ink-muted">
+            <span className="flex flex-wrap items-center gap-2 text-[12px] text-ink-muted">
               Your application: <ApplicationStatusBadge status={application.status} />
             </span>
           )}

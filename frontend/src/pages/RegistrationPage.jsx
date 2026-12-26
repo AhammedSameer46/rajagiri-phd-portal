@@ -51,7 +51,7 @@ export default function RegistrationPage() {
                 placeholder="Enter the working title of your research"
               />
 
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <Input
                   as="select"
                   label="Research department"
@@ -102,7 +102,7 @@ export default function RegistrationPage() {
             <p className="mt-1 text-[12.5px] text-ink-muted">
               Enter details for your Doctoral Centre record.
             </p>
-            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="rounded-xl border border-[#dfece8] bg-white px-4 py-3 text-[12.5px] text-ink-muted">
                 Step {activeStep} fields configured by Doctoral Centre admissions.
               </div>
@@ -119,7 +119,7 @@ export default function RegistrationPage() {
           </div>
         )}
 
-        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+        <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
           <Button
             variant="secondary"
             onClick={() => setSavedNotice('Draft saved for current registration session.')}
@@ -127,7 +127,7 @@ export default function RegistrationPage() {
             Save draft
           </Button>
 
-          <div className="flex items-center gap-2.5">
+          <div className="flex flex-col-reverse gap-3 sm:flex-row sm:items-center sm:gap-2.5">
             <Button
               variant="secondary"
               onClick={() => {

@@ -50,7 +50,7 @@ export default function ApplicationDetails({
             This admission window is not open, so this draft cannot be edited or submitted.
           </Alert>
         ) : (
-          <div className="mt-4">
+          <div className="mt-4 flex flex-col gap-3 sm:items-start">
             <DownloadPdfButton application={application} />
           </div>
         )}

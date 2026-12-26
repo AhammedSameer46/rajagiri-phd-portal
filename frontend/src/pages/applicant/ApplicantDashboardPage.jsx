@@ -81,7 +81,7 @@ function Dashboard({ data }) {
         actionTo={action.to}
       />
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
         <StatCard
           icon={<User className="h-3.5 w-3.5" />}
           label="PROFILE COMPLETION"
@@ -138,11 +138,11 @@ function Dashboard({ data }) {
         </SurfaceCard>
       )}
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <SurfaceCard>
           <div className="flex items-center justify-between gap-3">
             <h2 className="text-[17px] font-bold text-ink">Upcoming deadlines</h2>
-            <Link to="/applicant/admissions" className={TEXT_LINK}>
+            <Link to="/applicant/admissions" className={`inline-flex min-h-[44px] shrink-0 items-center sm:min-h-0 ${TEXT_LINK}`}>
               View admissions
             </Link>
           </div>
@@ -152,7 +152,7 @@ function Dashboard({ data }) {
             <ul className="mt-3 divide-y divide-[#dbeae6]">
               {deadlines.map((d) => (
                 <li key={d.id} className="flex items-center justify-between gap-4 py-3">
-                  <div>
+                  <div className="min-w-0">
                     <div className="text-[13px] font-bold text-ink">{d.title}</div>
                     <div className="text-[12px] text-ink-muted">
                       {d.label} on {formatDate(d.date)}
@@ -176,7 +176,7 @@ function Dashboard({ data }) {
               {notifications.slice(0, 4).map((n) => (
                 <li key={n.id} className="py-3">
                   <div className="flex items-start justify-between gap-4">
-                    <span className="text-[13px] font-bold text-ink">
+                    <span className="min-w-0 text-[13px] font-bold text-ink">
                       {n.title}
                       {!n.is_read && (
                         <span className="ml-2 text-[11px] font-semibold text-[#8F6515]">New</span>

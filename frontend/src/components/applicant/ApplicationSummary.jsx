@@ -14,10 +14,11 @@ function Section({ title, step, onEdit, children }) {
   return (
     <section>
       <div className="flex items-center justify-between gap-3">
-        <h3 className="text-[14px] font-bold text-ink">{title}</h3>
+        <h3 className="min-w-0 text-[14px] font-bold text-ink">{title}</h3>
         {onEdit && (
           <Button
             variant="secondary"
+            className="shrink-0"
             aria-label={`Edit ${title.toLowerCase()}`}
             onClick={() => onEdit(step)}
           >
@@ -32,7 +33,7 @@ function Section({ title, step, onEdit, children }) {
 
 function Fields({ items }) {
   return (
-    <div className="grid gap-3 sm:grid-cols-2">
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
       {items.map(([label, value]) => (
         <FieldBox
           key={label}

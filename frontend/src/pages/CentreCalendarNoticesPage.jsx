@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import PortalLayout from '../components/PortalLayout'
-import { HeroBanner, SurfaceCard, FilterChip, DataTable, StatusBadge, FooterNote } from '../components/UI'
+import { HeroBanner, SurfaceCard, FilterBar, FilterChip, DataTable, StatusBadge, FooterNote } from '../components/UI'
 
 const SCHEDULE = [
   {
@@ -47,7 +47,7 @@ export default function CentreCalendarNoticesPage() {
           Official event dates are set by the Doctoral Centre.
         </p>
 
-        <div className="mt-4 flex flex-wrap gap-2">
+        <FilterBar className="mt-4">
           <FilterChip
             active={filter === 'All event types'}
             onClick={() => setFilter('All event types')}
@@ -57,7 +57,7 @@ export default function CentreCalendarNoticesPage() {
           <FilterChip active={filter === 'Audience'} onClick={() => setFilter('Audience')}>
             Audience
           </FilterChip>
-        </div>
+        </FilterBar>
 
         <div className="mt-4">
           <DataTable
@@ -76,7 +76,7 @@ export default function CentreCalendarNoticesPage() {
         </div>
       </SurfaceCard>
 
-      <div className="grid gap-5 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         <SurfaceCard>
           <h2 className="text-[17px] font-bold text-ink">Notice drafts</h2>
           <div className="mt-3 divide-y divide-[#dbeae6]">

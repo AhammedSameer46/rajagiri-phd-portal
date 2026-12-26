@@ -90,7 +90,7 @@ export default function ScholarResearchProgressPage() {
               Illustrative progress through the research programme.
             </p>
 
-            <div className="mt-4 grid gap-4 sm:grid-cols-3">
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
               <StatCard
                 icon={<FileText className="h-3.5 w-3.5" />}
                 label="01 · PROPOSAL"
@@ -113,7 +113,7 @@ export default function ScholarResearchProgressPage() {
               />
             </div>
 
-            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+            <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-2.5 rounded-xl border border-[#dfece8] bg-[#F7FBFA] p-4 text-[12.5px] font-medium text-ink">
                 {MILESTONES_LEFT.map((m) => (
                   <div key={m}>{m}</div>
@@ -136,7 +136,7 @@ export default function ScholarResearchProgressPage() {
       {activeTab === 'Publications' && (
         <SurfaceCard>
           <h2 className="text-[17px] font-bold text-ink">Publications</h2>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <FieldBox label="Publication title" value="[Full title]" />
             <FieldBox
               label="Publication type"
@@ -153,7 +153,7 @@ export default function ScholarResearchProgressPage() {
           </div>
           <button
             type="button"
-            className="mt-4 text-[12.5px] font-semibold text-[#115051] hover:underline"
+            className="mt-2 inline-flex min-h-[44px] items-center text-[12.5px] font-semibold text-[#115051] hover:underline sm:mt-4 sm:min-h-0"
           >
             Add record
           </button>
@@ -168,7 +168,7 @@ export default function ScholarResearchProgressPage() {
             conferences · Paper presentations · Poster presentations · Invited talks · Research
             workshops
           </p>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <FieldBox label="Event title" value="[Enter details]" />
             <FieldBox label="Organising institution" value="[Enter details]" />
             <FieldBox label="Event level" value="[Enter details]" />
@@ -180,7 +180,7 @@ export default function ScholarResearchProgressPage() {
           </div>
           <button
             type="button"
-            className="mt-4 text-[12.5px] font-semibold text-[#115051] hover:underline"
+            className="mt-2 inline-flex min-h-[44px] items-center text-[12.5px] font-semibold text-[#115051] hover:underline sm:mt-4 sm:min-h-0"
           >
             Add record
           </button>
@@ -195,7 +195,7 @@ export default function ScholarResearchProgressPage() {
             Fellowship / Scholarship · Research Grants · Patent / Copyright · Academic Awards ·
             Recognition and Honours · Other distinctions
           </p>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <FieldBox label="Achievement title" value="[Enter details]" />
             <FieldBox label="Awarding institution" value="[Enter details]" />
             <FieldBox label="Category" value="[Enter details]" />
@@ -205,7 +205,7 @@ export default function ScholarResearchProgressPage() {
           </div>
           <button
             type="button"
-            className="mt-4 text-[12.5px] font-semibold text-[#115051] hover:underline"
+            className="mt-2 inline-flex min-h-[44px] items-center text-[12.5px] font-semibold text-[#115051] hover:underline sm:mt-4 sm:min-h-0"
           >
             Add record
           </button>
@@ -221,7 +221,7 @@ export default function ScholarResearchProgressPage() {
             Collaboration · Membership in Professional Bodies · Editorial / Reviewer Activities ·
             Research Projects · Community and Field Research Activities
           </p>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
             <FieldBox label="Activity name" value="[Enter details]" />
             <FieldBox label="Organising institution" value="[Enter details]" />
             <FieldBox label="Duration" value="[Enter details]" />
@@ -236,7 +236,7 @@ export default function ScholarResearchProgressPage() {
           </div>
           <button
             type="button"
-            className="mt-4 text-[12.5px] font-semibold text-[#115051] hover:underline"
+            className="mt-2 inline-flex min-h-[44px] items-center text-[12.5px] font-semibold text-[#115051] hover:underline sm:mt-4 sm:min-h-0"
           >
             Add record
           </button>

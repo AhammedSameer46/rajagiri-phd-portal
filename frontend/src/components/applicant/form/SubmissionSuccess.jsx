@@ -25,7 +25,7 @@ export default function SubmissionSuccess({ application }) {
         <p className="mt-1 text-[13px] text-ink-muted">
           Keep your application number for future communication.
         </p>
-        <div className="mt-5 grid gap-3 text-left sm:grid-cols-2">
+        <div className="mt-5 grid grid-cols-1 gap-3 text-left sm:grid-cols-2">
           <FieldBox
             label="Application number"
             value={<strong className="text-[16px] text-teal-850">{application.application_number}</strong>}

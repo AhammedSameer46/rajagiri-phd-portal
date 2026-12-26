@@ -16,7 +16,7 @@ export function PasswordInput({ label = 'Password', ...props }) {
           type="button"
           onClick={() => setVisible((v) => !v)}
           aria-label={`${visible ? 'Hide' : 'Show'} ${label.toLowerCase()}`}
-          className="rounded-md px-2 py-1 text-[12px] font-semibold text-teal-800 hover:bg-mint-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
+          className="min-h-[44px] min-w-[44px] rounded-md px-2 py-1 text-[12px] font-semibold text-teal-800 hover:bg-mint-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-600 sm:min-h-0"
         >
           {visible ? 'Hide' : 'Show'}
         </button>
@@ -37,7 +37,7 @@ export function NewPasswordFields({ form }) {
           aria-describedby="password-rules"
           required
         />
-        <ul id="password-rules" className="mt-2 grid gap-1 text-[12px] sm:grid-cols-2">
+        <ul id="password-rules" className="mt-2 grid grid-cols-1 gap-1 text-[12px] sm:grid-cols-2">
           {PASSWORD_RULES.map((rule) => {
             const met = rule.test(password)
             const Icon = met ? Check : Circle

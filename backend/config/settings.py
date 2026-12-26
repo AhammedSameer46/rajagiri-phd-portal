@@ -48,6 +48,7 @@ INSTALLED_APPS = [
 
     "apps.accounts",
     "apps.academics.apps.AcademicsConfig",
+    "apps.applications.apps.ApplicationsConfig",
 ]
 
 
@@ -134,6 +135,20 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = 'static/'
+
+# Uploaded files and media storage
+
+MEDIA_ROOT = BASE_DIR / "media"
+
+MEDIA_URL = "/media/"
+
+
+# File upload handling
+
+# Files larger than 2 MB are temporarily
+# stored on disk during upload.
+
+FILE_UPLOAD_MAX_MEMORY_SIZE = 2 * 1024 * 1024
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
